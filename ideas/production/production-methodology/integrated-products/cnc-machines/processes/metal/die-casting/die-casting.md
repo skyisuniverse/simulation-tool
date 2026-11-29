@@ -29,3 +29,37 @@ As detailed in [Die casting - Wikipedia](https://en.wikipedia.org/wiki/Die_casti
 - **Cons**: High upfront cost for custom steel dies, and potential internal air pockets (porosity) that can limit heat treating or welding.
 
 Are you looking into **die casting** for a specific **part or material** (like aluminum vs. zinc), or comparing it against another method like **CNC machining** or **sand casting**?
+
+---
+
+![](../../../../../../../../img/die-casting/Anode-Cathode-Battery-Die-1.jpg)
+
+![](../../../../../../../../img/die-casting/die-960x640.webp)
+
+![](../../../../../../../../img/die-casting/Die-casting-process.jpg)
+
+![](../../../../../../../../img/die-casting/die-protection-preview.webp)
+
+![](../../../../../../../../img/die-casting/Die-Vs-Stamping-min-jpg.webp)
+
+![](../../../../../../../../img/die-casting/drawing.jpg)
+
+![](../../../../../../../../img/die-casting/dynamic-4-1568x1136.jpg)
+
+![](../../../../../../../../img/die-casting/good-die-maker.jpg)
+
+![](../../../../../../../../img/die-casting/images.jpeg)
+
+![](../../../../../../../../img/die-casting/images-(1).jpeg)
+
+![](../../../../../../../../img/die-casting/images-(2).jpeg)
+
+![](../../../../../../../../img/die-casting/images-(3).jpeg)
+
+![](../../../../../../../../img/die-casting/injection-mold-components-standard-vs-custom-layout.webp)
+
+![](../../../../../../../../img/die-casting/metal-stamping-die-12.jpg)
+
+![](../../../../../../../../img/die-casting/metal-stamping-dies-play.svg)
+
+![](../../../../../../../../img/die-casting/Sheet-Metal-Stamping-Dies.jpg)
