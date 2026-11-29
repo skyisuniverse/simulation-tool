@@ -42,6 +42,11 @@
 
   ![](CAD-models/test-text-to-cad-bulker-ship-img/2.png)
 
+
+- [EV Container ship CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-container-ship/ev-container-ship.md)
+
+  ![](CAD-models/test-text-to-cad-container-ship-img/3.png)
+
 ## Gitub Project
 
 - [Project board (in Github Projects)](https://github.com/users/skyisuniverse/projects/4/views/1)
