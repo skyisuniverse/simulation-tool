@@ -51,6 +51,10 @@
 
   ![](CAD-models/text-to-cad-rollon-rolloff-ship-img/14.png)
 
+- [EV Tanker ship for crude oil - CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-tanker-ship-for-crude-oil/ev-tanker-ship-for-crude-oil.md)
+
+  ![](CAD-models/test-text-to-cad-tanker-ship-for-crude-oil-img/8.png)
+
 ## Gitub Project
 
 - [Project board (in Github Projects)](https://github.com/users/skyisuniverse/projects/4/views/1)
