@@ -47,6 +47,10 @@
 
   ![](CAD-models/test-text-to-cad-container-ship-img/3.png)
 
+- [EV Roll-on/Roll-off Ship CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-rollon-rollof-ship/ev-rollon-rollof-ship.md)
+
+  ![](CAD-models/text-to-cad-rollon-rolloff-ship-img/14.png)
+
 ## Gitub Project
 
 - [Project board (in Github Projects)](https://github.com/users/skyisuniverse/projects/4/views/1)
