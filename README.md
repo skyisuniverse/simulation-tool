@@ -38,6 +38,10 @@
 
   ![](CAD-models/test-text-to-cad-semi-img/test-text-to-cad-semi-1.png)
 
+- [EV Bulker CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-bulk-carrier-ship-(bulker)/ev-bulk-carrier-ship-(bulker).md)
+
+  ![](CAD-models/test-text-to-cad-bulker-ship-img/2.png)
+
 ## Gitub Project
 
 - [Project board (in Github Projects)](https://github.com/users/skyisuniverse/projects/4/views/1)
