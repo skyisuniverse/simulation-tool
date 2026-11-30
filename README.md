@@ -42,7 +42,6 @@
 
   ![](CAD-models/test-text-to-cad-bulker-ship-img/2.png)
 
-
 - [EV Container ship CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-container-ship/ev-container-ship.md)
 
   ![](CAD-models/test-text-to-cad-container-ship-img/3.png)
@@ -54,6 +53,11 @@
 - [EV Tanker ship for crude oil - CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-tanker-ship-for-crude-oil/ev-tanker-ship-for-crude-oil.md)
 
   ![](CAD-models/test-text-to-cad-tanker-ship-for-crude-oil-img/8.png)
+
+- [EV Tanker ship for crude oil - CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-gas-tanker/ev-gas-tanker.md)
+
+  ![](CAD-models/test-text-to-cad-gas-tanker-img/2.png)
+
 
 ## Gitub Project
 
