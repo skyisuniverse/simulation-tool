@@ -58,6 +58,9 @@
 
   ![](CAD-models/test-text-to-cad-gas-tanker-img/2.png)
 
+- [EV Chemical Tanker - CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-chemical-tanker/ev-chemical-tanker.md)
+
+  ![](CAD-models/test-text-to-cad-chemical-tanker-img/2.png)
 
 ## Gitub Project
 
