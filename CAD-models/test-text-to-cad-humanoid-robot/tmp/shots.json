@@ -1,0 +1,11 @@
+[
+  {"input": "05ea1347-5346-53e4-ad2b-95fe57c6f925", "camera": "-28:8", "preview": true, "outputs": [{"path": "tmp/hero_34.png", "width": 1600, "height": 1800}]},
+  {"input": "05ea1347-5346-53e4-ad2b-95fe57c6f925", "camera": "front", "preview": true, "outputs": [{"path": "tmp/hero_front.png", "width": 1400, "height": 1800}]},
+  {"input": "05ea1347-5346-53e4-ad2b-95fe57c6f925", "camera": "152:10", "preview": true, "outputs": [{"path": "tmp/hero_back34.png", "width": 1600, "height": 1800}]},
+  {"input": "05ea1347-5346-53e4-ad2b-95fe57c6f925", "camera": "right", "preview": true, "outputs": [{"path": "tmp/hero_side.png", "width": 1400, "height": 1800}]},
+  {"input": "05ea1347-5346-53e4-ad2b-95fe57c6f925", "camera": "-25:8", "preview": true, "jointValues": "wave", "outputs": [{"path": "tmp/pose_wave.png", "width": 1600, "height": 1800}]},
+  {"input": "05ea1347-5346-53e4-ad2b-95fe57c6f925", "camera": "48:8", "preview": true, "jointValues": "walk_stride", "outputs": [{"path": "tmp/pose_walk.png", "width": 1600, "height": 1800}]},
+  {"input": "05ea1347-5346-53e4-ad2b-95fe57c6f925", "camera": "-34:12", "preview": true, "jointValues": "inspect_object", "outputs": [{"path": "tmp/pose_inspect.png", "width": 1600, "height": 1800}]},
+  {"input": "05ea1347-5346-53e4-ad2b-95fe57c6f925", "camera": "-38:10", "preview": true, "jointValues": "crouch", "outputs": [{"path": "tmp/pose_crouch.png", "width": 1600, "height": 1800}]},
+  {"input": "05ea1347-5346-53e4-ad2b-95fe57c6f925", "camera": "right", "display": {"mode": "solid", "clip": {"enabled": true, "axis": "x", "at": 0.0}}, "outputs": [{"path": "tmp/cutaway_x.png", "width": 1600, "height": 1800}]}
+]
