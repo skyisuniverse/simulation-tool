@@ -3,6 +3,39 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.4.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.3.0..v0.4.0) - 2026-12-02
+
+### 🚀 Features
+
+- **(ev-bulker-CAD-model)**: Add an EV Bulker CAD-model generated with text-to-cad & antigravity - ([341d314](https://github.com/skyisuniverse/simulation-tool/commit/341d314be8320eae2660e12a261471b2c4da3b7f))
+- **(ev-chemical-tanker)**: Add an EV Chemical Tanker CAD-Model for chemicals generated with text-to-cad & antigravity - ([366e3ab](https://github.com/skyisuniverse/simulation-tool/commit/366e3ab9acfc046c17484db1232fe633a74e5b22))
+- **(ev-container-ship-CAD-model)**: Add an EV Container Ship CAD-Model generated with text-to-cad & antigravity - ([3d03f8b](https://github.com/skyisuniverse/simulation-tool/commit/3d03f8b56d4984fa4d63f71c7f3a0827692e2fd7))
+- **(ev-gas-tanker-CAD-model)**: Add an EV Gas Tanker CAD-model for liquefied gases generated with text-to-cad & antigravity - ([d1b0754](https://github.com/skyisuniverse/simulation-tool/commit/d1b07548c02a3b836be57cb5dd6afebfdcbefe17))
+- **(ev-rollon-rollof-ship-CAD-model)**: Add an EV Roll-on/Roll-off Ship CAD-model generated with text-to-cad & antigravity - ([92f9d1e](https://github.com/skyisuniverse/simulation-tool/commit/92f9d1e3b6aeb19dc16527267cb2bc3fe6a4a917))
+- **(ev-tanker-ship-for-crude-oil-CAD-model)**: Add an EV Tanker ship for crude oil CAD-model generated with text-to-cad & antigravity - ([8819fa2](https://github.com/skyisuniverse/simulation-tool/commit/8819fa2b00e24c31cbda3ca734376ef1d71d8e00))
+- **(humanoid-robot-CAD-model)**: Add a humanoid robot CAD-model generated with text-to-cad & antigravity - ([fdd461b](https://github.com/skyisuniverse/simulation-tool/commit/fdd461bedc594556c6861efa98c30773fefc9dd0))
+- **(roadster-v2-CAD-model)**: Add a Roadster v2 CAD-model generated with text-to-cad - ([4fbc2ad](https://github.com/skyisuniverse/simulation-tool/commit/4fbc2ad2ad304dd2eb0afe2f70846464f9870e4d))
+- **(semi-truck-CAD-model-v2)**: Add a Semi truck CAD-model (v2) generated with text-to-cad - ([c0b0156](https://github.com/skyisuniverse/simulation-tool/commit/c0b0156303f584f96ffbe034403e0dddb582df7f))
+
+### 📚 Documentation
+
+- **(cnc-machine)**: Add docs for cnc-machine PCBs - ([bf1e677](https://github.com/skyisuniverse/simulation-tool/commit/bf1e677c75035ae88baa056631b73faa547c3cae))
+- **(die-casting)**: Add docs for die-casting (production method for metal) - ([cc897f6](https://github.com/skyisuniverse/simulation-tool/commit/cc897f6c4fcf48d9165f735ed90b8db3937b28c1))
+- **(die-casting)**: Add images to die-casting article - ([89b5113](https://github.com/skyisuniverse/simulation-tool/commit/89b5113d595e570f83281196588414d82710ad82))
+- **(ev-truck-PCBs)**: Add docs for ev truck PCBs - ([c342ded](https://github.com/skyisuniverse/simulation-tool/commit/c342ded9207ae654c6a53a8f2aae671ce9136404))
+- **(ev-truck-PCBs)**: Add docs for types of ev truck (cybertruck) PCBs - ([5175ab2](https://github.com/skyisuniverse/simulation-tool/commit/5175ab23bb8a185427d932e9cc09d33e0fd15718))
+- **(google-anigravity)**: Add docs on google antigravity and perspectives for agentic manufacturing with antigravity + text-to-cad - ([7832c42](https://github.com/skyisuniverse/simulation-tool/commit/7832c42801a7d606148498313a17b3af43ddb2e9))
+- **(humanoid-robot-PCBs)**: Add docs for humanoid robot PCBs - ([72ebaf2](https://github.com/skyisuniverse/simulation-tool/commit/72ebaf2eb35ee6f1a0c8ded7c78490509427b72c))
+- **(injection-molding)**: Add docs for injection molding (manufacturing method) - ([cba008b](https://github.com/skyisuniverse/simulation-tool/commit/cba008b43c0b47ed371ddf42b293ffe94222746e))
+- **(roadster-PCBs)**: Add docs for Roadster PCBs - ([fe48ee0](https://github.com/skyisuniverse/simulation-tool/commit/fe48ee08920c825aecfdae8262b1b3bcee6095f1))
+- **(satellite-PCBs)**: Add satellite PCBs docs (Starlink) - ([aae911e](https://github.com/skyisuniverse/simulation-tool/commit/aae911e9ef86c87f7bc1d0ddf017a4f84c4ed6f7))
+- **(starship-PCBs)**: Add docs for Starship PCBs requirements - ([791b3c2](https://github.com/skyisuniverse/simulation-tool/commit/791b3c230c729563ba97de418c47bd609a6894a7))
+- **(text-to-cad,kicad)**: Add docs for Text-to-cad (KiCad) designable hardware and KiCad types of circuit boards - ([12db2a5](https://github.com/skyisuniverse/simulation-tool/commit/12db2a59fd080f3e1088b332dd5f92671d7bdefd))
+
+### ⚙️  Chore
+
+- **(release)**: V0.3.0 - ([4a62e2e](https://github.com/skyisuniverse/simulation-tool/commit/4a62e2ee14554ab88f565a6739724ed8d4b9b58a))
+
 ## [0.3.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.2.0..v0.3.0) - 2026-11-27
 
 ### 🚀 Features
