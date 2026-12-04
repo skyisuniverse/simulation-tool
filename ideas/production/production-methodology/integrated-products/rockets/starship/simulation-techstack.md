@@ -94,3 +94,36 @@ If you want to build a prototype script in Python, let me know:
 - Which **Starship flight phase** you are targeting (e.g., Max-Q ascent, hot-staging, or belly-flop descent)
 
 I can put together a starter Python architecture showing how the data flows between them.
+
+## Part 3. RocketPy, PyVista with Antigravity
+
+From conversation with Gemini on [RocketPy, PyVista with Antigravity for simulations and visualizations](https://share.google/aimode/U0izAWbfwSNtSSMYK)
+
+> Can RocketPy and PyVista be used together with Google Antigravity for simulations and visualizations ? (similar to text-to-cad)
+
+**Yes, you can use RocketPy and PyVista together inside Google Antigravity to create a natural-language, "text-to-simulation" and 3D visualization workflow.**
+
+Because [Google Antigravity](https://antigravity.google/) is an agentic development platform that writes, executes, and verifies local Python scripts and terminal commands, it acts as the AI orchestrator on top of RocketPy's native PyVista integration.
+
+### How the Workflow Connects
+
+- **Natural-Language Simulation Setup**. Instead of manually writing boilerplate classes for `Environment`, `Motor`, `Rocket`, and `Flight`, you can prompt Antigravity with your vehicle specs (e.g., *"Simulate a 4-inch diameter high-power rocket with a Cesaroni M1670 motor launching from Spaceport America"*). The agent writes the Python script, installs dependencies (`pip install rocketpy[animation]`), and runs the 6-DOF trajectory solver.
+
+- **Native 3D Rendering via PyVista**. [RocketPy](https://rocketpy-team.github.io/) includes built-in support for PyVista to render 3D flight animations, vehicle attitude, and trajectories. Antigravity can generate custom PyVista scripts to render static multi-angle snapshots (which the multimodal agent can inspect to verify geometry or fin placement) or launch an interactive local PyVista window. [How to Use Google Antigravity Step by Step (It Builds More Than Apps)](https://www.youtube.com/watch?v=stp5ht7GHac)
+
+- **Interactive Web Artifacts**. Alongside PyVista's desktop VTK rendering, Antigravity's Generative UI can export flight telemetry (apogee, stability margin, wind drift) into standalone, interactive HTML/JS dashboards directly in its preview panel. [Visualizing with the help of Antigravity](https://antigravity.google/blog/visualizing-with-the-help-of-antigravity/), [3D Visualization with PyVista](https://www.youtube.com/watch?v=J4FI8PPOUHI), [Getting Started - RocketPy in Colab](https://docs.rocketpy.org/en/latest/notebooks/getting_started_colab.html)
+
+- **Automated Parameter Sweeps**. Just like text-to-CAD workflows where you iterate on dimensions via chat, you can instruct Antigravity to adjust fin sweep, nose cone length, or parachute deployment altitudes, re-run the simulation, and compare the resulting 3D trajectories.
+
+### Practical Setup Tips
+
+- **Run Locally for Full 3D Interactivity**. Use the desktop [Antigravity IDE](https://antigravity.google/product/antigravity-ide/) or Antigravity 2.0 app rather than a headless cloud sandbox. PyVista relies on VTK and local graphics drivers to open interactive 3D viewports cleanly.
+
+- **Use Visual Verification Loops**. Instruct the agent to save off-screen screenshots (`plotter.screenshot()`) of your rocket mesh and trajectory plots. Antigravity's multimodal models can view those images to catch geometric errors (such as inverted fins or overlapping components) and fix the code automatically.
+
+If you'd like to get started, tell me:
+
+- Your **operating system** (Windows, macOS, or Linux)
+- Whether you are modeling a **specific rocket/motor** or starting from scratch
+
+I can give you a ready-to-use prompt and environment setup for Antigravity.
