@@ -6,6 +6,10 @@
 
   ![](CAD-models/test-text-to-cad-wooden-shop-img/1.png)
 
+- [Humanoid Robot - CAD Model](ideas/production/production-methodology/integrated-products/robots/humanoid-robot.md)
+
+  ![](CAD-models/test-text-to-cad-humanoid-robot-img/4.png)
+
 - [Starship CAD Model](ideas/production/production-methodology/integrated-products/rockets/starship/starship.md)
 
   ![](CAD-models/test-text-to-cad-starship-img/full-stacked/test-text-to-cad-starship-img-fullstack-11.png)
