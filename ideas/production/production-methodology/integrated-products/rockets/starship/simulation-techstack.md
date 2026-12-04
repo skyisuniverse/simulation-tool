@@ -127,3 +127,63 @@ If you'd like to get started, tell me:
 - Whether you are modeling a **specific rocket/motor** or starting from scratch
 
 I can give you a ready-to-use prompt and environment setup for Antigravity.
+
+## Part 4. Antigravity with RocketPy, PyVista, text-to-cad for Starship simulations
+
+From conversation with Gemini on [Antigravity with RocketPy, PyVista, text-to-cad for Starship simulations](https://share.google/aimode/ft5VWuWjzRgTCSNXl)
+
+> Consider using Google Antigravity with RocketPy, PyVista, text-to-cad. I have a CAD-model of Starship generated with antigravity and text-to-cad. What simulations from
+>
+> https://github.com/skyisuniverse/simulation-tool/blob/main/ideas/production/production-methodology/integrated-products/rockets/starship/simulation-considerations.md
+> 
+> can be run with this stack? (specify precisely for specific bullet-points)
+
+With a stack consisting of **Google Antigravity** (agentic coding IDE/CLI), **text-to-cad** (geometry generation), **RocketPy** (6-DOF trajectory & flight dynamics solver), and **PyVista** (VTK-based 3D mesh processing and visualization), **none of the full 3D multiphysics simulations (CFD, FEA, CHT, or VOF) listed in the document can be natively solved out-of-the-box**.
+
+The document describes volumetric continuum mechanics (solving Navier-Stokes, structural stress tensors, and heat transfer equations across 3D meshes). Your current stack handles **geometry creation**, **0D/1D lumped-parameter flight dynamics**, and **3D visual post-processing**.
+
+However, specific sub-components of two bullet points can be **approximated using lower-order physics** in RocketPy and visualized in 3D by animating your `text-to-cad` mesh in PyVista:
+
+### 1. Partially Supported (via 6-DOF Flight Dynamics Approximation)
+
+- 1. **CFD & Aerodynamics → Subsonic, Transonic, and Supersonic Ascent**:
+	- **What you CAN run**: RocketPy can simulate the 6-DOF ascent trajectory, variable mass effects, dynamic pressure (\(q\), including Max-Q), and basic aerodynamic drag/lift forces using 1D empirical curves (like Barrowman equations or imported \(C_{d}\) vs. Mach tables). PyVista can render your `text-to-cad` Starship model flying along that 3D trajectory.
+	- **What you CANNOT run**: True 3D airflow, boundary layers, shockwave formation, or pressure distribution across the hull.
+
+- **1. CFD & Aerodynamics → Control Surface Effectiveness**:
+  - **What you CAN run**: RocketPy allows you to inject custom control laws for fins/flaps to evaluate pitch, roll, and yaw stability derivatives and trajectory authority during flight.
+  - **What you CANNOT run**: 3D flow separation, hinge moments from local pressure fields, or vortex shedding over the forward/aft flaps and grid fins.
+
+### 2. Not Supported (Requires External 3D Solvers)
+
+Your current stack has **no volumetric CFD, FEA, or thermal solvers** to compute the remaining bullet points:
+
+- **1. CFD & Aerodynamics**:
+	- Hypersonic Reentry & Aerobraking (requires compressible hypersonic CFD with real-gas/plasma chemistry, e.g., OpenFOAM, SU2, US3D).
+	- Plume Interaction & Staging (requires multiphase reacting-flow CFD, e.g., ANSYS Fluent, STAR-CCM+).
+
+- **2. FEA & Structural Dynamics**:
+  - *Static & Quasi-Static Structural Loads, Vibro-Acoustics & Modal Analysis, Transient Dynamic & Impact Analysis, and Buckling Analysis* (all require 3D tetrahedral/hexahedral meshing and structural FEA solvers like CalculiX, Code_Aster, FEniCSx, or Abaqus).
+
+- **3. Thermal & Conjugate Heat Transfer (CHT) Analysis**:
+	- *Aerothermal Heating & TPS*, *Cryogenic Boil-off & Thermal Stress*, and *Engine Bay & Base Heating* (require 3D CHT, radiation, and phase-change solvers).
+
+- **4. Internal Fluid Dynamics & Propulsion:**
+	- *Propellant Sloshing (Multiphase VOF)* and *Combustion & Turbomachinery* (RocketPy models tank mass depletion and center-of-mass shifts analytically, not 3D fluid sloshing or combustion chemistry).
+
+- **5. Multiphysics Coupling:**
+  - *Fluid-Structure Interaction (FSI)* and *Thermo-Mechanical Coupling* (impossible without underlying CFD and FEA solvers exchanging boundary loads).
+
+### How to Bridge the Gap in Google Antigravity
+
+Because **Google Antigravity** acts as an autonomous coding agent that can install packages, generate meshes, and orchestrate Python pipelines, you can keep **PyVista** as your 3D visualizer and have Antigravity integrate open-source physics solvers around your `text-to-cad` model:
+
+| Target Domain from Doc | Open-Source Solver to Add | Role of Your Current Stack |
+| :--- | :--- | :--- |
+| **CFD (Ascent / Flaps)** | **SU2** or **OpenFOAM** | `text-to-cad` provides STL/STEP; **PyVista** slices pressure/Mach fields. |
+| **FEA (Static / Modal / Buckling)** | **FEniCSx** or **CalculiX** | `gmsh` meshes the CAD; **PyVista** renders stress/displacement contours. |
+| **6-DOF Trajectory & Staging** | **RocketPy** (Already in stack) | Uses drag/lift tables from SU2 to fly the 6-DOF mission; **PyVista** animates the flight. |
+
+Would you like me to help you set up:
+- A **RocketPy** + **PyVista** script to run the 6-DOF ascent/Max-Q simulation and animate your `text-to-cad` model?
+- An **Antigravity agent workflow** to mesh your CAD file and connect it to an open-source solver like SU2 (aerodynamics) or **FEniCSx** (structural FEA)?
