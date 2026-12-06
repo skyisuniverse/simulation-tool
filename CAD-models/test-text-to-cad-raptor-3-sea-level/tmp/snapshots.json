@@ -1,0 +1,45 @@
+[
+  {
+    "input": "8ca028ef-a6d1-5bd1-b466-50a537263de1",
+    "camera": "35:15",
+    "preview": true,
+    "outputs": [{"path": "tmp/raptor3_hero_front.png", "width": 1600, "height": 1800}]
+  },
+  {
+    "input": "8ca028ef-a6d1-5bd1-b466-50a537263de1",
+    "camera": "215:16",
+    "preview": true,
+    "outputs": [{"path": "tmp/raptor3_hero_rear.png", "width": 1600, "height": 1800}]
+  },
+  {
+    "input": "8ca028ef-a6d1-5bd1-b466-50a537263de1",
+    "camera": "back",
+    "display": {"mode": "solid", "clip": {"enabled": true, "axis": "y", "at": 0}},
+    "outputs": [{"path": "tmp/raptor3_cutaway.png", "width": 1600, "height": 1800}]
+  },
+  {
+    "input": "8ca028ef-a6d1-5bd1-b466-50a537263de1",
+    "camera": "225:20",
+    "display": {"mode": "solid", "hidden": ["engine_core/nozzle"]},
+    "outputs": [{"path": "tmp/raptor3_powerhead_tvc.png", "width": 1600, "height": 1400}]
+  },
+  {
+    "input": "8ca028ef-a6d1-5bd1-b466-50a537263de1",
+    "camera": "35:20",
+    "display": {"mode": "solid", "hidden": ["engine_core/nozzle"]},
+    "outputs": [{"path": "tmp/raptor3_powerhead_front.png", "width": 1600, "height": 1400}]
+  },
+  {
+    "input": "8ca028ef-a6d1-5bd1-b466-50a537263de1",
+    "camera": "215:14",
+    "preview": true,
+    "jointValues": "starship_flip",
+    "outputs": [{"path": "tmp/raptor3_posed_flip.png", "width": 1600, "height": 1800}]
+  },
+  {
+    "input": "8ca028ef-a6d1-5bd1-b466-50a537263de1",
+    "camera": "35:-55",
+    "display": {"mode": "solid"},
+    "outputs": [{"path": "tmp/raptor3_bottom_bell.png", "width": 1600, "height": 1400}]
+  }
+]
