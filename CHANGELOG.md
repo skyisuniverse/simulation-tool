@@ -3,6 +3,42 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.5.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.4.0..v0.5.0) - 2026-12-06
+
+### 🚀 Features
+
+- **(raptor-3-sea-level-CAD-model)**: Add CAD model of raptor 3 (sea level) engine for Starship - ([db0a312](https://github.com/skyisuniverse/simulation-tool/commit/db0a312e4f1ca54b4d7bebbd6d79dc2b3c441953))
+
+### 📚 Documentation
+
+- **(cnc-machine)**: Add simulation types for cnc-machine - ([fbe55c4](https://github.com/skyisuniverse/simulation-tool/commit/fbe55c45dbfbce9675c4710baffb3ebe7e65036e))
+- **(cybercab)**: Add simulation types for cybercab - ([b15de5b](https://github.com/skyisuniverse/simulation-tool/commit/b15de5b77f7f8520b12c57b9964a600425a22208))
+- **(cybertruck)**: Add simulation types for cybertruck - ([19ae333](https://github.com/skyisuniverse/simulation-tool/commit/19ae33313ed6ee3c5d1bd1110b20ad71d8aa10bc))
+- **(elmerfem)**: Add docs for elmerfem for multiphysics simulations (structural mechanics, fluid dynamics, heat transfer, electromagnetics, etc.) - ([d6c1728](https://github.com/skyisuniverse/simulation-tool/commit/d6c172876eb85bd2c87b0ede972ede3594c0a768))
+- **(glossary)**: Add circuit board article to glossary - ([2fb9bde](https://github.com/skyisuniverse/simulation-tool/commit/2fb9bded422286e8a2331e118ecb72cb0f805e42))
+- **(humanoid-robots)**: Add simulation types for humanoid robots - ([3894245](https://github.com/skyisuniverse/simulation-tool/commit/3894245bbc9b5aa66c0331399af65d00343f322d))
+- **(integrated-products)**: Create file structure for particular simulations, link simulation considerations to particular simulations (files) - ([30cc1cf](https://github.com/skyisuniverse/simulation-tool/commit/30cc1cf050862de7bc8406cca252de56b4c60efd))
+- **(mechazilla)**: Add mechazilla simulation considerations (types of simulations for mechazilla) - ([2f80873](https://github.com/skyisuniverse/simulation-tool/commit/2f80873d8f31868b1161652a86c2eeaac64fbad4))
+- **(readme)**: Add humanoid robot reference to README.md - ([69647be](https://github.com/skyisuniverse/simulation-tool/commit/69647befa1e2d316fb8dd454d65eb52be25d922e))
+- **(roadster)**: Add simulation types for roadster - ([6325926](https://github.com/skyisuniverse/simulation-tool/commit/6325926bd71205f3d93ed80d582565899aad4a66))
+- **(semi)**: Add simulation types for semi - ([389d474](https://github.com/skyisuniverse/simulation-tool/commit/389d4745f30901f3077d7aaedc8d13fd00c38293))
+- **(simulation-stack)**: Add RocketPy (rocket flight simulator), PyVista (3D analysis and visualization), gltf (3D Format) - ([317ad09](https://github.com/skyisuniverse/simulation-tool/commit/317ad0971ebda7951e12edb6c55c4f28453676c2))
+- **(simulation-techstack)**: Add antigravity & text-to-cad to docs on simulation techstack for Starship simulations - ([3d15dfc](https://github.com/skyisuniverse/simulation-tool/commit/3d15dfccef27c68f98bbc64dd632a7a4cd833184))
+- **(starlink)**: Add simulation types for starlink satellites - ([2fd0132](https://github.com/skyisuniverse/simulation-tool/commit/2fd01321d7f424dca81334f3033245cd67ef7688))
+- **(starship)**: Add Starship Simulation Considerations (types of sims to run for fully stacked starship) - ([8622dd9](https://github.com/skyisuniverse/simulation-tool/commit/8622dd9f5cbde2b73fd69bca86930b0c23a6a73e))
+- **(starship)**: Add  upper stage (ship) simulation considerations (types of simulations for ship) - ([4525602](https://github.com/skyisuniverse/simulation-tool/commit/452560238f95f52253d3298ffe57b32eb1c98a50))
+- **(starship)**: Add simulations file structure for starship (CFD & Aerodanymics, FEA & Structural Dynamics, Internal Fluid Dynamics & Propulsion, Multiphysics Coupling, Thermal & CHT Analysis) - ([19ae5e7](https://github.com/skyisuniverse/simulation-tool/commit/19ae5e74de7f33a74378a3aafd518829612d7e55))
+- **(starship)**: Add RocketPy, PyVista to simulation techstack docs for Starship simulations - ([79f69d5](https://github.com/skyisuniverse/simulation-tool/commit/79f69d5ad739b4d965500df94882665c2b28933a))
+- **(starship)**: Add docs on RocketPy, PyVista with Antigravity for simulations and visualizations (Starship 3D flight simulation & visualization) - ([7e2cbf2](https://github.com/skyisuniverse/simulation-tool/commit/7e2cbf268c5d46525cfc2291b0ba3a839a3ac4bf))
+- **(starship)**: Add docs on Antigravity with RocketPy, PyVista, text-to-cad for Starship simulations (limitations) - ([576e259](https://github.com/skyisuniverse/simulation-tool/commit/576e2599034e851d6b8e4229e524ee66fdbb7455))
+- **(starship-booster)**: Add starship super heavy booster Simulation Considerations (types of simulations for booster) - ([f86f38b](https://github.com/skyisuniverse/simulation-tool/commit/f86f38b44365c9bb959826e3c62b0e8a479085bf))
+- **(techstack)**: Add CFDTool to techstack docs (for modeling and simulation of fluid flows with coupled heat transfer) - ([75b68c8](https://github.com/skyisuniverse/simulation-tool/commit/75b68c8321967a6eceefc3eaa4fcca0d3834edc9))
+- **(wooden-shop)**: Add simulation types for a wooden shop - ([4d24bee](https://github.com/skyisuniverse/simulation-tool/commit/4d24bee88de7f8af0b40ab32119067b165bcdc6d))
+
+### ⚙️  Chore
+
+- **(release)**: V0.4.0 - ([8a69b32](https://github.com/skyisuniverse/simulation-tool/commit/8a69b3273f5b6fa3b7c5b074665b746a06b2515d))
+
 ## [0.4.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.3.0..v0.4.0) - 2026-12-02
 
 ### 🚀 Features
