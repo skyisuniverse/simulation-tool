@@ -1,5 +1,11 @@
 # Melting Furnace
 
+[melting furnace (amazon)](https://www.amazon.com/s?k=melting+furnace&crid=1P1FJI2ALPBBF&sprefix=melting+furnace%2Caps%2C1106&ref=nb_sb_ss_p13n-expert-pd-ops-ranker_2_15)
+
+[melting furnace (vevor)](https://www.vevor.com/s/melting-furnace)
+
+---
+
 From conversation with Gemini on [furnace (metal casting)](https://share.google/aimode/3Pw5mE0v2LnwOMRTc)
 
 A **metal casting furnace** is **a high-temperature chamber designed to melt solid metals or alloys into a uniform liquid state so they can be poured into a mold**. Furnaces are grouped by their heat source and scale, ranging from small tabletop units for jewelry to multi-ton industrial systems.
