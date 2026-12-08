@@ -4,6 +4,8 @@
 
 [melting furnace (vevor)](https://www.vevor.com/s/melting-furnace)
 
+[melting furnace kit](https://www.amazon.com/s?k=melting+furnace+kit&crid=2N1X0RTHS0TLL&sprefix=melting+furnace%2Caps%2C1984&ref=nb_sb_ss_p13n-expert-pd-ops-ranker_3_15)
+
 ---
 
 From conversation with Gemini on [furnace (metal casting)](https://share.google/aimode/3Pw5mE0v2LnwOMRTc)
