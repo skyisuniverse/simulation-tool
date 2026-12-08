@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.6.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.5.0..v0.6.0) - 2026-12-08
+
+### 🚀 Features
+
+- **(raptor-3-RVac-CAD-model)**: Add CAD model of raptor 3 vacuum (RVac) for Starship - ([f60e37f](https://github.com/skyisuniverse/simulation-tool/commit/f60e37f5a059061f62d2e8e1c1070a3c8b6ec14c))
+
+### 📚 Documentation
+
+- **(casting-accessories)**: Add article about casting accessories (metal casting) - ([f573192](https://github.com/skyisuniverse/simulation-tool/commit/f573192fd2731b52e7b7d869072f9621df513fbd))
+- **(casting-molds)**: Add article about casting molds (metal casting) - ([3933ee9](https://github.com/skyisuniverse/simulation-tool/commit/3933ee914894700b64100de1c418652da9a07b29))
+- **(crucible-tongs)**: Add article about crucible tongs (for metal casting) - ([8561339](https://github.com/skyisuniverse/simulation-tool/commit/8561339a42dc695b5d258038c464e4b367367d6a))
+- **(design-methodology)**: Add docs for design methodology (integrating version-controlled components CAD into products CAD with text-to-cad & antigravity & git) - ([1ee1ef1](https://github.com/skyisuniverse/simulation-tool/commit/1ee1ef117602610a8fc18c0d23adbc3f7e27e845))
+- **(forging)**: Add docs for forging (metal) - ([bdfc038](https://github.com/skyisuniverse/simulation-tool/commit/bdfc0381c0044ea4e2b77ce01c3eb787bd56543c))
+- **(furnace-metal-casting)**: Add article about furnace (metal casting) - ([a9f0767](https://github.com/skyisuniverse/simulation-tool/commit/a9f07671e66ff5b53191c302b1cf5ffa48402995))
+- **(melting-crucibles)**: Add article about melting crucibles (metal casting) - ([a623711](https://github.com/skyisuniverse/simulation-tool/commit/a623711305f0476c7d34e753cea0fcf80c31ead1))
+- **(metal-casting)**: Add articles about metal casting - ([bccb24c](https://github.com/skyisuniverse/simulation-tool/commit/bccb24ce2e5c195a6dded10ca7ab65dafc322e96))
+- **(protective-clothing)**: Add article about protective clothing (for metal casting) - ([ea56b68](https://github.com/skyisuniverse/simulation-tool/commit/ea56b689c4719867fd3c699c27664bbbe84df6c3))
+- **(raw-material)**: Add docs for raw material (steel) - ([89197bf](https://github.com/skyisuniverse/simulation-tool/commit/89197bfce194fc0b3b4e0ffa82eff077be85648f))
+
+### ⚙️  Chore
+
+- **(release)**: V0.5.0 - ([3436759](https://github.com/skyisuniverse/simulation-tool/commit/34367598934b538bfcb91150a62f270cca281135))
+
 ## [0.5.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.4.0..v0.5.0) - 2026-12-06
 
 ### 🚀 Features
