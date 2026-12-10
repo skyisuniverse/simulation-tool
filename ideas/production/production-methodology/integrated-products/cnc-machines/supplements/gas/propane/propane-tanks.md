@@ -1,5 +1,7 @@
 # Propane tanks
 
+## typical propane tank sized in us
+
 From conversation with Gemini on [typical propane tank sized in us](https://share.google/aimode/OLJuUb8FU1PkE3n3E)
 
 In the U.S., typical propane tanks range from **portable 20-pound grill cylinders up to 1,000-gallon stationary tanks** for large homes and light commercial use. Tanks are only filled to **80% capacity** to leave room for vapor expansion as temperatures change.
@@ -23,3 +25,33 @@ In the U.S., typical propane tanks range from **portable 20-pound grill cylinder
 You can check [AmeriGas Propane Tank Sizes](https://www.amerigas.com/about-propane/propane-tank-sizes) or [Ferrellgas Propane Tank Sizes](https://www.ferrellgas.com/tank-talk/blog-articles/understanding-the-various-propane-tank-sizes/) for more detail on above-ground vs. underground setups and installation options.
 
 If you tell me **what you plan to power** (appliances, home heating, workshop, or portable gear) and your **rough climate**, I can help narrow down the best tank size.
+
+---
+
+## 20 lb propane tank
+
+From conversation with Gemini on [20 lb propane tank](https://share.google/aimode/yKP4RX3t9yZ1L1Jvx)
+
+A **20 lb propane tank** **holds 20 pounds (about 4.6–4.7 gallons) of liquid propane at its safe 80% fill limit and weighs roughly 37 lb full** versus **17–18 lb empty**.
+
+### Key Specs & Weights
+
+- **Fuel capacity**: 20 lb of propane (~4.6–4.7 U.S. gallons at 80% fill, since liquid propane is roughly 4.1–4.2 lb/gal).
+
+- **Empty (tare) weight**: Typically 17–18 lb (check the stamped tare weight on the collar for the exact tank).
+
+- **Full gross weight**: Around 37 lb when filled to the full 20 lb rating.
+
+- **Typical vertical dimensions**: Roughly 12 in. in diameter and 17.8–18 in. tall (horizontal cylinders vary, such as ~17″ × 13″ × 12″).
+
+- **Valve & safety**: Modern tanks use an Overfill Prevention Device (OPD) valve (often a trilobular handwheel) and leave vapor headspace so the liquid can safely expand with temperature changes.
+
+### Common Uses & Refill Notes
+
+- **Typical appliances**: Grills, patio heaters, fire pits, camping gear, and small heaters or burners.
+
+- **Checking fuel level**: Weigh the tank on a scale and subtract the stamped tare weight to find the remaining pounds of propane.
+
+- **Refill vs. exchange**: Refilling by weight at a filling station typically puts in a full 20 lb, whereas some pre-filled tank exchange programs fill to around 15 lb. You can browse cylinders, gauges, and adapters on [Amazon Propane Tank 20 Lb listings](https://www.amazon.com/propane-tank-20-lb/s?k=propane+tank+20+lb) or check horizontal models like the [All Things BBQ Horizontal 20 lbs Propane Tank](https://www.atbbq.com/products/horizontal-propane-tank-20-lbs).
+
+What are you planning to use the **20 lb propane tank** for (such as a grill, heater, or torch/furnace setup), so I can share more relevant specs or runtime estimates?
