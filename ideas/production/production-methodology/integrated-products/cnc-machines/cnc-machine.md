@@ -1,11 +1,30 @@
 # CNC-machine
 
-What type of CNC-machine (s?) do we want to produce? Ideally, such that would be capable of producing parts for anything - from desktop tools / devices to rockets / rocket components.
+## CNC machine considerations
+
+As can be seen from [JD's Garage](https://www.youtube.com/@jdsgarage701) and [@DrDFlo](https://www.youtube.com/@DrDFlo) YouTube channels, CNC (Plasma) machines can be built in different ways, e.g.:
+
+- [CNC-machine with (metal) profile gantry with handheld torch](https://www.youtube.com/@jdsgarage701/videos)
+- [CNC-machine with extrusion gantry with pencil/handheld torch](https://www.youtube.com/watch?v=mbo6soXn_kQ)
+
+- [ ] What material is more preferable for the gantry? Why? When does material type for gantry (extrusion / profile) make difference (and when not)? (At what operating space size)?
+- [ ] What type of electronics bundle is more preferable? Why? e.g.:
+  - [Blackbox CNC Electronics Bundle](./components/electronic-components/controller-kits/blackbox-CNC-Electronics-Bundle.md)
+  - [RATTMMOTOR CNC Controller Kit](./components/electronic-components/controller-kits/RATTMMOTOR-CNC-Controller-Kit.md)
+  - etc. ?
+- [ ] Process [JD's Garage](https://www.youtube.com/@jdsgarage701) and [@DrDFlo](https://www.youtube.com/@DrDFlo) channels to extract useful ideas for optimal CNC-machine build
+
+
+
+---
+
+What type of CNC-machine (s?) do we want to produce? Ideally, such that would be capable of producing parts for anything - from desktop tools / devices / robots to rockets / rocket components.
 
 Consider a **multi-tool CNC** with:
 
 - [tools](./tools.md):
   - [plasma cutting (for metal)](./tools/plasma.md)
+  - [water cutting (for metal & other)]()
   - [laser (3D-printing metal)](laser.md)
   - stapler
   - saw
