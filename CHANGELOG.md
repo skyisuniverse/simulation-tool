@@ -3,6 +3,40 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.6.1](https://github.com/skyisuniverse/simulation-tool/compare/v0.6.0..v0.6.1) - 2026-12-14
+
+### 📚 Documentation
+
+- **(ai-agents)**: Add delta.dev -for shared context on what ai agents did and why, in the tools already used - ([75de026](https://github.com/skyisuniverse/simulation-tool/commit/75de026a8918ff9d5abe24cdf7123281ea896ae9))
+- **(casting)**: Add casting considerations (forge & furnace, sand/investment casting, etc.) - ([3d75db3](https://github.com/skyisuniverse/simulation-tool/commit/3d75db368b32ab389c2beefd81d8156560849359))
+- **(cnc-machine)**: Add electronics bundles to components, add CNC-machine considerations (based on JD's Garage & Dr.D-Flo builds, add water metal cutting article - ([e18c006](https://github.com/skyisuniverse/simulation-tool/commit/e18c006bb68dcc3740e0ae099517c5bab4bc3276))
+- **(database)**: Add dbdelve - Fast and lightweight DB Client made in Rust and GPUI - ([a598b33](https://github.com/skyisuniverse/simulation-tool/commit/a598b33950c802485e0023033db0851ace5c1d4b))
+- **(design-methodology)**: Add docs for git-versioning of 3D CAD-model generation - ([63e213e](https://github.com/skyisuniverse/simulation-tool/commit/63e213e5c2f9d6205e2b3f842f2aae40bb92c06c))
+- **(hex)**: Add hex - Local voice dictation for mac, windows and linux - ([83931d3](https://github.com/skyisuniverse/simulation-tool/commit/83931d3f5ae974cf08e8e105247188cbe5817822))
+- **(llms)**: Add docs for Kimi K 3.1. Pro (Consider Kimi K 3.1. Pro for 3D CAD-model generation) - ([de96316](https://github.com/skyisuniverse/simulation-tool/commit/de963163ea974efabc825051ab8148b7da56de19))
+- **(llms)**: Add article on https://vercel.com/blog/the-state-of-production-ai-in-2026 - ([4a1c978](https://github.com/skyisuniverse/simulation-tool/commit/4a1c978626710b34fa44247fc3e99772f52a3d44))
+- **(llms)**: Add models.dev - An open-source database of AI models - ([03d2b3e](https://github.com/skyisuniverse/simulation-tool/commit/03d2b3e2b4848d4c4838331fc251763b93f344c8))
+- **(materials-classification)**: Add materials classification for metal (steel), c45/1045, 4140, 1075, 5160 - ([4236e17](https://github.com/skyisuniverse/simulation-tool/commit/4236e17e78c0c3da4be0b27c73c0779301a0b572))
+- **(nema)**: Add article for NEMA - stepper motor standards - ([f8a109e](https://github.com/skyisuniverse/simulation-tool/commit/f8a109ee398cdbf55f6edf0dba2576583e1355d6))
+- **(omp)**: Add article about omp (coding ai agent with IDE) - ([6c67ffe](https://github.com/skyisuniverse/simulation-tool/commit/6c67ffee32b443b89159a621bbd9d32179e55c86))
+- **(opencode)**: Add article about opencode, the open source coding agent - ([9dac182](https://github.com/skyisuniverse/simulation-tool/commit/9dac182db0e2ff3fcf40090b3a052a9e6a96af7e))
+- **(production-methodology)**: Add stores with metal - ([c67f2ed](https://github.com/skyisuniverse/simulation-tool/commit/c67f2ede2c845568fb44a2e804e7b2f614bdaa8a))
+- **(products)**: Add list of possible integrated products with links to 3D models - ([80a90d2](https://github.com/skyisuniverse/simulation-tool/commit/80a90d225f2b367dfafe33ca51cbb94db6a92de4))
+- **(programming-language)**: Add blood - a safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler - ([7468743](https://github.com/skyisuniverse/simulation-tool/commit/746874315ec7a3891ba290dd34f49245280d4cac))
+- **(propane)**: Add article on propane in supplements for metal (casting, forging, etc.) - ([ef249a8](https://github.com/skyisuniverse/simulation-tool/commit/ef249a89c6d8525a6fc34ec2b316de3a0a27498c))
+- **(propane)**: Add article on propane tanks & sizes in us - ([87546ea](https://github.com/skyisuniverse/simulation-tool/commit/87546ea4b0ca48ae388f8391dbeab04656203f7f))
+- **(propane)**: Add data about 20 lb propane tank (for metal casting, forging, etc.) - ([5f73e7a](https://github.com/skyisuniverse/simulation-tool/commit/5f73e7a25daee449aeb2691905fe16932d402cec))
+- **(robots)**: Add ai-model considerations for humanoid robots - ([d35b424](https://github.com/skyisuniverse/simulation-tool/commit/d35b42423264f81de3c00f91eaa6297e35a0b81a))
+- **(stepper-motor)**: Add article about stepper motor - ([49e5dbb](https://github.com/skyisuniverse/simulation-tool/commit/49e5dbb78dc3b281dbeb3f7c97157fab6ee49b87))
+- **(stepper-motors)**: Add docs for stepper motors (different types) - ([7ea4b82](https://github.com/skyisuniverse/simulation-tool/commit/7ea4b8277654ad1f52eaeade97d9c6ac643bf030))
+- **(terminal)**: Add OpenTUI - a library to build terminal user interfaces (TUI) - ([381f058](https://github.com/skyisuniverse/simulation-tool/commit/381f058251550276a4553023a89448c68e6f1281))
+- **(ui)**: Add Rune: Native UI framework (A native GPU-rendered Rust UI framework for macOS, Windows, Linux, iOS, Android and the web) - ([66f1df2](https://github.com/skyisuniverse/simulation-tool/commit/66f1df20d3c7edf53d8c4c9376d1b450401ec94d))
+- **(ui)**: Add docs for GPUI - a  GPU-accelerated, open-source UI framework for Rust - ([e422d7c](https://github.com/skyisuniverse/simulation-tool/commit/e422d7c30233e35eb0debff571f42d04cb2bb5d4))
+
+### ⚙️  Chore
+
+- **(release)**: V0.6.0 - ([bad83b3](https://github.com/skyisuniverse/simulation-tool/commit/bad83b3aaf1fc725b589b17c00a5b389029a9999))
+
 ## [0.6.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.5.0..v0.6.0) - 2026-12-08
 
 ### 🚀 Features
