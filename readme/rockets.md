@@ -8,6 +8,10 @@
 
 ## Launch / Catch Towers
 
+- [MechaZilla v3 - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/mechazilla/mechazilla-v3.md)
+
+  ![](../CAD-models/test-text-to-cad-mechazilla-3/tmp/mechazilla_preview_hero.png)
+
 - [MechaZilla CAD Model](../ideas/production/production-methodology/integrated-products/rockets/mechazilla/mechazilla.md)
 
   ![](../CAD-models/test-text-to-cad-mechazilla/tmp/final_preview_catch.png)
