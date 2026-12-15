@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.7.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.6.1..v0.7.0) - 2026-12-15
+
+### 🚀 Features
+
+- **(airplane-CAD-model)**: Add a 3D CAD-model of an ev airplane generated with antigravity & text-to-cad - ([940b212](https://github.com/skyisuniverse/simulation-tool/commit/940b212a15812117090467fd491ae877630ea0ea))
+- **(mechazilla-v2-CAD-model)**: Add a 3D CAD-model of the mechazilla v2 launch / catch tower for Starships generated with antigravity & text-to-cad - ([a22e884](https://github.com/skyisuniverse/simulation-tool/commit/a22e884bd56058e8cbac6cf1183f6ea6200c8d29))
+- **(mechazilla-v3-CAD-model)**: Add a 3D CAD-model of the mechazilla v3 launch / catch tower for Starships generated with antigravity & text-to-cad - ([9d481a6](https://github.com/skyisuniverse/simulation-tool/commit/9d481a629bc92f6d97bae243dca61e45875d9ec9))
+- **(robots)**: Add a 3D CAD-model of a humanoid robot with metal components producible with a CNC plasma cutting machine, generated with Antigravity + text-to-cad - ([c5a6226](https://github.com/skyisuniverse/simulation-tool/commit/c5a62263cf941aeae4905d6c615e07d353103771))
+- **(robots)**: Add 3D CAD-model for a humanoid robot with off-the-shelf components (structural extrusions & carbon fiber tubes) - ([4e73813](https://github.com/skyisuniverse/simulation-tool/commit/4e7381369e52cdaa6e12b223faf54a7003ea7e90))
+- **(robovan-CAD-model)**: Add a 3D CAD-model of a Robovan generated with text-to-cad & antigravity - ([b36a285](https://github.com/skyisuniverse/simulation-tool/commit/b36a285cabc1de89cf269bac7ee43761bd0523d6))
+
+### 📚 Documentation
+
+- **(integrated-products)**: Update integrated products' with annotated images (from CAD-model generation) - ([d9c556a](https://github.com/skyisuniverse/simulation-tool/commit/d9c556a3b1d44aab85ead313497b280de6556e9b))
+- **(readme)**: Update README.md, add categories for 3D CAD-models (robots, buildings, cars, rockets, ships, satellites, etc.) - ([d0af6db](https://github.com/skyisuniverse/simulation-tool/commit/d0af6db27aee8a2ba420c9d0e2cd95973e29ed2d))
+- **(readme)**: Update README.md and nested readme pages with clearer images of 3D CAD-models - ([bfc74e3](https://github.com/skyisuniverse/simulation-tool/commit/bfc74e3206abaa9e33d0d7a2affd1662fbc7b9c4))
+- **(robots)**: Add docs for humanoid robot components from soldered.com - ([7e0ad89](https://github.com/skyisuniverse/simulation-tool/commit/7e0ad89d7aff415ccc2158acfbc8f5ce771207f9))
+- **(robots)**: Add docs for humanoid robot (metal)  components producible with a CNC Plasma cutting machine - ([f922246](https://github.com/skyisuniverse/simulation-tool/commit/f9222460ef13f1370e98fd3c3666571ee8cc9088))
+- **(robots)**: Add production methods of structural components for humanoid robots - ([f15c33a](https://github.com/skyisuniverse/simulation-tool/commit/f15c33a869c01cf9e1e3733cfaf6c65174f4b2de))
+
+### ⚙️  Chore
+
+- **(release)**: V0.6.1 - ([e6a5169](https://github.com/skyisuniverse/simulation-tool/commit/e6a5169077a8e8a8920870142170570ea1e2cfcd))
+
 ## [0.6.1](https://github.com/skyisuniverse/simulation-tool/compare/v0.6.0..v0.6.1) - 2026-12-14
 
 ### 📚 Documentation
