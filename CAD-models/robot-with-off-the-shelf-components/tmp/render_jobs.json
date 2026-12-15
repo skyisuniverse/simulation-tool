@@ -1,0 +1,10 @@
+[
+  {"input": "c85f4cb5-b126-54fc-814e-6221492bb447", "camera": "iso", "preview": true, "outputs": [{"path": "tmp/forge_h1_hero_preview.png", "width": 1600, "height": 1800}]},
+  {"input": "c85f4cb5-b126-54fc-814e-6221492bb447", "camera": "front", "outputs": [{"path": "tmp/forge_h1_front.png", "width": 1400, "height": 1800}]},
+  {"input": "c85f4cb5-b126-54fc-814e-6221492bb447", "camera": "right", "outputs": [{"path": "tmp/forge_h1_side.png", "width": 1400, "height": 1800}]},
+  {"input": "c85f4cb5-b126-54fc-814e-6221492bb447", "camera": "225:20", "preview": true, "outputs": [{"path": "tmp/forge_h1_back_3q.png", "width": 1600, "height": 1800}]},
+  {"input": "c85f4cb5-b126-54fc-814e-6221492bb447", "camera": "35:18", "preview": true, "jointValues": "walk_stride", "outputs": [{"path": "tmp/forge_h1_walk.png", "width": 1600, "height": 1800}]},
+  {"input": "c85f4cb5-b126-54fc-814e-6221492bb447", "camera": "25:15", "preview": true, "jointValues": "wave_hello", "outputs": [{"path": "tmp/forge_h1_wave.png", "width": 1600, "height": 1800}]},
+  {"input": "c85f4cb5-b126-54fc-814e-6221492bb447", "camera": "55:18", "preview": true, "jointValues": "deep_squat", "outputs": [{"path": "tmp/forge_h1_squat.png", "width": 1600, "height": 1800}]},
+  {"input": "87777731-d32e-5201-89b5-d3d64339685f", "camera": "35:18", "preview": true, "outputs": [{"path": "tmp/forge_h1_stand.png", "width": 1600, "height": 1800}]}
+]

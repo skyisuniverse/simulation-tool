@@ -3,7 +3,7 @@
 ## 3D CAD Models
 
 - [Robots](readme/robots.md)
-  ![](CAD-models/test-text-to-cad-humanoid-robot-img/4.png)
+  ![](CAD-models/test-text-to-cad-humanoid-robot/tmp/hero_34.png)
 - [Buildings](readme/buildings.md)
   ![](CAD-models/test-text-to-cad-wooden-shop-img/1.png)
 - [Cars](readme/cars.md)

@@ -2,8 +2,12 @@
 
 - [Humanoid Robot - CAD Model](../ideas/production/production-methodology/integrated-products/robots/humanoid-robot.md)
 
-  ![](../CAD-models/test-text-to-cad-humanoid-robot-img/4.png)
+  ![](../CAD-models/test-text-to-cad-humanoid-robot/tmp/hero_34.png)
 
 - [Humanoid Robot (producible with a CNC plasma machine) - CAD Model](../ideas/production/production-methodology/integrated-products/robots/humanoid-robot-producible-with-CNC-plasma-machine.md)
 
   ![](../CAD-models/robot-with-metal-components-CNC-plasma-machine/tmp/humanoid_preview.png)
+
+- [Humanoid Robot (with off the shelf components) - CAD Model](../ideas/production/production-methodology/integrated-products/robots/humanoid-robot-with-off-the-shelf-components.md)
+
+  ![](../CAD-models/robot-with-off-the-shelf-components/tmp/forge_h1_hero_preview.png)
