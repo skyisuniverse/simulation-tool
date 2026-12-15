@@ -4,21 +4,77 @@
 
 [Raptor 3 (Sea Level) - CAD Model - Screenshots](../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img)
 
+raptor3_hero_front
 ![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img/raptor3_hero_front.png)
 
+raptor3_hero_rear
 ![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img/raptor3_hero_rear.png)
 
+raptor3_posed_flip
 ![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img/raptor3_posed_flip.png)
 
+raptor3_powerhead_front
 ![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img/raptor3_powerhead_front.png)
 
+raptor3_powerhead_tvc
 ![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img/raptor3_powerhead_tvc.png)
 
+raptor3_bottom_bell
 ![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img/raptor3_bottom_bell.png)
 
+raptor3_cutaway
 ![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img/raptor3_cutaway.png)
 
+chamber_bottom
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/chamber_bottom.png)
 
+chamber_cut
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/chamber_cut.png)
+
+chamber_iso
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/chamber_iso.png)
+
+gimbal_cardan_top
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/gimbal_cardan_top.png)
+
+gimbal_tvc_side
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/gimbal_tvc_side.png)
+
+nozzle_cut
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/nozzle_cut.png)
+
+nozzle_iso
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/nozzle_iso.png)
+
+raptor3_bottom_bell
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_bottom_bell.png)
+
+raptor3_cutaway
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_cutaway.png)
+
+raptor3_hero_front
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_hero_front.png)
+
+raptor3_hero_rear
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_hero_rear.png)
+
+raptor3_posed_flip
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_posed_flip.png)
+
+raptor3_powerhead_front
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_powerhead_front.png)
+
+raptor3_powerhead_tvc
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_powerhead_tvc.png)
+
+tp_front
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/tp_front.png)
+
+tp_rear
+![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/tp_rear.png)
+
+
+---
 
 ![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img/1.png)
 
@@ -59,35 +115,3 @@
 ![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img/19.png)
 
 ![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level-img/20.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/chamber_bottom.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/chamber_cut.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/chamber_iso.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/gimbal_cardan_top.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/gimbal_tvc_side.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/nozzle_cut.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/nozzle_iso.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_bottom_bell.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_cutaway.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_hero_front.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_hero_rear.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_posed_flip.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_powerhead_front.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/raptor3_powerhead_tvc.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/tp_front.png)
-
-![](../../../../../../../../CAD-models/test-text-to-cad-raptor-3-sea-level/tmp/tp_rear.png)

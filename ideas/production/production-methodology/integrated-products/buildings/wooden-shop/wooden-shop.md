@@ -4,36 +4,52 @@
 
 [Wooden Shop - CAD Model - Screenshots](../../../../../../CAD-models/test-text-to-cad-wooden-shop-img)
 
+shop_hero_closed
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/shop_hero_closed.png)
 
+shop_hero_open
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/shop_hero_open.png)
 
+shop_interior_cutaway
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/shop_interior_cutaway.png)
 
+shop_rear_iso
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/shop_rear_iso.png)
 
+shop_right_elev
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/shop_right_elev.png)
 
+shop_structure_only
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/shop_structure_only.png)
 
+envelope_back_iso
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/envelope_back_iso.png)
 
+envelope_front_iso
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/envelope_front_iso.png)
 
+foundation_iso
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/foundation_iso.png)
 
+framing_iso
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/framing_iso.png)
 
+interior_back_iso
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/interior_back_iso.png)
 
+interior_iso
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/interior_iso.png)
 
+openings_closed
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/openings_closed.png)
 
+openings_open
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/openings_open.png)
 
+shop_floor_plan
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/shop_floor_plan.png)
 
+shop_front_elev
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop/tmp/shop_front_elev.png)
 
 ![](../../../../../../CAD-models/test-text-to-cad-wooden-shop-img/1.png)

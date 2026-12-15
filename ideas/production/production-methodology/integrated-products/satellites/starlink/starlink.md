@@ -4,6 +4,55 @@
 
 [Starlink - CAD Model - Screenshots](../../../../../../CAD-models/test-text-to-cad-starlink-img)
 
+starlink_stowed
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/starlink_stowed.png)
+
+starlink_unlatched
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/starlink_unlatched.png)
+
+starlink_unfolding_preview
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/starlink_unfolding_preview.png)
+
+
+starlink_deployed_preview
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/starlink_deployed_preview.png)
+
+starlink_sun_tracking
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/starlink_sun_tracking.png)
+
+starlink_bus_aft_close
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/starlink_bus_aft_close.png)
+
+starlink_bus_fwd_close
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/starlink_bus_fwd_close.png)
+
+
+bus_iso
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/bus_iso.png)
+
+isl_close
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/isl_close.png)
+
+payload_bottom
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/payload_bottom.png)
+
+propulsion_aft
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/propulsion_aft.png)
+
+sada_yoke
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/sada_yoke.png)
+
+solar_panel
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/solar_panel.png)
+
+starlink_nadir_bus
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/starlink_nadir_bus.png)
+
+starlink_nadir_preview
+![](../../../../../../CAD-models/test-text-to-cad-starlink/tmp/starlink_nadir_preview.png)
+
+---
+
 ![](../../../../../../CAD-models/test-text-to-cad-starlink-img/1.png)
 
 ![](../../../../../../CAD-models/test-text-to-cad-starlink-img/2.png)

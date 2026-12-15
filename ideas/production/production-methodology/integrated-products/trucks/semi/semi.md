@@ -4,6 +4,35 @@
 
 [Semi - CAD Model (v1) - Screenshots](../../../../../../CAD-models/test-text-to-cad-semi-img)
 
+semi_hero_front
+![](../../../../../../CAD-models/test-text-to-cad-semi/tmp/semi_hero_front.png)
+
+semi_rear_view
+![](../../../../../../CAD-models/test-text-to-cad-semi/tmp/semi_rear_view.png)
+
+semi_test_angle
+![](../../../../../../CAD-models/test-text-to-cad-semi/tmp/semi_test_angle.png)
+
+semi_side_ortho
+![](../../../../../../CAD-models/test-text-to-cad-semi/tmp/semi_side_ortho.png)
+
+semi_side_profile
+![](../../../../../../CAD-models/test-text-to-cad-semi/tmp/semi_side_profile.png)
+
+profile_cab_front
+![](../../../../../../CAD-models/test-text-to-cad-semi/tmp/profile_cab_front.png)
+
+chassis
+![](../../../../../../CAD-models/test-text-to-cad-semi/tmp/chassis.png)
+
+steer_wheel
+![](../../../../../../CAD-models/test-text-to-cad-semi/tmp/steer_wheel.png)
+
+drive_wheel
+![](../../../../../../CAD-models/test-text-to-cad-semi/tmp/drive_wheel.png)
+
+---
+
 ![](../../../../../../CAD-models/test-text-to-cad-semi-img/test-text-to-cad-semi-1.png)
 
 ![](../../../../../../CAD-models/test-text-to-cad-semi-img/test-text-to-cad-semi-2.png)
