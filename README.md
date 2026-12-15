@@ -5,17 +5,17 @@
 - [Robots](readme/robots.md)
   ![](CAD-models/test-text-to-cad-humanoid-robot/tmp/hero_34.png)
 - [Buildings](readme/buildings.md)
-  ![](CAD-models/test-text-to-cad-wooden-shop-img/1.png)
+  ![](CAD-models/test-text-to-cad-wooden-shop/tmp/shop_hero_closed.png)
 - [Cars](readme/cars.md)
-  ![](CAD-models/test-text-to-cad-roadster-img/7.png)
+  ![](CAD-models/test-text-to-cad-roadster-img/roadster-preview.webp)
 - [Trucks](readme/trucks.md)
-  ![](CAD-models/test-text-to-cad-semi-2-img/2.png)
+  ![](CAD-models/test-text-to-cad-semi-2/tmp/semi_hero_v2.png)
 - [Rockets](readme/rockets.md)
-  ![](CAD-models/test-text-to-cad-starship-img/full-stacked/test-text-to-cad-starship-img-fullstack-11.png)
+  ![](CAD-models/test-text-to-cad-starship/tmp/final_leeward.png)
 - [Sattelites](readme/satellites.md)
-  ![](CAD-models/test-text-to-cad-starlink-img/13.png)
+  ![](CAD-models/test-text-to-cad-starlink/tmp/starlink_bus_aft_close.png)
 - [Ships](readme/ships.md)
-  ![](CAD-models/test-text-to-cad-container-ship-img/3.png)
+  ![](CAD-models/test-text-to-cad-container-ship/tmp/ship_hero_final.png)
 
 ## Gitub Project
 
