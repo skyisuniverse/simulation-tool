@@ -1,0 +1,10 @@
+[
+  {"input": "1ab08d8a-c532-5082-916b-4b544bf2ac59", "camera": "40:20", "preview": true, "outputs": [{"path": "tmp/ev_hero_iso.png", "width": 1600, "height": 1100}]},
+  {"input": "1ab08d8a-c532-5082-916b-4b544bf2ac59", "camera": "225:22", "preview": true, "outputs": [{"path": "tmp/ev_rear_iso.png", "width": 1600, "height": 1100}]},
+  {"input": "1ab08d8a-c532-5082-916b-4b544bf2ac59", "camera": "front", "preview": true, "outputs": [{"path": "tmp/ev_side.png", "width": 1600, "height": 900}]},
+  {"input": "1ab08d8a-c532-5082-916b-4b544bf2ac59", "camera": "top", "preview": true, "outputs": [{"path": "tmp/ev_top.png", "width": 1600, "height": 1200}]},
+  {"input": "1ab08d8a-c532-5082-916b-4b544bf2ac59", "camera": "right", "preview": true, "outputs": [{"path": "tmp/ev_front.png", "width": 1600, "height": 900}]},
+  {"input": "1ab08d8a-c532-5082-916b-4b544bf2ac59", "camera": "42:-18", "preview": true, "jointValues": "cruise", "outputs": [{"path": "tmp/ev_cruise_below.png", "width": 1600, "height": 1100}]},
+  {"input": "1ab08d8a-c532-5082-916b-4b544bf2ac59", "camera": "215:18", "preview": true, "jointValues": "takeoff", "outputs": [{"path": "tmp/ev_takeoff.png", "width": 1600, "height": 1100}]},
+  {"input": "1ab08d8a-c532-5082-916b-4b544bf2ac59", "camera": "front", "display": {"mode": "solid", "clip": {"enabled": true, "axis": "y", "at": 0, "invert": true}}, "outputs": [{"path": "tmp/ev_cutaway.png", "width": 1600, "height": 900}]}
+]
