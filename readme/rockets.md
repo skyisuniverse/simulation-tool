@@ -12,6 +12,10 @@
 
   ![](../CAD-models/test-text-to-cad-mechazilla-3/tmp/mechazilla_preview_hero.png)
 
+- [MechaZilla v2 - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/mechazilla/mechazilla-v2.md)
+
+  ![](../CAD-models/test-text-to-cad-mechazilla-2/tmp/mechazilla_preview.png)
+
 - [MechaZilla CAD Model](../ideas/production/production-methodology/integrated-products/rockets/mechazilla/mechazilla.md)
 
   ![](../CAD-models/test-text-to-cad-mechazilla/tmp/final_preview_catch.png)
