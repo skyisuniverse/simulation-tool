@@ -1,82 +1,21 @@
 # 3D Engineering Simulation Tool
 
-## CAD Models
+## 3D CAD Models
 
-- [Raptor 3 (Sea Level) - CAD Model](ideas/production/production-methodology/integrated-products/rockets/starship/components/raptor-3/raptor-3-sea-level.md)
-
-  ![](CAD-models/test-text-to-cad-raptor-3-sea-level-img/20.png)
-
-- [Raptor 3 Vacuum (RVac) - CAD Model](ideas/production/production-methodology/integrated-products/rockets/starship/components/raptor-3/raptor-3-vacuum-RVac.md)
-
-  ![](CAD-models/test-text-to-cad-raptor-3-rvac-img/11.png)
-
-- [Wooden Shop - CAD Model](ideas/production/production-methodology/integrated-products/buildings/wooden-shop/wooden-shop.md)
-
-  ![](CAD-models/test-text-to-cad-wooden-shop-img/1.png)
-
-- [Humanoid Robot - CAD Model](ideas/production/production-methodology/integrated-products/robots/humanoid-robot.md)
-
+- [Robots](readme/robots.md)
   ![](CAD-models/test-text-to-cad-humanoid-robot-img/4.png)
-
-- [Humanoid Robot (producible with a CNC plasma machine) - CAD Model](ideas/production/production-methodology/integrated-products/robots/humanoid-robot-producible-with-CNC-plasma-machine.md)
-
-  ![](CAD-models/robot-with-metal-components-CNC-plasma-machine/tmp/humanoid_preview.png)
-
-- [Starship CAD Model](ideas/production/production-methodology/integrated-products/rockets/starship/starship.md)
-
-  ![](CAD-models/test-text-to-cad-starship-img/full-stacked/test-text-to-cad-starship-img-fullstack-11.png)
-
-- [MechaZilla CAD Model](ideas/production/production-methodology/integrated-products/rockets/mechazilla/mechazilla.md)
-
-  ![](CAD-models/test-text-to-cad-mechazilla-img/1.png)
-
-- [Starlink CAD Model](ideas/production/production-methodology/integrated-products/satellites/starlink/starlink.md)
-
-  ![](CAD-models/test-text-to-cad-starlink-img/13.png)
-
-- [Roadster CAD Model](ideas/production/production-methodology/integrated-products/cars/tesla/roadster/roadster.md)
-
+- [Buildings](readme/buildings.md)
+  ![](CAD-models/test-text-to-cad-wooden-shop-img/1.png)
+- [Cars](readme/cars.md)
   ![](CAD-models/test-text-to-cad-roadster-img/7.png)
-
-- [Roadster (v2) CAD Model](ideas/production/production-methodology/integrated-products/cars/tesla/roadster-v2/roadster-v2.md)
-
-  ![](CAD-models/test-text-to-cad-roadster-2-img/1.png)
-
-- [Cybertruck CAD Model](ideas/production/production-methodology/integrated-products/cars/tesla/cybertruck/cybertruck.md)
-
-  ![](CAD-models/test-text-to-cad-cybertruck-img/10.png)
-
-- [Semi Truck CAD Model (v2)](ideas/production/production-methodology/integrated-products/trucks/semi/semi-v2.md)
-
+- [Trucks](readme/trucks.md)
   ![](CAD-models/test-text-to-cad-semi-2-img/2.png)
-
-- [Semi CAD Model (v1)](ideas/production/production-methodology/integrated-products/trucks/semi/semi.md)
-
-  ![](CAD-models/test-text-to-cad-semi-img/test-text-to-cad-semi-1.png)
-
-- [EV Bulker CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-bulk-carrier-ship-(bulker)/ev-bulk-carrier-ship-(bulker).md)
-
-  ![](CAD-models/test-text-to-cad-bulker-ship-img/2.png)
-
-- [EV Container ship CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-container-ship/ev-container-ship.md)
-
+- [Rockets](readme/rockets.md)
+  ![](CAD-models/test-text-to-cad-starship-img/full-stacked/test-text-to-cad-starship-img-fullstack-11.png)
+- [Sattelites](readme/satellites.md)
+  ![](CAD-models/test-text-to-cad-starlink-img/13.png)
+- [Ships](readme/ships.md)
   ![](CAD-models/test-text-to-cad-container-ship-img/3.png)
-
-- [EV Roll-on/Roll-off Ship CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-rollon-rollof-ship/ev-rollon-rollof-ship.md)
-
-  ![](CAD-models/text-to-cad-rollon-rolloff-ship-img/14.png)
-
-- [EV Tanker ship for crude oil - CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-tanker-ship-for-crude-oil/ev-tanker-ship-for-crude-oil.md)
-
-  ![](CAD-models/test-text-to-cad-tanker-ship-for-crude-oil-img/8.png)
-
-- [EV Tanker ship for crude oil - CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-gas-tanker/ev-gas-tanker.md)
-
-  ![](CAD-models/test-text-to-cad-gas-tanker-img/2.png)
-
-- [EV Chemical Tanker - CAD Model](ideas/production/production-methodology/integrated-products/ships/ev-chemical-tanker/ev-chemical-tanker.md)
-
-  ![](CAD-models/test-text-to-cad-chemical-tanker-img/2.png)
 
 ## Gitub Project
 
