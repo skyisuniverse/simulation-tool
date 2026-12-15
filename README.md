@@ -16,6 +16,8 @@
   ![](CAD-models/test-text-to-cad-starlink/tmp/starlink_bus_aft_close.png)
 - [Ships](readme/ships.md)
   ![](CAD-models/test-text-to-cad-container-ship/tmp/ship_hero_final.png)
+- [Buses](readme/buses.md)
+  ![](CAD-models/robovan/tmp/hero_boarding.png)
 
 ## Gitub Project
 
