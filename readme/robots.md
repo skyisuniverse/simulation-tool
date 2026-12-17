@@ -11,3 +11,9 @@
 - [Humanoid Robot (with off the shelf components) - CAD Model](../ideas/production/production-methodology/integrated-products/robots/humanoid-robot-with-off-the-shelf-components.md)
 
   ![](../CAD-models/robot-with-off-the-shelf-components/tmp/forge_h1_hero_preview.png)
+
+## Robot hands
+
+- [Dexterous Hand producible with a CNC plasma cutting machine - CAD Model](../ideas/production/production-methodology/integrated-products/robots/dexterous-hand-producible-with-CNC-plasma-cutting-machine.md)
+
+  ![](../CAD-models/dexterous-hand-with-metal-components-CNC-plasma-machine/tmp/hand_open_back.png)
