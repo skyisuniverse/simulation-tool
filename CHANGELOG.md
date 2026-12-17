@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.8.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.7.0..v0.8.0) - 2026-12-17
+
+### 🚀 Features
+
+- **(dexterous-hand-CAD-model)**: Add a 3D CAD-model of a dexterous robot hand with (metal) components producible with a CNC Plasma Cutting Machine - ([f593311](https://github.com/skyisuniverse/simulation-tool/commit/f593311b27ab2a77c5fe2bcd36092697b4a5dea3))
+
+### 📚 Documentation
+
+- **(robot)**: Add article on categories of components for a humanoid robot - ([d04f582](https://github.com/skyisuniverse/simulation-tool/commit/d04f582ca122d9288912a73002a68d42b405b666))
+- **(robots)**: Add docs on stores for humanoid robot components - ([4aeae0f](https://github.com/skyisuniverse/simulation-tool/commit/4aeae0f1addc985f6d2925269d8e8c136856ae10))
+
+### ⚙️  Chore
+
+- **(release)**: V0.7.0 - ([754504a](https://github.com/skyisuniverse/simulation-tool/commit/754504ae07f5c394c2314dd8b68f72da2cbd05d1))
+
 ## [0.7.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.6.1..v0.7.0) - 2026-12-15
 
 ### 🚀 Features
