@@ -1,0 +1,45 @@
+[
+  {
+    "input": "49bb999f-212d-5122-981d-021962a3df78",
+    "jointValues": "center_ready",
+    "preview": true,
+    "camera": "-38:24",
+    "outputs": [{"path": "tmp/final_hero.png", "width": 2000, "height": 1400}]
+  },
+  {
+    "input": "49bb999f-212d-5122-981d-021962a3df78",
+    "jointValues": "home",
+    "camera": "-40:22",
+    "outputs": [{"path": "tmp/final_home.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "49bb999f-212d-5122-981d-021962a3df78",
+    "jointValues": "far_corner",
+    "camera": "-40:22",
+    "outputs": [{"path": "tmp/final_far.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "49bb999f-212d-5122-981d-021962a3df78",
+    "jointValues": "pierce_touch",
+    "camera": {
+      "position": [-620, -960, 1140],
+      "target": [-250, -520, 1020],
+      "up": [0, 0, 1],
+      "orthographicHalfHeight": 290
+    },
+    "output": {"tightFrame": false},
+    "outputs": [{"path": "tmp/macro_z_head.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "49bb999f-212d-5122-981d-021962a3df78",
+    "jointValues": "center_ready",
+    "camera": {
+      "position": [1320, -480, 1080],
+      "target": [825, -40, 940],
+      "up": [0, 0, 1],
+      "orthographicHalfHeight": 290
+    },
+    "output": {"tightFrame": false},
+    "outputs": [{"path": "tmp/macro_y_carriage.png", "width": 1600, "height": 1200}]
+  }
+]

@@ -1,5 +1,81 @@
 # CNC-machine
 
+[CNC-machine - CAD Model](../../../../../CAD-models/CNC-machine) (generated with [text-to-cad](ideas/techstack/text-to-cad/text-to-cad.md))
+
+[CNC-machine - CAD Model - Screenshots](../../../../../CAD-models/CNC-machine/tmp)
+
+final_hero
+![](../../../../../CAD-models/CNC-machine/tmp/final_hero.png)
+
+closeup_y_carriage
+![](../../../../../CAD-models/CNC-machine/tmp/closeup_y_carriage.png)
+
+closeup_z_head
+![](../../../../../CAD-models/CNC-machine/tmp/closeup_z_head.png)
+
+final_far
+![](../../../../../CAD-models/CNC-machine/tmp/final_far.png)
+
+final_home
+![](../../../../../CAD-models/CNC-machine/tmp/final_home.png)
+
+frame_iso
+![](../../../../../CAD-models/CNC-machine/tmp/frame_iso.png)
+
+gantry_front
+![](../../../../../CAD-models/CNC-machine/tmp/gantry_front.png)
+
+gantry_rear
+![](../../../../../CAD-models/CNC-machine/tmp/gantry_rear.png)
+
+machine_far
+![](../../../../../CAD-models/CNC-machine/tmp/machine_far.png)
+
+machine_hero
+![](../../../../../CAD-models/CNC-machine/tmp/machine_hero.png)
+
+machine_home
+![](../../../../../CAD-models/CNC-machine/tmp/machine_home.png)
+
+machine_rear
+![](../../../../../CAD-models/CNC-machine/tmp/machine_rear.png)
+
+macro_y_carriage
+![](../../../../../CAD-models/CNC-machine/tmp/macro_y_carriage.png)
+
+macro_z_head
+![](../../../../../CAD-models/CNC-machine/tmp/macro_z_head.png)
+
+sheet_3mm_01
+![](../../../../../CAD-models/CNC-machine/tmp/sheet_3mm_01.png)
+
+sheet_3mm_02
+![](../../../../../CAD-models/CNC-machine/tmp/sheet_3mm_02.png)
+
+sheet_3mm_03
+![](../../../../../CAD-models/CNC-machine/tmp/sheet_3mm_03.png)
+
+sheet_5mm_01
+![](../../../../../CAD-models/CNC-machine/tmp/sheet_5mm_01.png)
+
+sheet_5mm_02
+![](../../../../../CAD-models/CNC-machine/tmp/sheet_5mm_02.png)
+
+sheet_5mm_03
+![](../../../../../CAD-models/CNC-machine/tmp/sheet_5mm_03.png)
+
+structure_only
+![](../../../../../CAD-models/CNC-machine/tmp/structure_only.png)
+
+water_table_iso
+![](../../../../../CAD-models/CNC-machine/tmp/water_table_iso.png)
+
+y_rail_end
+![](../../../../../CAD-models/CNC-machine/tmp/y_rail_end.png)
+
+z_axis_iso
+![](../../../../../CAD-models/CNC-machine/tmp/z_axis_iso.png)
+
 ## CNC machine considerations
 
 As can be seen from [JD's Garage](https://www.youtube.com/@jdsgarage701) and [@DrDFlo](https://www.youtube.com/@DrDFlo) YouTube channels, CNC (Plasma) machines can be built in different ways, e.g.:

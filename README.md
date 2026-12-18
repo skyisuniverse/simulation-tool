@@ -2,6 +2,8 @@
 
 ## 3D CAD Models
 
+- [CNC-machines](readme/cnc-machines.md)
+  ![](CAD-models/CNC-machine/tmp/final_hero.png)
 - [Robots](readme/robots.md)
   ![](CAD-models/test-text-to-cad-humanoid-robot/tmp/hero_34.png)
 - [Buildings](readme/buildings.md)
