@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.9.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.8.0..v0.9.0) - 2026-12-18
+
+### 🚀 Features
+
+- **(cnc-machine-CAD-model)**: Add a 3D CAD-model of a CNC-machine (for cutting metal, etc.) - ([000267a](https://github.com/skyisuniverse/simulation-tool/commit/000267a68384af936867f95834119d23a190754a))
+
+### 📚 Documentation
+
+- **(robots)**: Add file structure for humanoid robot components - ([6cdc5aa](https://github.com/skyisuniverse/simulation-tool/commit/6cdc5aa1afc20e5d81f93199c6e248d9f500e81a))
+- **(robots)**: Add article on transmission & tendon mechanisms - ([978f2a1](https://github.com/skyisuniverse/simulation-tool/commit/978f2a18352aa2a6c4465ec9eb9c787f2e588c1c))
+- **(robots)**: Add article on bearings & bushings (categorization) - ([314e5fe](https://github.com/skyisuniverse/simulation-tool/commit/314e5fed1ade161c0df7f2f37407471dbacca0eb))
+- **(robots)**: Add article about a drivetrain (actuation system) of a humanoid robot - ([f674ebe](https://github.com/skyisuniverse/simulation-tool/commit/f674ebee286e9c95c42f0b80f4e99a9b155b3a6d))
+- **(robots)**: Add article on end effectors for humanoid robots - ([0e9d815](https://github.com/skyisuniverse/simulation-tool/commit/0e9d815776df692a84e7835478e59c958f625024))
+- **(robots)**: Add an article about endoskeleton - structural skeleton / frame of a humanoid robot - ([e4cc839](https://github.com/skyisuniverse/simulation-tool/commit/e4cc839189a6e3a8e80edcc252a8ee038f14d90f))
+- **(robots)**: Add article about outer shell and cosmesis (exterior, bodywork, enclosure & ergonomics) for a humanoid robot - ([ffa454e](https://github.com/skyisuniverse/simulation-tool/commit/ffa454e733a807f4ed3d662e496d22104d020027))
+
+### ⚙️  Chore
+
+- **(release)**: V0.8.0 - ([35e5020](https://github.com/skyisuniverse/simulation-tool/commit/35e5020432f08de7fc2cbf33cfcff83a027047a2))
+
 ## [0.8.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.7.0..v0.8.0) - 2026-12-17
 
 ### 🚀 Features
