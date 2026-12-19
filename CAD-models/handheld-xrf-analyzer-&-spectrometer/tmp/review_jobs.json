@@ -1,0 +1,40 @@
+[
+  {
+    "input": "fbf582b5-1c25-53a1-935f-7e0aab5f5863",
+    "camera": "42:18",
+    "preview": true,
+    "outputs": [{"path": "tmp/xrf_hero_front.png", "width": 1800, "height": 1350}]
+  },
+  {
+    "input": "fbf582b5-1c25-53a1-935f-7e0aab5f5863",
+    "camera": "222:24",
+    "preview": true,
+    "outputs": [{"path": "tmp/xrf_hero_rear.png", "width": 1800, "height": 1350}]
+  },
+  {
+    "input": "fbf582b5-1c25-53a1-935f-7e0aab5f5863",
+    "camera": "front",
+    "display": {"mode": "solid", "clip": {"enabled": true, "axis": "y", "at": 0.0, "invert": true}},
+    "outputs": [{"path": "tmp/xrf_cutaway_standby.png", "width": 1800, "height": 1350}]
+  },
+  {
+    "input": "fbf582b5-1c25-53a1-935f-7e0aab5f5863",
+    "camera": "front",
+    "jointValues": "measuring_alloy",
+    "display": {"mode": "solid", "clip": {"enabled": true, "axis": "y", "at": 0.0, "invert": true}},
+    "outputs": [{"path": "tmp/xrf_cutaway_measuring.png", "width": 1800, "height": 1350}]
+  },
+  {
+    "input": "fbf582b5-1c25-53a1-935f-7e0aab5f5863",
+    "camera": "48:18",
+    "jointValues": "battery_swap",
+    "preview": true,
+    "outputs": [{"path": "tmp/xrf_battery_swap.png", "width": 1800, "height": 1350}]
+  },
+  {
+    "input": "fbf582b5-1c25-53a1-935f-7e0aab5f5863",
+    "camera": "42:20",
+    "display": {"mode": "solid", "hidden": ["housing_right", "bumper_yellow_right", "heatsink_right_asm", "nose_bumper_yellow"]},
+    "outputs": [{"path": "tmp/xrf_open_internals.png", "width": 1800, "height": 1350}]
+  }
+]

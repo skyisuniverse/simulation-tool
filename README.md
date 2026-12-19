@@ -2,6 +2,8 @@
 
 ## 3D CAD Models
 
+- [Materials](readme/materials.md)
+  ![](CAD-models/handheld-xrf-analyzer-&-spectrometer/tmp/xrf_hero_front.png)
 - [CNC-machines](readme/cnc-machines.md)
   ![](CAD-models/CNC-machine/tmp/final_hero.png)
 - [Robots](readme/robots.md)

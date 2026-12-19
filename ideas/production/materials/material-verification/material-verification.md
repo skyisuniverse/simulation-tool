@@ -2,7 +2,7 @@
 
 
 XRF Handheld Analyzer (Niton_XL2_980_Plus_grade_ID_6061_Aluminum)
-![](../../../img/handheld-xrf-analyzer/Niton_XL2_980_Plus_grade_ID_6061_Aluminum.png)
+![](../../../../img/handheld-xrf-analyzer/Niton_XL2_980_Plus_grade_ID_6061_Aluminum.png)
 
 [XRF Handheld Analyzer](https://www.spectro.com/Products/Handheld-XRF-Analyzer) (spectro.com)
 
@@ -66,6 +66,63 @@ If you tell me:
 • Whether you need **exact lab-grade numbers** or a **quick shop check**
 
 I can recommend the fastest way to verify it.
+
+----
+
+## purchasing handheld XRF analyzers, LIBS spectrometers, and chemical spot test kits
+
+From conversation with Gemini on [purchasing handheld XRF analyzers, LIBS spectrometers, and chemical spot test kits](https://share.google/aimode/le5bRzq3S4Edn3yZa)
+
+> Can you provide links to buy tools mentioned above? e.g. Handheld XRF Analyzer, Handheld LIBS, etc. in existing online stores / shops?
+
+You can buy **handheld XRF analyzers**, **LIBS spectrometers**, and **chemical spot test kits** through specialized analytical equipment dealers, industrial suppliers, and general online marketplaces. Because XRF and LIBS units are expensive industrial instruments (often costing thousands to tens of thousands of dollars), many suppliers also offer rentals or certified pre-owned units.
+
+
+### Handheld XRF Analyzers (Non-Destructive Alloy ID)
+
+- **Alloy Geek**
+	- **Offerings**. Sells new and pre-owned handheld XRF guns configured for scrap sorting and fabrication QC, alongside weekly and monthly rental options.
+	- **Action**. Browse and request quotes directly on the [Alloy Geek XRF Analyzer](https://alloygeek.com/pages/xrf-analyzer) store page.
+- **Harper Surveying**
+	- **Offerings**. Stocks new and used handheld XRF units from major manufacturers including Thermo Scientific Niton, Olympus Vanta, Bruker S1 TITAN, and Hitachi Oxford.
+	- **Action**. View models and listed pricing in the [Harper Surveying XRF Catalog](https://harpersurveying.com/product-category/xrf-analyzers/).
+- **The XRF Company**
+	- **Offerings**. Specializes in certified pre-owned units and short-term rentals (daily, weekly, biweekly) for standard alloy verification.
+	- **Action**. Check rental and purchase availability on [The XRF Company Alloy Collection](https://shop.xrfcompany.com/collections/standard-alloy-analyzers).
+- **eBay Industrial XRF Listings**
+	- **Offerings**. Secondary market listings for pre-owned and refurbished Olympus DELTA, Thermo Scientific Niton, and Bruker S1 units.
+	- **Action**. Browse active listings on [eBay Handheld XRF Analyzers](https://www.ebay.com/shop/handheld-xrf-analyzer?_nkw=hand-held+xrf+analyzer).
+
+### Handheld LIBS Analyzers (Laser-Based, Detects Carbon)
+
+- **VeriChek Technical Services**
+	- **Offerings**. Supplies handheld LIBS metal analyzers, including the Hitachi Vulcan series, for positive material identification without X-ray radiation.
+	- **Action**. Explore models and request pricing through [VeriChek LIBS Analyzers](https://verichek.net/equipment/libs/).
+- **The XRF Company LIBS Collection**
+	- **Offerings**. Carries factory-refurbished handheld LIBS guns (such as the Hitachi Vulcan Expert) with lease-to-own and rental programs.
+	- **Action**. View inventory on [The XRF Company LIBS Showroom](https://shop.xrfcompany.com/collections/libs-laser-collection).
+- Labnics Equipment
+	- **Offerings**. Direct supplier of the NLIBS-100 handheld laser analyzer designed for rapid on-site aluminum and alloy grade identification.
+	- **Action**. View technical specifications and order inquiries on the [Labnics NLIBS-100 Page](https://www.labnics.com/handheld-libs-analyzer/nlibs-100).
+
+### Chemical Spot Test Kits (Budget Shop Verification)
+
+- **MATinspired Webshop**
+	- **Offerings**. Dedicated chemical test kits including the TK05 kit for differentiating 304 and 316 stainless steel, plus weld macro-etch and ferroxyl test kits.
+	- **Action**. Order specific reagent kits from the [MATinspired Webshop](https://www.matinspired.com/webshop/).
+- **Koslow Scientific**
+	- **Offerings**. Industrial electro-chemical spot test kits such as the Passi-Color 1626 kit for detecting free iron and verifying stainless steel grades.
+	- **Action**. Purchase directly on [Koslow Scientific](https://koslow.com/products/passi-color-kit-1626).
+- **Amazon & AliExpress Reagent Drops**
+	- **Offerings**. Low-cost acid/manganese indicator drop bottles for quick shop checks between 201, 301, 304, and 316 stainless steel grades.
+	- **Action**. Compare multi-grade drop testers on [Amazon Stainless Steel Testers](https://aliexpress.ru/item/1005012890399698.html?utm_referrer=https%3A%2F%2Fwww.google.com%2F&gatewayAdapt=glo2rus) or [AliExpress Metal Identification Reagents](https://aliexpress.ru/item/1005012890399698.html?gatewayAdapt=glo2rus).
+
+If you let me know:
+
+- **Your approximate budget** (e.g., low-cost shop reagents vs. professional analyzer)
+- **Shipping destination** or whether you prefer local/regional distributors
+
+I can narrow down options that ship directly to you or identify local testing services.
 
 ----
 
