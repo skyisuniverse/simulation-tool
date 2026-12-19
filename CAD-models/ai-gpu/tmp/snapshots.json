@@ -1,0 +1,10 @@
+[
+  {"input": "2b2f1480-60de-59ea-bda9-127a751daf8b", "camera": "225:25", "preview": true, "outputs": [{"path": "tmp/hero_ctrl_preview.png", "width": 1800, "height": 1200}]},
+  {"input": "2b2f1480-60de-59ea-bda9-127a751daf8b", "camera": "45:25", "preview": true, "outputs": [{"path": "tmp/hero_io_preview.png", "width": 1800, "height": 1200}]},
+  {"input": "2b2f1480-60de-59ea-bda9-127a751daf8b", "camera": "45:28", "preview": true, "jointValues": "debug_open", "outputs": [{"path": "tmp/debug_open_preview.png", "width": 1800, "height": 1200}]},
+  {"input": "2b2f1480-60de-59ea-bda9-127a751daf8b", "camera": "front", "display": {"mode": "solid"}, "outputs": [{"path": "tmp/side_profile.png"}]},
+  {"input": "2b2f1480-60de-59ea-bda9-127a751daf8b", "camera": "top", "display": {"mode": "solid"}, "outputs": [{"path": "tmp/top_view.png"}]},
+  {"input": "2b2f1480-60de-59ea-bda9-127a751daf8b", "camera": "45:-35", "display": {"mode": "solid"}, "outputs": [{"path": "tmp/bottom_bay.png"}]},
+  {"input": "2b2f1480-60de-59ea-bda9-127a751daf8b", "camera": "back", "display": {"mode": "solid", "clip": {"enabled": true, "axis": "y", "at": 0.0}}, "outputs": [{"path": "tmp/section_cutaway.png"}]},
+  {"input": "2b2f1480-60de-59ea-bda9-127a751daf8b", "camera": "35:25", "display": {"mode": "solid", "exploded": {"enabled": true, "amount": 0.55}}, "outputs": [{"path": "tmp/exploded_view.png", "width": 1800, "height": 1200}]}
+]

@@ -4,6 +4,7 @@
 
 ![](img/github-readme-cover.jpg)
 
+- [Hardware](readme/hardware.md)
 - [Materials](readme/materials.md)
 - [CNC-machines](readme/cnc-machines.md)
 - [Robots](readme/robots.md)
