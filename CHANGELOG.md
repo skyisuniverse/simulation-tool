@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.10.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.9.0..v0.10.0) - 2026-12-19
+
+### 🚀 Features
+
+- **(robotic-arm-CAD-model)**: Add a 3D CAD-model of a Robotic arm with metal components producible with a CNC plasma cutting machine - ([a682b54](https://github.com/skyisuniverse/simulation-tool/commit/a682b54964f6ae8ff451eec36d7c2c7d82dcc888))
+- **(xrf-analyzer-CAD-model)**: Add 3D CAD-model of Handheld ED-XRF Analyzer & Spectrometer for material verification (e.g. metal composition) - ([2802657](https://github.com/skyisuniverse/simulation-tool/commit/28026574c630584cf87198dfda80f250d7ae157f))
+
+### 📚 Documentation
+
+- **(materials)**: Add docs on materials verification and handheld XRF analyzers - ([eb14735](https://github.com/skyisuniverse/simulation-tool/commit/eb147359aef8382e4074567a487c0625af2936ab))
+
+### ⚙️  Chore
+
+- **(release)**: V0.9.0 - ([e36dd55](https://github.com/skyisuniverse/simulation-tool/commit/e36dd554faf0e9a4f8a2a129cc11bb35a5212a8f))
+
 ## [0.9.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.8.0..v0.9.0) - 2026-12-18
 
 ### 🚀 Features
