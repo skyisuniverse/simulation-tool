@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.11.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.10.0..v0.11.0) - 2026-12-19
+
+### 🚀 Features
+
+- **(ai-gpu-CAD-model)**: Add a 3D CAD-model of an AI GPU (similar to nvidia thor) - ([8540246](https://github.com/skyisuniverse/simulation-tool/commit/8540246822b4e96bce5854bdbce926c9968b71d8))
+
+### 📚 Documentation
+
+- **(ai-hardware)**: Add docs on text-to-cad (kicad) evolution path for hardware design - ([34aef9b](https://github.com/skyisuniverse/simulation-tool/commit/34aef9ba06b8115ee0e6d1bba7f9a3a0ff0a4a86))
+- **(readme)**: Update cover image with 3D CAD-models for repo readme - ([2a3556a](https://github.com/skyisuniverse/simulation-tool/commit/2a3556ae7b961ec51cb3aab5da67e1e0b3c2b4e2))
+
+### ⚙️  Chore
+
+- **(release)**: V0.10.0 - ([3a42715](https://github.com/skyisuniverse/simulation-tool/commit/3a4271533ca108ebeb09b634cabe379f7117d2f3))
+
 ## [0.10.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.9.0..v0.10.0) - 2026-12-19
 
 ### 🚀 Features
