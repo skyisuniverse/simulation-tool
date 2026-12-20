@@ -17,3 +17,9 @@
 - [Dexterous Hand producible with a CNC plasma cutting machine - CAD Model](../ideas/production/production-methodology/integrated-products/robots/dexterous-hand-producible-with-CNC-plasma-cutting-machine.md)
 
   ![](../CAD-models/dexterous-hand-with-metal-components-CNC-plasma-machine/tmp/hand_open_back.png)
+
+## Batteries
+
+- [(Cell-based) Battery Pack for a humanoid robot - CAD Model](../ideas/production/production-methodology/integrated-products/robots/components/categories/power-and-thermal-management/power-management/batteries/battery-pack.md) ([Design Overview](../CAD-models/battery-pack-for-a-humanoid-robot/design_overview.md))
+
+  ![](../CAD-models/battery-pack-for-a-humanoid-robot/tmp/pack_front_preview.png)
