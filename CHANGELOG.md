@@ -3,6 +3,27 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.12.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.11.0..v0.12.0) - 2026-12-20
+
+### 🚀 Features
+
+- **(battery-cell-CAD-model)**: Add a 3D CAD-model of a battery cell for a humanoid robot - ([00e6e0b](https://github.com/skyisuniverse/simulation-tool/commit/00e6e0bc3c61828967da852daac01c90f8d9f949))
+- **(battery-pack-CAD-model)**: Add a 3D CAD-model of a (Cell-based) Battery Pack for a humanoid robot - ([0768e0b](https://github.com/skyisuniverse/simulation-tool/commit/0768e0b4239ec4ef41dd5b2216482c77827ab63f))
+
+### 📚 Documentation
+
+- **(ai-hardware-design)**: Add docs on skills.sh for agentic hardware design - ([8ff03fe](https://github.com/skyisuniverse/simulation-tool/commit/8ff03fe9378c5a4016a0b9e712c599e950036d30))
+- **(design-methodology)**: Add data for processing for PCB design methodology - ([6bbbaba](https://github.com/skyisuniverse/simulation-tool/commit/6bbbaba3e1709f7b2aaa2becdc04323cae98b694))
+- **(robots)**: Add article on BMS (battery management system) in the context of a humanoid robot - ([eb202f6](https://github.com/skyisuniverse/simulation-tool/commit/eb202f66a152f41da3111004c4e944214f398572))
+- **(robots)**: Add docs on power management system (PMS) for humanoid robots - ([62b89ba](https://github.com/skyisuniverse/simulation-tool/commit/62b89ba498e0f3fd2f5f824cb44d4ec88eb7b0eb))
+- **(techstack)**: Add docs on atopile - a code-first hardware design language, compiler & toolchain for declarative PCB design - ([ed6f440](https://github.com/skyisuniverse/simulation-tool/commit/ed6f440478f1c6c8ec9ed241c1464561a2c1f117))
+- **(techstack)**: Add docs on text-to-cad vs atopile for PCB design - ([cbba810](https://github.com/skyisuniverse/simulation-tool/commit/cbba81043ec4f84f489cceb68be8dd6d1cdbeee7))
+- **(techstack)**: Add docs on atopile with antigravity - ([e46698e](https://github.com/skyisuniverse/simulation-tool/commit/e46698e530537c9628d649bf89057000cb9f098f))
+
+### ⚙️  Chore
+
+- **(release)**: V0.11.0 - ([8fea938](https://github.com/skyisuniverse/simulation-tool/commit/8fea9383265acd4b4d38fad7c7e70e3ec2a06a1e))
+
 ## [0.11.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.10.0..v0.11.0) - 2026-12-19
 
 ### 🚀 Features
