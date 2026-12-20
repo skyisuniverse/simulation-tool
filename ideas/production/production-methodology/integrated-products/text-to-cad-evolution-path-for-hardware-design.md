@@ -100,3 +100,63 @@ Would you like to explore:
 - Which **current KiCad plugins** get you closest to high-speed carrier board design
 
 Let me know which angle interests you most.
+
+## skills.sh for agentic hardware design
+
+From conversation with Gemini on [skills.sh for hardware design](https://share.google/aimode/v55uhvDp5BORc9Yo1)
+
+> are there any skills on https://www.skills.sh/ that could be useful in that context?
+
+**Yes, [Skills.sh](https://www.skills.sh/) hosts several dedicated [KiCad](https://www.kicad.org/), PCB design, and parametric 3D CAD skills compatible with [Antigravity](https://antigravity.google)** that directly support building custom carrier boards, heatsinks, and enclosures for hardware like the Jetson Thor.
+
+### 1. KiCad Schematic & PCB Layout Skills
+
+These skills enable agents to create **projects**, write **schematics** programmatically, place **footprints**, and check **electrical design rules** without manual GUI bottlenecks:
+
+- [roccoagain/kicad-agent-skills](https://www.skills.sh/roccoagain/kicad-agent-skills): Includes [kicad-new-project](https://www.skills.sh/roccoagain/kicad-agent-skills/kicad-new-project) to initialize headless KiCad projects, [kicad-schematic](https://www.skills.sh/roccoagain/kicad-agent-skills/kicad-schematic) to add symbols, wires, and labels via Python (`sch.py`), and [kicad-design-review](https://www.skills.sh/roccoagain/kicad-agent-skills/kicad-design-review) to audit connectors, power states, ESD, and maximum ratings against datasheets.
+
+- [backplaneworks/kistack](https://www.skills.sh/backplaneworks/kistack) ([github](https://github.com/backplaneworks/kistack)): Features [kicad-layout](https://www.skills.sh/backplaneworks/kistack/kicad-layout) for component placement, footprint checks, pin swaps, and signal integrity practices, alongside [pcb-product-render](https://www.skills.sh/backplaneworks/kistack/pcb-product-render) for exporting 3D board renders.
+
+- [diodeinc/pcb](https://www.skills.sh/diodeinc/pcb): Offers [kicad-layout](https://www.skills.sh/diodeinc/pcb/kicad-layout) for grouping footprints, aligning components, and resolving courtyard overlaps, plus [registry-search](https://www.skills.sh/diodeinc/pcb/registry-search) for finding reusable circuit modules.
+
+- [domesticmouse/skills](https://www.skills.sh/domesticmouse/skills): Provides [kicad-pcbnew-layout](https://www.skills.sh/domesticmouse/skills/kicad-pcbnew-layout) to generate, route, and copper-pour boards from a netlist using KiCad's `pcbnew` Python API.
+
+### 2. PCB Review, Power Integrity & Manufacturing Skills
+
+High-power AI modules (40W–130W+ TDP) require strict power-stage validation and Design for Manufacturing (DFM) checks before fabrication:
+
+- [fulongli/aipe-simulation-skills](https://www.skills.sh/aipe-labs/aipe-simulation-skills): [pe-kicad-power-stage-review](https://www.skills.sh/aipe-labs/aipe-simulation-skills/pe-kicad-power-stage-review) uses the KiCad CLI and IPC API to review power-stage layouts.
+
+- [oaslananka/kicad-mcp-pro](https://www.skills.sh/oaslananka/kicad-mcp-pro): [kicad-pcb-review](https://www.skills.sh/oaslananka/kicad-mcp-pro/kicad-pcb-review) automates DRC/ERC audits, DFM verification, BOM generation, and pick-and-place export.
+
+- [prithvi-0g/claude-kicad-skills](https://www.skills.sh/prithvi-0g/claude-kicad-skills): [jlcpcb](https://www.skills.sh/prithvi-0g/claude-kicad-skills/jlcpcb) streamlines part sourcing and assembly preparation for JLCPCB and LCSC.
+
+### 3. Text-to-CAD & Mechanical Integration Skills
+
+For designing parametric heatsinks, mounting brackets, and custom enclosures around the Jetson module:
+
+- [earthtojake/text-to-cad](https://www.skills.sh/earthtojake/text-to-cad): Includes [cad](https://www.skills.sh/earthtojake/text-to-cad/cad) to generate 3D parametric parts and assemblies in `build123d` Python, [cad-mcp-setup](https://www.skills.sh/earthtojake/text-to-cad/cad-mcp-setup) to configure the MCP runtime, and [cad-explorer](https://www.skills.sh/earthtojake/text-to-cad/cad-explorer) to inspect CAD and robot-description files.
+
+- [baratilab/mechanical-engineering-skills](https://www.skills.sh/baratilab/mechanical-engineering-skills): [sketch-to-cad](https://www.skills.sh/baratilab/mechanical-engineering-skills/sketch-to-cad) converts hand sketches, photos, or engineering drawings into dimensioned parametric CAD models.
+
+### 4. Embedded Systems & Hardware Engineering Skills
+
+- [trueconnor/myai-engineering-skills](https://www.skills.sh/trueconnor/myai-engineering-skills): [hardware](https://www.skills.sh/trueconnor/myai-engineering-skills/hardware) guides component selection, power architecture, interface design, and board bring-up debugging.
+
+- [wedsamuel1230/embedded-engineering-skills](https://www.skills.sh/wedsamuel1230/embedded-engineering-skills): [hardware-tdd](https://www.skills.sh/wedsamuel1230/embedded-engineering-skills/hardware-tdd) structures test-driven validation for voltage rails, pin muxing, and timing under load.
+
+### Quick Installation Command
+
+You can add any of these to your [Antigravity](https://antigravity.google/) environment using the CLI syntax listed on the directory:
+
+```bash
+npx skills add roccoagain/kicad-agent-skills
+npx skills add earthtojake/text-to-cad
+```
+
+Would you like to:
+
+- Set up a **combined KiCad + text-to-cad skill stack** for a specific carrier board project
+- Compare how **different KiCad MCP skills** (`roccoagain` vs. `kistack` vs. `kicad-mcp-pro`) handle schematic and routing automation
+
+Let me know what you're building next.
