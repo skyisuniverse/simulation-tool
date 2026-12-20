@@ -35,3 +35,7 @@ atopile is a code-first hardware design language, compiler, and toolchain that l
 For details on the platform and importing existing designs, see the [atopile — Hardware as code](https://atopile.io/) site.
 
 If you tell me **what kind of board you're building** and **your current EDA setup** (e.g., KiCad, Altium, or agent-driven workflows), I can map out how a module would be structured and where atopile fits versus staying purely schematic-based.
+
+## atopile vs text-to-cad for PCB design
+
+[ideas/techstack/text-to-cad/text-to-cad-vs-atopile-for-PCB-design.md](ideas/techstack/text-to-cad/text-to-cad-vs-atopile-for-PCB-design.md)
