@@ -34,3 +34,9 @@ If you're sizing or wiring one for a build, share your:
 - **Target topology** (centralized vs. modular)
 
 I can map out the specific **sensing, protection, and communication blocks** you'll need.
+
+---
+
+From [power-management-system.md](../../power-management/power-management-system.md)
+
+> - **Battery Management System (BMS)**: Cell monitors/AFEs, cell balancing, fuel/gas gauging, pack protectors, and isolated buses (e.g., CAN or RS-485).
