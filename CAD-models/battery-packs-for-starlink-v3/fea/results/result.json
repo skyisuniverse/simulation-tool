@@ -1,0 +1,399 @@
+{
+ "ok": true,
+ "path": "/Users/cybyrynth/MyDocuments/apps/test/battery-packs-for-starlink-v3/STEP/slv3_chassis_housing.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "559116 degrees of freedom: expect a slow solve; small features (thin walls, fillets, chamfers) set the mesh here (elements down to 0.6 mm), so a larger mesh.size_mm won't help much",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (OpenGl_Window::CreateWindow: NSOpenGLContext creation failed); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved chassis_housing of slv3_chassis_housing.step: peak 42.9463 MPa, safety factor 11.712",
+ "measurements": {
+  "max_von_mises_MPa": 42.9463,
+  "max_von_mises_gauss_MPa": 38.2308,
+  "max_von_mises_at_mm": [
+   -69.427,
+   -215.75,
+   10.0
+  ],
+  "yield_MPa": 503.0,
+  "max_displacement_mm": 0.131958,
+  "max_displacement_at_mm": [
+   -80.165,
+   95.0,
+   1.25
+  ],
+  "applied_force_N": [
+   2275.2984,
+   2275.2984,
+   -3793.4974
+  ],
+  "reaction_force_N": [
+   -2275.2984,
+   -2275.2984,
+   3793.4974
+  ],
+  "deformation_scale": 250.0,
+  "safety_factor": 11.712,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Al 7075-T6 Starship Qualification Yield Check (16.4g triaxial)",
+    "value": 42.9463,
+    "limit": 503.0,
+    "unit": "MPa",
+    "ratio": 0.085383,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "chassis_housing/f:_make_chassis.cut5~48af28572221",
+     "at": [
+      -69.427,
+      -215.75,
+      10.0
+     ]
+    }
+   },
+   {
+    "kind": "displacement",
+    "label": "Max Chassis Structural Deflection Limit (<= 0.50 mm)",
+    "value": 0.131958,
+    "limit": 0.5,
+    "unit": "mm",
+    "ratio": 0.263917,
+    "close_at": 0.9,
+    "status": "passes",
+    "where": {
+     "ref": "chassis_housing/f:_make_chassis.cut2~2c9f0bb71013",
+     "at": [
+      -80.165,
+      95.0,
+      1.25
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 106111,
+   "straightened": 6,
+   "nodes": 186372,
+   "dofs": 559116,
+   "size_mm": 16.7657,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 18.565,
+   "solve_s": 27.431,
+   "stress_s": 0.082
+  },
+  "study": {
+   "material": {
+    "name": "Al 7075-T651 (AMS 4078)",
+    "E_MPa": 71700.0,
+    "nu": 0.33,
+    "yield_MPa": 503.0,
+    "density_t_per_mm3": 2.81e-09
+   },
+   "fixtures": [
+    {
+     "faces": [
+      "chassis_housing/f:_make_chassis.cut5~be2ef0050361",
+      "chassis_housing/f:_make_chassis.cut5~48af28572221",
+      "chassis_housing/f:_make_chassis.cut5~5cbfc990ac43",
+      "chassis_housing/f:_make_chassis.cut5~3f67b1d79fc2",
+      "chassis_housing/f:_make_chassis.cut5~626d3e1c0274",
+      "chassis_housing/f:_make_chassis.cut5~697c074029f1",
+      "chassis_housing/f:_make_chassis.cut5~f93fc8f909cf",
+      "chassis_housing/f:_make_chassis.cut5~db76282de0f1"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "type": "gravity",
+     "vector_g": [
+      7.5,
+      7.5,
+      -12.5
+     ]
+    },
+    {
+     "faces": [
+      "chassis_housing/f:_make_chassis.fillet_2d2.1"
+     ],
+     "type": "force",
+     "vector_N": [
+      743.0,
+      743.0,
+      -1239.0
+     ]
+    },
+    {
+     "faces": [
+      "chassis_housing/f:_make_chassis.fillet_2d2.1;D2"
+     ],
+     "type": "force",
+     "vector_N": [
+      743.0,
+      743.0,
+      -1239.0
+     ]
+    },
+    {
+     "faces": [
+      "chassis_housing/f:_make_chassis.fuse41~027cd52e968f"
+     ],
+     "type": "force",
+     "vector_N": [
+      66.0,
+      66.0,
+      -110.0
+     ]
+    },
+    {
+     "faces": [
+      "chassis_housing/f:_make_chassis.fuse42~bcba5d998c42"
+     ],
+     "type": "force",
+     "vector_N": [
+      22.0,
+      22.0,
+      -37.0
+     ]
+    },
+    {
+     "faces": [
+      "chassis_housing/f:_make_chassis.cut11~1c264dde6ccf"
+     ],
+     "type": "force",
+     "vector_N": [
+      155.0,
+      155.0,
+      -258.0
+     ]
+    }
+   ],
+   "margin": 2.0,
+   "output": {
+    "deformation_scale": "auto"
+   },
+   "checks": [
+    {
+     "kind": "stress",
+     "label": "Al 7075-T6 Starship Qualification Yield Check (16.4g triaxial)"
+    },
+    {
+     "kind": "displacement",
+     "limit_mm": 0.5,
+     "label": "Max Chassis Structural Deflection Limit (<= 0.50 mm)"
+    }
+   ]
+  },
+  "material": {
+   "name": "Al 7075-T651 (AMS 4078)",
+   "E_MPa": 71700.0,
+   "nu": 0.33,
+   "yield_MPa": 503.0,
+   "density_t_per_mm3": 2.81e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "chassis_housing/f:_make_chassis.cut5~be2ef0050361",
+     "chassis_housing/f:_make_chassis.cut5~48af28572221",
+     "chassis_housing/f:_make_chassis.cut5~5cbfc990ac43",
+     "chassis_housing/f:_make_chassis.cut5~3f67b1d79fc2",
+     "chassis_housing/f:_make_chassis.cut5~626d3e1c0274",
+     "chassis_housing/f:_make_chassis.cut5~697c074029f1",
+     "chassis_housing/f:_make_chassis.cut5~f93fc8f909cf",
+     "chassis_housing/f:_make_chassis.cut5~db76282de0f1"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -2275.2984,
+     -2275.2984,
+     3793.4974
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "chassis_housing/f:_make_chassis.cut5~be2ef0050361": {
+    "ref": "chassis_housing/f:_make_chassis.cut5~be2ef0050361",
+    "ordinal": 321,
+    "area": 207.34511513694002,
+    "center": [
+     -204.99999999999977,
+     -219.0,
+     5.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.cut5~48af28572221": {
+    "ref": "chassis_housing/f:_make_chassis.cut5~48af28572221",
+    "ordinal": 330,
+    "area": 207.34511513694002,
+    "center": [
+     -69.99999999999979,
+     -219.0,
+     5.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.cut5~5cbfc990ac43": {
+    "ref": "chassis_housing/f:_make_chassis.cut5~5cbfc990ac43",
+    "ordinal": 371,
+    "area": 207.34511513694002,
+    "center": [
+     70.00000000000021,
+     -219.0,
+     5.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.cut5~3f67b1d79fc2": {
+    "ref": "chassis_housing/f:_make_chassis.cut5~3f67b1d79fc2",
+    "ordinal": 380,
+    "area": 207.34511513694002,
+    "center": [
+     205.00000000000023,
+     -219.0,
+     5.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.cut5~626d3e1c0274": {
+    "ref": "chassis_housing/f:_make_chassis.cut5~626d3e1c0274",
+    "ordinal": 437,
+    "area": 207.34511513694002,
+    "center": [
+     -204.99999999999977,
+     219.0,
+     5.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.cut5~697c074029f1": {
+    "ref": "chassis_housing/f:_make_chassis.cut5~697c074029f1",
+    "ordinal": 454,
+    "area": 207.34511513694002,
+    "center": [
+     -69.99999999999979,
+     219.0,
+     5.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.cut5~f93fc8f909cf": {
+    "ref": "chassis_housing/f:_make_chassis.cut5~f93fc8f909cf",
+    "ordinal": 479,
+    "area": 207.34511513694002,
+    "center": [
+     70.00000000000021,
+     219.0,
+     5.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.cut5~db76282de0f1": {
+    "ref": "chassis_housing/f:_make_chassis.cut5~db76282de0f1",
+    "ordinal": 488,
+    "area": 207.34511513694002,
+    "center": [
+     205.00000000000023,
+     219.0,
+     5.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.fillet_2d2.1": {
+    "ref": "chassis_housing/f:_make_chassis.fillet_2d2.1",
+    "ordinal": 276,
+    "area": 65946.26548245743,
+    "center": [
+     -62.0,
+     -103.0,
+     6.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.fillet_2d2.1;D2": {
+    "ref": "chassis_housing/f:_make_chassis.fillet_2d2.1;D2",
+    "ordinal": 279,
+    "area": 65946.26548245743,
+    "center": [
+     -62.0,
+     103.0,
+     6.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.fuse41~027cd52e968f": {
+    "ref": "chassis_housing/f:_make_chassis.fuse41~027cd52e968f",
+    "ordinal": 16,
+    "area": 22903.132741228717,
+    "center": [
+     174.0,
+     -101.22065876928258,
+     6.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.fuse42~bcba5d998c42": {
+    "ref": "chassis_housing/f:_make_chassis.fuse42~bcba5d998c42",
+    "ordinal": 2,
+    "area": 22601.539846484102,
+    "center": [
+     174.0,
+     101.23694712902372,
+     6.0
+    ]
+   },
+   "chassis_housing/f:_make_chassis.cut11~1c264dde6ccf": {
+    "ref": "chassis_housing/f:_make_chassis.cut11~1c264dde6ccf",
+    "ordinal": 19,
+    "area": 20862.820776061177,
+    "center": [
+     7.990194260253424,
+     9.427211754801254e-15,
+     88.0
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "chassis_housing",
+ "written": [
+  "/Users/cybyrynth/MyDocuments/apps/test/battery-packs-for-starlink-v3/fea/results/result.json",
+  "/Users/cybyrynth/MyDocuments/apps/test/battery-packs-for-starlink-v3/fea/results/result.glb",
+  "/Users/cybyrynth/MyDocuments/apps/test/battery-packs-for-starlink-v3/fea/results/result.vtu",
+  "/Users/cybyrynth/MyDocuments/apps/test/battery-packs-for-starlink-v3/fea/results/ccx.inp"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

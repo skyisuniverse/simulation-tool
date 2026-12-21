@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "slv3_parts")(type "KiCad")(uri "${KIPRJMOD}/lib/slv3_parts.pretty")(options "")(descr "SLV3 BMS Footprints"))
+)

@@ -1,0 +1,70 @@
+{
+  "material": {
+    "name": "Al 7075-T651 (AMS 4078)",
+    "E_MPa": 71700.0,
+    "nu": 0.33,
+    "yield_MPa": 503.0,
+    "density_t_per_mm3": 2.81e-9
+  },
+  "fixtures": [
+    {
+      "faces": [
+        "chassis_housing/f:_make_chassis.cut5~be2ef0050361",
+        "chassis_housing/f:_make_chassis.cut5~48af28572221",
+        "chassis_housing/f:_make_chassis.cut5~5cbfc990ac43",
+        "chassis_housing/f:_make_chassis.cut5~3f67b1d79fc2",
+        "chassis_housing/f:_make_chassis.cut5~626d3e1c0274",
+        "chassis_housing/f:_make_chassis.cut5~697c074029f1",
+        "chassis_housing/f:_make_chassis.cut5~f93fc8f909cf",
+        "chassis_housing/f:_make_chassis.cut5~db76282de0f1"
+      ],
+      "type": "fixed"
+    }
+  ],
+  "loads": [
+    {
+      "type": "gravity",
+      "vector_g": [7.5, 7.5, -12.5]
+    },
+    {
+      "faces": ["chassis_housing/f:_make_chassis.fillet_2d2.1"],
+      "type": "force",
+      "vector_N": [743.0, 743.0, -1239.0]
+    },
+    {
+      "faces": ["chassis_housing/f:_make_chassis.fillet_2d2.1;D2"],
+      "type": "force",
+      "vector_N": [743.0, 743.0, -1239.0]
+    },
+    {
+      "faces": ["chassis_housing/f:_make_chassis.fuse41~027cd52e968f"],
+      "type": "force",
+      "vector_N": [66.0, 66.0, -110.0]
+    },
+    {
+      "faces": ["chassis_housing/f:_make_chassis.fuse42~bcba5d998c42"],
+      "type": "force",
+      "vector_N": [22.0, 22.0, -37.0]
+    },
+    {
+      "faces": ["chassis_housing/f:_make_chassis.cut11~1c264dde6ccf"],
+      "type": "force",
+      "vector_N": [155.0, 155.0, -258.0]
+    }
+  ],
+  "margin": 2.0,
+  "output": {
+    "deformation_scale": "auto"
+  },
+  "checks": [
+    {
+      "kind": "stress",
+      "label": "Al 7075-T6 Starship Qualification Yield Check (16.4g triaxial)"
+    },
+    {
+      "kind": "displacement",
+      "limit_mm": 0.5,
+      "label": "Max Chassis Structural Deflection Limit (<= 0.50 mm)"
+    }
+  ]
+}

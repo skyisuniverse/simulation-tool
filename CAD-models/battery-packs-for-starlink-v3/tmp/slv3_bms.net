@@ -1,0 +1,6271 @@
+(export
+	(version "E")
+	(design
+		(source "/Users/cybyrynth/MyDocuments/apps/test/battery-packs-for-starlink-v3/pcb/slv3_bms.kicad_sch")
+		(date "2026-12-21T03:28:06")
+		(tool "Eeschema 10.99.0-6305-g5ac898839d")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "SLV3-BMS-100V — STARLINK V3 28S ORBITAL BATTERY MANAGEMENT SYSTEM")
+				(company "STARLINK V3 EPS ENGINEERING")
+				(rev "A")
+				(date "2026-12-21")
+				(source "slv3_bms.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "100nF_100V")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "C_0805_1")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2c2c805c-b38a-4b90-94c0-c46fd9f6959d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100nF_100V")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "C_0805_2")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1822c73b-7cc4-43ff-aed3-bc573bd6204f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100nF")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "C_0805")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2562a087-94de-416f-8197-fa1cc7955dde")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100nF")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "C_0805")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3ec81528-3b53-483f-bb3b-66e388b3cc9d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "10nF_C0G")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "C_0805_3")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6d664abe-67e4-4aed-b4f2-48e3c70f25ba")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "10uF_50V")
+			(footprint "slv3_parts:C_1206")
+			(fields
+				(field
+					(name "MPN") "GCM31CR71E106KA57L")
+				(field
+					(name "Footprint") "slv3_parts:C_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "C_1206_1")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM31CR71E106KA57L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f30ae6ef-25fa-4a17-a98a-06e1af802f88")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "10uF_16V")
+			(footprint "slv3_parts:C_1206")
+			(fields
+				(field
+					(name "MPN") "GCM31CR71E106KA57L")
+				(field
+					(name "Footprint") "slv3_parts:C_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "C_1206_2")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM31CR71E106KA57L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d0d179d5-2d60-42f7-822a-387bd8bea81b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "10uF_16V")
+			(footprint "slv3_parts:C_1206")
+			(fields
+				(field
+					(name "MPN") "GCM31CR71E106KA57L")
+				(field
+					(name "Footprint") "slv3_parts:C_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "C_1206_3")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM31CR71E106KA57L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3378130e-2311-4545-9e33-584837f6631e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "10uF_16V")
+			(footprint "slv3_parts:C_1206")
+			(fields
+				(field
+					(name "MPN") "GCM31CR71E106KA57L")
+				(field
+					(name "Footprint") "slv3_parts:C_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "C_1206")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM31CR71E106KA57L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "476f6332-8b76-45c7-9f25-6bfc0a9653fb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "100nF")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "C_0805")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "91134b86-2061-497c-8414-f313cd7b459b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "100nF")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "C_0805")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dff5f6cc-5ae4-4829-a06f-3112ede40480")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "100nF")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "C_0805")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "034af2fc-918c-4b58-a9ab-3b637a0dae19")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "100nF")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "C_0805")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2247d1e5-47f3-41b3-a40a-994f0f7560ce")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "100nF")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "C_0805")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0625b1d3-d2df-4283-8713-87d21e864a22")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "100nF")
+			(footprint "slv3_parts:C_0805")
+			(fields
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "C_0805")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GCM21BR72A104KA37L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "47ff4731-2412-4afb-bc17-794a98b423ae")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "HB_GREEN")
+			(footprint "slv3_parts:LED_0805")
+			(fields
+				(field
+					(name "MPN") "LG_R971-KN-1")
+				(field
+					(name "Footprint") "slv3_parts:LED_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "LED_0805")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "LG_R971-KN-1")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a6a4eae3-c02a-4c4f-aa77-5862d56d7e88")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H1")
+			(value "M3_MOUNT")
+			(footprint "slv3_parts:MOUNT_M3")
+			(fields
+				(field
+					(name "MPN") "M3-STANDOFF")
+				(field
+					(name "Footprint") "slv3_parts:MOUNT_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "MOUNT_M3")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "M3-STANDOFF")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ea7a5981-7cec-47b6-87df-bfbaebac00d1")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H2")
+			(value "M3_MOUNT")
+			(footprint "slv3_parts:MOUNT_M3")
+			(fields
+				(field
+					(name "MPN") "M3-STANDOFF")
+				(field
+					(name "Footprint") "slv3_parts:MOUNT_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "MOUNT_M3")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "M3-STANDOFF")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a74d8c01-fd05-49bc-a2b0-e73bdf353532")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "M3_MOUNT")
+			(footprint "slv3_parts:MOUNT_M3")
+			(fields
+				(field
+					(name "MPN") "M3-STANDOFF")
+				(field
+					(name "Footprint") "slv3_parts:MOUNT_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "MOUNT_M3")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "M3-STANDOFF")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ba4fffa5-284a-4f08-8133-8769d7741493")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "M3_MOUNT")
+			(footprint "slv3_parts:MOUNT_M3")
+			(fields
+				(field
+					(name "MPN") "M3-STANDOFF")
+				(field
+					(name "Footprint") "slv3_parts:MOUNT_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "MOUNT_M3")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "M3-STANDOFF")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d552377a-213f-490f-a2ea-916b7d8d20f7")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H5")
+			(value "M3_MOUNT")
+			(footprint "slv3_parts:MOUNT_M3")
+			(fields
+				(field
+					(name "MPN") "M3-STANDOFF")
+				(field
+					(name "Footprint") "slv3_parts:MOUNT_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "MOUNT_M3")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "M3-STANDOFF")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "54989961-9317-4e25-8d6a-9f86009fa70c")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H6")
+			(value "M3_MOUNT")
+			(footprint "slv3_parts:MOUNT_M3")
+			(fields
+				(field
+					(name "MPN") "M3-STANDOFF")
+				(field
+					(name "Footprint") "slv3_parts:MOUNT_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "MOUNT_M3")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "M3-STANDOFF")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "07c532a2-c852-4759-85b5-2234d85fd534")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "SENSE_LOWER_14S")
+			(footprint "slv3_parts:HDR_1X08_254")
+			(fields
+				(field
+					(name "MPN") "MOLEX-53261-0871")
+				(field
+					(name "Footprint") "slv3_parts:HDR_1X08_254")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "CONN_1X08_1")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "MOLEX-53261-0871")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3965300b-24ef-4f2e-8fa3-6317876da09d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "SENSE_UPPER_14S")
+			(footprint "slv3_parts:HDR_1X08_254")
+			(fields
+				(field
+					(name "MPN") "MOLEX-53261-0871")
+				(field
+					(name "Footprint") "slv3_parts:HDR_1X08_254")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "CONN_1X08_2")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "MOLEX-53261-0871")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ba9bc6e3-8262-43cf-be42-53917d26358f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "SHUNT_KELVIN_1mR")
+			(footprint "slv3_parts:HDR_1X04_254")
+			(fields
+				(field
+					(name "MPN") "MOLEX-53261-0471")
+				(field
+					(name "Footprint") "slv3_parts:HDR_1X04_254")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "CONN_1X04")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "MOLEX-53261-0471")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b6858291-f8e1-4d6c-a125-e5929ebe814a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "HV_CTRL_HDR")
+			(footprint "slv3_parts:HDR_1X06_254")
+			(fields
+				(field
+					(name "MPN") "MOLEX-53261-0671")
+				(field
+					(name "Footprint") "slv3_parts:HDR_1X06_254")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "CONN_1X06")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "MOLEX-53261-0671")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b729cf62-8e06-48c5-bc6f-48b0db17defa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J6")
+			(value "TLM_CAN_28V")
+			(footprint "slv3_parts:HDR_1X08_254")
+			(fields
+				(field
+					(name "MPN") "MOLEX-53261-0871")
+				(field
+					(name "Footprint") "slv3_parts:HDR_1X08_254")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "CONN_1X08")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "MOLEX-53261-0871")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "01104f9b-12b9-4f8d-87aa-7c94cd32fa4c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "33R_1W")
+			(footprint "slv3_parts:R_2512")
+			(fields
+				(field
+					(name "MPN") "CRCW251233R0FKEG")
+				(field
+					(name "Footprint") "slv3_parts:R_2512")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "R_2512")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW251233R0FKEG")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a6b791a1-8187-44d2-9399-37456f21500c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "33R_1W")
+			(footprint "slv3_parts:R_2512")
+			(fields
+				(field
+					(name "MPN") "CRCW251233R0FKEG")
+				(field
+					(name "Footprint") "slv3_parts:R_2512")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "R_2512")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW251233R0FKEG")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3da6ce60-85d6-48a9-8925-cf34fe38892c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "33R_1W")
+			(footprint "slv3_parts:R_2512")
+			(fields
+				(field
+					(name "MPN") "CRCW251233R0FKEG")
+				(field
+					(name "Footprint") "slv3_parts:R_2512")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "R_2512")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW251233R0FKEG")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e5fa9def-440c-49fb-9915-93590f89b129")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "33R_1W")
+			(footprint "slv3_parts:R_2512")
+			(fields
+				(field
+					(name "MPN") "CRCW251233R0FKEG")
+				(field
+					(name "Footprint") "slv3_parts:R_2512")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "R_2512")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW251233R0FKEG")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7289bd04-0e3d-486e-a20c-7ee12abc1d00")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "100R")
+			(footprint "slv3_parts:R_0805")
+			(fields
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "R_0805_1")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW080510K0FKEA")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "06a4d496-35b9-498c-b7a6-713b1757d259")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "100R")
+			(footprint "slv3_parts:R_0805")
+			(fields
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "R_0805_2")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW080510K0FKEA")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "699950c1-a79b-4c97-9cf3-5a73f028542a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "10R")
+			(footprint "slv3_parts:R_0805")
+			(fields
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "R_0805_3")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW080510K0FKEA")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4a44b936-63c8-469f-b371-1b2a3077c0d6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "10R")
+			(footprint "slv3_parts:R_0805")
+			(fields
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "R_0805_4")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW080510K0FKEA")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9c507cd6-531f-46ed-b674-5d958007f3d7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "10k")
+			(footprint "slv3_parts:R_0805")
+			(fields
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "R_0805")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW080510K0FKEA")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "86f5deb7-d531-4bab-ae6e-485e1c9178d2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "1k")
+			(footprint "slv3_parts:R_0805")
+			(fields
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "R_0805_5")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW080510K0FKEA")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "35289094-3009-4f0d-9e8e-c41787530486")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "120R")
+			(footprint "slv3_parts:R_0805")
+			(fields
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "R_0805_6")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW080510K0FKEA")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "42fd17cb-91f6-4991-9535-9079881de80e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "120R")
+			(footprint "slv3_parts:R_0805")
+			(fields
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "R_0805_7")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CRCW080510K0FKEA")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3dbf28fd-0b59-4d6b-b75d-d572a831c986")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "T1")
+			(value "HM2102NL")
+			(footprint "slv3_parts:XFMR_ISOSPI")
+			(fields
+				(field
+					(name "MPN") "HM2102NL")
+				(field
+					(name "Footprint") "slv3_parts:XFMR_ISOSPI")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "ISOSPI_XFMR")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "HM2102NL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5448f35a-aa70-4cc2-9f8e-5585beb0a055")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "ADBMS1818-LO")
+			(footprint "slv3_parts:SOIC16_W")
+			(fields
+				(field
+					(name "MPN") "ADBMS1818ASWZ")
+				(field
+					(name "Footprint") "slv3_parts:SOIC16_W")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "BMS_AFE_14S_1")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "ADBMS1818ASWZ")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0bcf42f2-5551-4f31-93bf-ebd139e1926d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "ADBMS1818-HI")
+			(footprint "slv3_parts:SOIC16_W")
+			(fields
+				(field
+					(name "MPN") "ADBMS1818ASWZ")
+				(field
+					(name "Footprint") "slv3_parts:SOIC16_W")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "BMS_AFE_14S")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "ADBMS1818ASWZ")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5aa33e9a-9a39-4ac5-b51a-96037d19201d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "STM32G474")
+			(footprint "slv3_parts:SOIC20_W")
+			(fields
+				(field
+					(name "MPN") "STM32G474RET6")
+				(field
+					(name "Footprint") "slv3_parts:SOIC20_W")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "MCU_BMS_SUP")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "STM32G474RET6")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5d367ce7-b876-4d53-a8f7-33bd46234cf8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "AMC1301")
+			(footprint "slv3_parts:SOIC8_WIDE")
+			(fields
+				(field
+					(name "MPN") "AMC1301DWVR")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_WIDE")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "AMC1301")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "AMC1301DWVR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "db1b567a-44a8-430b-a534-c8893bad4c71")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "TMV2805S")
+			(footprint "slv3_parts:DCDC_ISO_MOD")
+			(fields
+				(field
+					(name "MPN") "TMV2805S-SPACE")
+				(field
+					(name "Footprint") "slv3_parts:DCDC_ISO_MOD")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "ISO_DCDC_28V_5V")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "TMV2805S-SPACE")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "949d0f30-9b8d-479b-9d23-90e3cf778418")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "TPS7A47-3V3")
+			(footprint "slv3_parts:SOT223")
+			(fields
+				(field
+					(name "MPN") "LM1117MPX-3.3")
+				(field
+					(name "Footprint") "slv3_parts:SOT223")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "LDO_3V3")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "LM1117MPX-3.3")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "199188d8-1ed5-4aa8-bf05-f8c8aa6585ae")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "LTC6820")
+			(footprint "slv3_parts:SOIC8_NARROW")
+			(fields
+				(field
+					(name "MPN") "LTC6820IMS")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_NARROW")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "ISOSPI_XCVR")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "LTC6820IMS")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "506fd5fa-bea9-4e9d-898f-762a99cff2c2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "ISO5451-KMAIN")
+			(footprint "slv3_parts:SOIC8_WIDE")
+			(fields
+				(field
+					(name "MPN") "ISO5451DW")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_WIDE")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "ISO_GATE_DRV_1")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "ISO5451DW")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e817b3ea-0d68-46c9-a081-ca349287f7f0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U9")
+			(value "ISO5451-PRECHG")
+			(footprint "slv3_parts:SOIC8_WIDE")
+			(fields
+				(field
+					(name "MPN") "ISO5451DW")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_WIDE")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "ISO_GATE_DRV")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "ISO5451DW")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2b317b5f-3322-4af3-939c-7e0c1b0004b8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U11")
+			(value "ISO1042-PRI")
+			(footprint "slv3_parts:SOIC8_WIDE")
+			(fields
+				(field
+					(name "MPN") "ISO1042DWVR")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_WIDE")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "")
+				(part "CAN_FD_XCVR_1")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "ISO1042DWVR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f6864519-46c6-4eeb-9dc2-b18c585f4f57")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U12")
+			(value "ISO1042-RED")
+			(footprint "slv3_parts:SOIC8_WIDE")
+			(fields
+				(field
+					(name "MPN") "ISO1042DWVR")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_WIDE")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "slv3_parts")
+				(part "CAN_FD_XCVR")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "ISO1042DWVR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "slv3_bms.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dfc4912f-2288-4ae5-960b-3799973c2550")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "")
+			(part "BMS_AFE_14S_1")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ADBMS1818-14S")
+				(field
+					(name "Footprint") "slv3_parts:SOIC16_W")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "ADBMS1818ASWZ")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VREG")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "C0")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "C4")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "C8")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "C12")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "C14")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "NTC1")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "NTC2")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "FLT_N")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "IMB")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "IPB")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "IMA")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "IPA")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "BAL2")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "BAL1")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "CAN_FD_XCVR_1")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ISO1042")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_WIDE")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "ISO1042DWVR")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "RXD")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "TXD")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND1")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "GND2")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "CANL")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "CANH")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "VCC2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "CONN_1X08_1")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "HDR_1X08")
+				(field
+					(name "Footprint") "slv3_parts:HDR_1X08_254")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "MOLEX-53261-0871")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "P5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "P6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "P7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "P8")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "CONN_1X08_2")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "HDR_1X08")
+				(field
+					(name "Footprint") "slv3_parts:HDR_1X08_254")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "MOLEX-53261-0871")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "P5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "P6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "P7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "P8")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "C_0805_1")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100nF")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "C_0805_2")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100nF")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "C_0805_3")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100nF")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "C_1206_1")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "10uF")
+				(field
+					(name "Footprint") "slv3_parts:C_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "GCM31CR71E106KA57L")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "C_1206_2")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "10uF")
+				(field
+					(name "Footprint") "slv3_parts:C_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "GCM31CR71E106KA57L")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "C_1206_3")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "10uF")
+				(field
+					(name "Footprint") "slv3_parts:C_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "GCM31CR71E106KA57L")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "ISO_GATE_DRV_1")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ISO5451")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_WIDE")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "ISO5451DW")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD_LV")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "IN_CMD")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "EN_ARM")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND_LV")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "GND_DRV")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "OUT_L")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "OUT_H")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "VCC_DRV")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "R_0805_1")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "10k")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "R_0805_2")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "10k")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "R_0805_3")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "10k")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "R_0805_4")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "10k")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "R_0805_5")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "10k")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "R_0805_6")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "10k")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "")
+			(part "R_0805_7")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "10k")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "AMC1301")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "AMC1301")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_WIDE")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "AMC1301DWVR")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "VINP")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "VINN")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND1")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "GND2")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "VOUTN")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "VOUTP")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "VDD2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "BMS_AFE_14S")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ADBMS1818-14S")
+				(field
+					(name "Footprint") "slv3_parts:SOIC16_W")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "ADBMS1818ASWZ")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VREG")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "C0")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "C4")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "C8")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "C12")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "C14")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "NTC1")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "NTC2")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "FLT_N")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "IMB")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "IPB")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "IMA")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "IPA")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "BAL2")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "BAL1")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "CAN_FD_XCVR")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ISO1042")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_WIDE")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "ISO1042DWVR")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "RXD")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "TXD")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND1")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "GND2")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "CANL")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "CANH")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "VCC2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "CONN_1X04")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "HDR_1X04")
+				(field
+					(name "Footprint") "slv3_parts:HDR_1X04_254")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "MOLEX-53261-0471")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P4")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "CONN_1X06")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "HDR_1X06")
+				(field
+					(name "Footprint") "slv3_parts:HDR_1X06_254")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "MOLEX-53261-0671")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "P5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "P6")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "CONN_1X08")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "HDR_1X08")
+				(field
+					(name "Footprint") "slv3_parts:HDR_1X08_254")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "MOLEX-53261-0871")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "P5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "P6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "P7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "P8")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "C_0805")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100nF")
+				(field
+					(name "Footprint") "slv3_parts:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "GCM21BR72A104KA37L")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "C_1206")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "10uF")
+				(field
+					(name "Footprint") "slv3_parts:C_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "GCM31CR71E106KA57L")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "ISOSPI_XCVR")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LTC6820")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_NARROW")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "LTC6820IMS")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "SCK")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "MOSI")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "MISO")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "IM")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "IP")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "CS_N")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "ISOSPI_XFMR")
+			(fields
+				(field
+					(name "Reference") "T")
+				(field
+					(name "Value") "HM2102NL")
+				(field
+					(name "Footprint") "slv3_parts:XFMR_ISOSPI")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "HM2102NL")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1_P")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P1_N")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P2_P")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P2_N")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "S2_N")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "S2_P")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "S1_N")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "S1_P")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "ISO_DCDC_28V_5V")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TMV2805S")
+				(field
+					(name "Footprint") "slv3_parts:DCDC_ISO_MOD")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "TMV2805S-SPACE")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN_28V")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND_28V")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND_LV")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "VOUT_5V")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "ISO_GATE_DRV")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ISO5451")
+				(field
+					(name "Footprint") "slv3_parts:SOIC8_WIDE")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "ISO5451DW")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD_LV")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "IN_CMD")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "EN_ARM")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND_LV")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "GND_DRV")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "OUT_L")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "OUT_H")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "VCC_DRV")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "LDO_3V3")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS7A47-3V3")
+				(field
+					(name "Footprint") "slv3_parts:SOT223")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "LM1117MPX-3.3")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "VOUT")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "TAB")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "LED_0805")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "GREEN")
+				(field
+					(name "Footprint") "slv3_parts:LED_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "LG_R971-KN-1")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "MCU_BMS_SUP")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "STM32G474")
+				(field
+					(name "Footprint") "slv3_parts:SOIC20_W")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "STM32G474RET6")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "VSS")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "NRST")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SPI_SCK")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "SPI_MOSI")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "SPI_MISO")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "SPI_CS")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "ADC_IP")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "ADC_IN")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "FLT_IN")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "VDD_A")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "LED_HB")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "CAN2_RX")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "CAN2_TX")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "CAN1_RX")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "CAN1_TX")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "HTR_EN")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "ARM_OK")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "CMD_PRE")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "CMD_KMAIN")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "MOUNT_M3")
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "M3_MOUNT")
+				(field
+					(name "Footprint") "slv3_parts:MOUNT_M3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "M3-STANDOFF")
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "R_0805")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "10k")
+				(field
+					(name "Footprint") "slv3_parts:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "CRCW080510K0FKEA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "slv3_parts")
+			(part "R_2512")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "33R_1W")
+				(field
+					(name "Footprint") "slv3_parts:R_2512")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "MPN") "CRCW251233R0FKEG")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "slv3_parts")
+			(uri "${KIPRJMOD}/lib/slv3_parts.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "/ADC_ISENSE_N")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "9")
+				(pinfunction "ADC_IN_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "VOUTN_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/ADC_ISENSE_P")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "ADC_IP_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "VOUTP_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/ARM_OK")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "5")
+				(pinfunction "P5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "10")
+				(pinfunction "FLT_IN_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "18")
+				(pinfunction "ARM_OK_18")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "EN_ARM_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "3")
+				(pinfunction "EN_ARM_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/BAL1_A")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "15")
+				(pinfunction "BAL1_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/BAL1_B")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "15")
+				(pinfunction "BAL1_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/BAL2_A")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "14")
+				(pinfunction "BAL2_14")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/BAL2_B")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "14")
+				(pinfunction "BAL2_14")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/CAN1_H")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "7")
+				(pinfunction "CANH_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/CAN1_L")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "6")
+				(pinfunction "CANL_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/CAN1_RX")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "2")
+				(pinfunction "RXD_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "15")
+				(pinfunction "CAN1_RX_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/CAN1_TX")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "3")
+				(pinfunction "TXD_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "16")
+				(pinfunction "CAN1_TX_16")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/CAN2_H")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "5")
+				(pinfunction "P5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "7")
+				(pinfunction "CANH_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/CAN2_L")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "6")
+				(pinfunction "P6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "6")
+				(pinfunction "CANL_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/CAN2_RX")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "2")
+				(pinfunction "RXD_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "13")
+				(pinfunction "CAN2_RX_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/CAN2_TX")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "3")
+				(pinfunction "TXD_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "14")
+				(pinfunction "CAN2_TX_14")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/CELL0_BN")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "C0_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/CELL4")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "C4_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/CELL8")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "C8_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/CELL12")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "C12_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/CELL14_MID")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "P5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "C14_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "16")
+				(pinfunction "GND_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "C0_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/CELL18")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "C4_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/CELL22")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "C8_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/CELL26")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "C12_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/CELL28_BP")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "P5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "C14_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/CMD_KMAIN")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "20")
+				(pinfunction "CMD_KMAIN_20")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "IN_CMD_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "/CMD_PRE")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "19")
+				(pinfunction "CMD_PRE_19")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "2")
+				(pinfunction "IN_CMD_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "/FLT_HV_N")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "FLT_N_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "9")
+				(pinfunction "FLT_N_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "/GND_28V")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "5")
+				(pinfunction "GND2_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "5")
+				(pinfunction "GND2_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "GND_28V_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "GND_DRV_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "5")
+				(pinfunction "GND_DRV_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "/GND_LV")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "6")
+				(pinfunction "P6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "8")
+				(pinfunction "P8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "4")
+				(pinfunction "GND1_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "4")
+				(pinfunction "GND1_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "VSS_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "GND2_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "GND_LV_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "4")
+				(pinfunction "GND_LV_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "4")
+				(pinfunction "GND_LV_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "/HTR_EN")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "7")
+				(pinfunction "P7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "17")
+				(pinfunction "HTR_EN_17")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "/HV_5V")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "VREG_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "VDD1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "/HV_GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "P8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "16")
+				(pinfunction "GND_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "GND1_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "/ISOSPI_A_M")
+			(class "Default")
+			(node
+				(ref "T1")
+				(pin "4")
+				(pinfunction "P2_N_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "IMA_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/ISOSPI_A_P")
+			(class "Default")
+			(node
+				(ref "T1")
+				(pin "3")
+				(pinfunction "P2_P_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "13")
+				(pinfunction "IPA_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/ISOSPI_HOST_M")
+			(class "Default")
+			(node
+				(ref "T1")
+				(pin "5")
+				(pinfunction "S2_N_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "5")
+				(pinfunction "IM_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "/ISOSPI_HOST_P")
+			(class "Default")
+			(node
+				(ref "T1")
+				(pin "6")
+				(pinfunction "S2_P_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "6")
+				(pinfunction "IP_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "/ISOSPI_L_M")
+			(class "Default")
+			(node
+				(ref "T1")
+				(pin "2")
+				(pinfunction "P1_N_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "IMB_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "/ISOSPI_L_P")
+			(class "Default")
+			(node
+				(ref "T1")
+				(pin "1")
+				(pinfunction "P1_P_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "IPB_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "/ISOSPI_U2_M")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "10")
+				(pinfunction "IMB_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "/ISOSPI_U2_P")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "11")
+				(pinfunction "IPB_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "/ISOSPI_U_M")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "T1")
+				(pin "7")
+				(pinfunction "S1_N_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "12")
+				(pinfunction "IMA_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "/ISOSPI_U_P")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "T1")
+				(pin "8")
+				(pinfunction "S1_P_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "13")
+				(pinfunction "IPA_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "/KMAIN_DRV")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "7")
+				(pinfunction "OUT_H_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "/KMAIN_RTN")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "6")
+				(pinfunction "OUT_L_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "/LED_A")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "/LED_HB")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "12")
+				(pinfunction "LED_HB_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "/MCU_NRST")
+			(class "Default")
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "NRST_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
+			(name "/NTC1_A")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "6")
+				(pinfunction "P6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "NTC1_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "/NTC2_A")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "7")
+				(pinfunction "P7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "NTC2_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "/NTC3_B")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "6")
+				(pinfunction "P6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "NTC1_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "/NTC4_B")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "7")
+				(pinfunction "P7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "NTC2_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "/PRECHG_DRV")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "7")
+				(pinfunction "OUT_H_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "/PRECHG_RTN")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "6")
+				(pinfunction "OUT_L_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "54")
+			(name "/SHUNT_FILT_N")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "VINN_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "55")
+			(name "/SHUNT_FILT_P")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "VINP_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "56")
+			(name "/SHUNT_N")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "57")
+			(name "/SHUNT_P")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "58")
+			(name "/SPI_CS")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "SPI_CS_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "7")
+				(pinfunction "CS_N_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "/SPI_MISO")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "SPI_MISO_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "4")
+				(pinfunction "MISO_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "60")
+			(name "/SPI_MOSI")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "SPI_MOSI_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
+				(pinfunction "MOSI_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "61")
+			(name "/SPI_SCK")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "SPI_SCK_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "2")
+				(pinfunction "SCK_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "62")
+			(name "/VCC_5V")
+			(class "Default")
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "8")
+				(pinfunction "VCC2_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "8")
+				(pinfunction "VCC2_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "VOUT_5V_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "63")
+			(name "/VDD_3V3")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "1")
+				(pinfunction "VCC1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "1")
+				(pinfunction "VCC1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "VDD_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "11")
+				(pinfunction "VDD_A_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "VDD2_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "VOUT_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pinfunction "TAB_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "1")
+				(pinfunction "VDD_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "VDD_LV_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "1")
+				(pinfunction "VDD_LV_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "64")
+			(name "/VIN_28V")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "VIN_28V_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "8")
+				(pinfunction "VCC_DRV_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "8")
+				(pinfunction "VCC_DRV_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "65")
+			(name "/VREG_UP")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "8")
+				(pinfunction "P8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "VREG_1")
+				(pintype "passive")
+			)
+		)
+	)
+)
