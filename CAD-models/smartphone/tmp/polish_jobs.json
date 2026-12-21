@@ -1,0 +1,32 @@
+[
+  {
+    "camera": "-32:18",
+    "preview": true,
+    "outputs": [{"path": "tmp/preview_front_iso.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "camera": "142:18",
+    "preview": true,
+    "outputs": [{"path": "tmp/preview_back_iso.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "camera": "front",
+    "display": {"mode": "solid"},
+    "outputs": [{"path": "tmp/solid_front.png", "width": 1200, "height": 1600}]
+  },
+  {
+    "camera": "back",
+    "display": {"mode": "solid"},
+    "outputs": [{"path": "tmp/solid_back.png", "width": 1200, "height": 1600}]
+  },
+  {
+    "camera": {
+      "position": [28.0, 92.0, 148.0],
+      "target": [3.0, 6.0, 128.0],
+      "up": [0.0, 0.0, 1.0]
+    },
+    "preview": true,
+    "output": {"tightFrame": false},
+    "outputs": [{"path": "tmp/preview_camera_closeup.png", "width": 1600, "height": 1200}]
+  }
+]
