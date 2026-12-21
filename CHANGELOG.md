@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.16.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.15.0..v0.16.0) - 2026-12-21
+
+### 🚀 Features
+
+- **(dna-synthesized-laptop-CAD-model)**: Add a 3D CAD-model of a DNA-synthesized laptop - ([254a484](https://github.com/skyisuniverse/simulation-tool/commit/254a4846974fe5a2977674451f7366ab7cd48eed))
+
+### ⚙️  Chore
+
+- **(release)**: V0.15.0 - ([6755b0b](https://github.com/skyisuniverse/simulation-tool/commit/6755b0bd62bae9533f24f2ec637100c9003b4a0c))
+
 ## [0.15.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.14.0..v0.15.0) - 2026-12-21
 
 ### 🚀 Features
