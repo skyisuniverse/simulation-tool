@@ -22,6 +22,10 @@
 
 ## Rocket engines
 
+- [Starship Fusion Engine - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/fusion-engine/fusion-engine.md) ([Design report](../CAD-models/fusion-engine-starship/helios_f3_design_report.md))
+
+  ![](../CAD-models/fusion-engine-starship/tmp/starship_bay_preview.png)
+
 - [Raptor 3 (Sea Level) - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/raptor-3/raptor-3-sea-level.md)
 
   ![](../CAD-models/test-text-to-cad-raptor-3-sea-level-img/20.webp)
