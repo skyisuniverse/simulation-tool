@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.13.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.12.0..v0.13.0) - 2026-12-21
+
+### 🚀 Features
+
+- **(starlink-battery-pack-CAD-model)**: Add a 3D CAD Model of a battery pack for Starlink satellites (with system architecture, engineering design specification, manufacturing drawings, KiCad BMS Schematic & PCB, Structural FEA) - ([2d059fb](https://github.com/skyisuniverse/simulation-tool/commit/2d059fbcac3ec0e47bbb97c5f88043d61fc13a9b))
+
+### 📚 Documentation
+
+- **(robots)**: Create a basic file structure for power management system for humanoid robots - ([cb96e3a](https://github.com/skyisuniverse/simulation-tool/commit/cb96e3a4deb0e0c9bcfcab41651254eb8ac3cd46))
+- **(starlink)**: Add an article on power management system for a starlink satellite - ([2c9d521](https://github.com/skyisuniverse/simulation-tool/commit/2c9d5219ec5c077bacb4c1e946a3bb0a1a0d8891))
+- **(starship)**: Add article on power management system of a fully-stacked Starship (booster + ship) - ([dc70582](https://github.com/skyisuniverse/simulation-tool/commit/dc7058289875911ca735673a1d2e956aee65c714))
+- **(starship)**: Add article on power management system of a super heavy booster - ([4553a31](https://github.com/skyisuniverse/simulation-tool/commit/4553a31f900f0455d9f14ff6d18b1b72fa8b2761))
+- **(techstack)**: Add docs for cell-sim - an open-source hardware battery cell simulator (to mimick a LiPo battery pack for testing and developing Battery Management Systems (BMS) and other electronics) - ([dbdb567](https://github.com/skyisuniverse/simulation-tool/commit/dbdb567f6537293550067b32fa02339414f98c8e))
+
+### ⚙️  Chore
+
+- **(release)**: V0.12.0 - ([c412ed0](https://github.com/skyisuniverse/simulation-tool/commit/c412ed00844f8e7f94b432801babfbbd5913cc28))
+
 ## [0.12.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.11.0..v0.12.0) - 2026-12-20
 
 ### 🚀 Features
