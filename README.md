@@ -4,10 +4,10 @@
 
 ![](img/github-readme-cover.jpg)
 
+- [Devices](readme/devices.md)
 - [Rockets](readme/rockets.md)
 - [CNC-machines / 3D-Printers / DNA-Synthesizers](readme/cnc-machines-3d-printers-dna-synthesizers.md)
 - [Energy](readme/energy.md)
-- [Smartphones](readme/smartphones.md)
 - [Hardware](readme/hardware.md)
 - [Materials](readme/materials.md)
 - [Robots](readme/robots.md)

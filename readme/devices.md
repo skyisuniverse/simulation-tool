@@ -1,0 +1,14 @@
+# Devices
+
+## Laptops
+
+- [DNA-Synthesized Laptop - CAD Model](../ideas/production/production-methodology/integrated-products/devices/laptops/dna-synthesized-laptop.md) ([Engineering Design Specification](../CAD-models/dna-synthesized-laptop/DESIGN.md))
+
+  ![](../CAD-models/dna-synthesized-laptop/tmp/01_hero_working.png)
+
+
+## Smartphones
+
+- [Smartphone - CAD Model](../ideas/production/production-methodology/integrated-products/devices/smartphones/smartphone.md) ([Design Showcase](../../../../../CAD-models/smartphone/design_showcase.md))
+
+  ![](../CAD-models/smartphone/tmp/preview_front_iso.png)
