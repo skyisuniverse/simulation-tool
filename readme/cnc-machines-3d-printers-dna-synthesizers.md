@@ -1,4 +1,8 @@
-# CNC-machines
+# CNC-machines, 3D-Printers, DNA-Synthesizers
+
+- [DNA-Synthesizer - CAD Model](../ideas/nanotechnology/hardware-production/dna/dna-synthesizer/dna-synthesizer.md) ([Design Preview](../CAD-models/dna-synthesizer/DESIGN.md))
+
+  ![](../CAD-models/dna-synthesizer/tmp/final_closed_preview.png)
 
 - [CNC-machine - CAD Model](../ideas/production/production-methodology/integrated-products/cnc-machines/cnc-machine.md)
 
