@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.15.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.14.0..v0.15.0) - 2026-12-21
+
+### 🚀 Features
+
+- **(starship-fusion-engine-CAD-model)**: Add a 3D CAD-model of a Starship Fusion Engine - ([22670bb](https://github.com/skyisuniverse/simulation-tool/commit/22670bb32eb64cc130df7632381ed35322d232df))
+
+### ⚙️  Chore
+
+- **(release)**: V0.14.0 - ([ee96493](https://github.com/skyisuniverse/simulation-tool/commit/ee964933365a530724495d41ab3101470441ad39))
+
 ## [0.14.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.13.0..v0.14.0) - 2026-12-21
 
 ### 🚀 Features
