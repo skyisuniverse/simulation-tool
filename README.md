@@ -4,6 +4,7 @@
 
 ![](img/github-readme-cover.jpg)
 
+- [Energy](readme/energy.md)
 - [Smartphones](readme/smartphones.md)
 - [Hardware](readme/hardware.md)
 - [Materials](readme/materials.md)
