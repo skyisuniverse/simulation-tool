@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.14.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.13.0..v0.14.0) - 2026-12-21
+
+### 🚀 Features
+
+- **(dna-synthesizer-CAD-model)**: Add a 3D CAD-model of a DNA-Synthesizer - ([cdb7c39](https://github.com/skyisuniverse/simulation-tool/commit/cdb7c39e86338f882d1b33de6486081c6b37ba93))
+- **(smartphone-CAD-model)**: Add a 3D CAD-model of a smartphone - ([6b755ae](https://github.com/skyisuniverse/simulation-tool/commit/6b755ae128c484ea8a7cce47812546cf6836fbab))
+- **(solar-panels-CAD-model)**: Add a 3D CAD-model of solar panels (for housing, e.g. for house roofs, etc.) - ([3b45be8](https://github.com/skyisuniverse/simulation-tool/commit/3b45be85c5cf8ac196b18bd268edaee4a9d8e65b))
+- **(stellarator-CAD-model)**: Add a 3D CAD-model of a stellarator - ([41cb5b5](https://github.com/skyisuniverse/simulation-tool/commit/41cb5b54b4ecd90847e14f2edb4c45fd238e093d))
+
+### ⚙️  Chore
+
+- **(release)**: V0.13.0 - ([2a2c9d3](https://github.com/skyisuniverse/simulation-tool/commit/2a2c9d3c492c2a37c43984547816592523530eb4))
+
 ## [0.13.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.12.0..v0.13.0) - 2026-12-21
 
 ### 🚀 Features
