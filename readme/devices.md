@@ -12,3 +12,9 @@
 - [Smartphone - CAD Model](../ideas/production/production-methodology/integrated-products/devices/smartphones/smartphone.md) ([Design Showcase](../../../../../CAD-models/smartphone/design_showcase.md))
 
   ![](../CAD-models/smartphone/tmp/preview_front_iso.png)
+
+## Computers
+
+- [Quantum Computer - CAD Model](../ideas/production/production-methodology/integrated-products/devices/computers/quantum-computer/quantum-computer.md) ([Design Showcase](../CAD-models/quantum-computer/design-showcase.md))
+
+  ![](../CAD-models/quantum-computer/tmp/pqc_showcase_preview.png)
