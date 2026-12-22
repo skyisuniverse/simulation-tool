@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.17.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.16.0..v0.17.0) - 2026-12-22
+
+### 🚀 Features
+
+- **(quantum-computer-CAD-model)**: Add a 3D CAD-model of a quantum computer - ([be3d1e6](https://github.com/skyisuniverse/simulation-tool/commit/be3d1e64d5436507479de3b5ba78f39ee0d0c439))
+
+### ⚙️  Chore
+
+- **(release)**: V0.16.0 - ([3e2640c](https://github.com/skyisuniverse/simulation-tool/commit/3e2640c95d7ef35e292adfbb9103352ede42d87f))
+
 ## [0.16.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.15.0..v0.16.0) - 2026-12-21
 
 ### 🚀 Features
