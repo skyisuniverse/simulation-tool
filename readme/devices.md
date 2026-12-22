@@ -18,3 +18,7 @@
 - [Quantum Computer - CAD Model](../ideas/production/production-methodology/integrated-products/devices/computers/quantum-computer/quantum-computer.md) ([Design Showcase](../CAD-models/quantum-computer/design-showcase.md))
 
   ![](../CAD-models/quantum-computer/tmp/pqc_showcase_preview.png)
+
+- [Neuromorphic Computer - CAD Model](../ideas/production/production-methodology/integrated-products/devices/computers/neuromorphic-computer/neuromorphic-computer.md) ([README.md: SYNAPSE-M1 — Edge Digital Event-Driven Neuromorphic Computer](../CAD-models/neuromorphic-computer/README.md))
+
+  ![](../CAD-models/neuromorphic-computer/img/synapse_m1-2.png)

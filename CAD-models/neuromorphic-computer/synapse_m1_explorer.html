@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYNAPSE-M1 Neuromorphic Computer Explorer</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto p-3 sm:p-5 space-y-4 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg font-semibold tracking-tight">SYNAPSE-M1</h1>
+          <span class="px-2 py-0.5 text-xs font-mono rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">NC-1000 · 12 nm FinFET</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded-md bg-[var(--secondary)] text-[var(--success)] border border-[var(--border)]">VERIFIED FULL-STACK</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          128-Core GALS Digital Event-Driven Neuromorphic Edge Computer · 1.05M Neurons · 64–128M Synapses · &lt;5 W Passive Fanless
+        </p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center shrink-0">
+        <div class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+          <div class="text-xs font-mono font-semibold tabular-nums">1.05M</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Neurons</div>
+        </div>
+        <div class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+          <div class="text-xs font-mono font-semibold tabular-nums">12 pJ</div>
+          <div class="text-xs text-[var(--muted-foreground)]">/ SynOp</div>
+        </div>
+        <div class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+          <div class="text-xs font-mono font-semibold tabular-nums">226.9 g</div>
+          <div class="text-xs text-[var(--muted-foreground)]">96×72×26 mm</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-1.5 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]" role="tablist">
+      <button data-tab="mesh" class="tab-btn px-3 py-2 text-xs font-medium rounded-t-lg border border-b-0 border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+        16×8 AER Core Mesh
+      </button>
+      <button data-tab="neuron" class="tab-btn px-3 py-2 text-xs font-medium rounded-t-lg border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+        CUBA-LIF &amp; 3-Factor STDP Lab
+      </button>
+      <button data-tab="power" class="tab-btn px-3 py-2 text-xs font-medium rounded-t-lg border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+        Power, Area &amp; Thermal
+      </button>
+      <button data-tab="stack" class="tab-btn px-3 py-2 text-xs font-medium rounded-t-lg border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+        Hardware Stack &amp; Checks
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: 16x8 AER CORE MESH LIVE PACKET SIMULATOR                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-mesh" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">NC-1000 16×8 GALS Mesh &amp; XY Dimension-Order AER NoC</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click any core to inject a graded spike burst, or stream synthetic DVS vision / VC1 reward broadcasts.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button id="btn-dvs" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Stream DVS Vision</button>
+            <button id="btn-reward" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Broadcast Reward (VC1)</button>
+            <button id="btn-barrier" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Barrier Sync (VC2)</button>
+            <button id="btn-mesh-clear" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <canvas id="meshCanvas" width="900" height="410" class="w-full max-w-full rounded-lg border border-[var(--card-border)] cursor-crosshair block"></canvas>
+        </div>
+
+        <!-- Live Telemetry Readouts -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">AER Packets</div>
+            <div id="m-pkts" class="font-mono text-sm font-semibold tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Total SynOps</div>
+            <div id="m-synops" class="font-mono text-sm font-semibold tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Avg XY Hops</div>
+            <div id="m-hops" class="font-mono text-sm font-semibold tabular-nums mt-0.5">0.00</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Dynamic Energy</div>
+            <div id="m-energy" class="font-mono text-sm font-semibold tabular-nums mt-0.5">0.00 nJ</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] col-span-2 sm:col-span-1">
+            <div class="text-[var(--muted-foreground)]">Active Cores</div>
+            <div id="m-active" class="font-mono text-sm font-semibold tabular-nums mt-0.5">0 / 128</div>
+          </div>
+        </div>
+
+        <!-- 32-bit AER Flit Decoder -->
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold">Live 32-Bit AER Flit Inspector</span>
+            <span id="flit-hex" class="font-mono text-[var(--primary)]">0x00000000</span>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-7 gap-1.5 text-center text-xs font-mono">
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">[31:30] VC</div>
+              <div id="f-vc" class="font-semibold">00 (SPK)</div>
+            </div>
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">[29] MC</div>
+              <div id="f-mc" class="font-semibold">0</div>
+            </div>
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">[28:25] X</div>
+              <div id="f-x" class="font-semibold">0</div>
+            </div>
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">[24:22] Y</div>
+              <div id="f-y" class="font-semibold">0</div>
+            </div>
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">[21:9] AXON</div>
+              <div id="f-axon" class="font-semibold">0</div>
+            </div>
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">[8:1] PAYLOAD</div>
+              <div id="f-pay" class="font-semibold">1</div>
+            </div>
+            <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">[0] EP</div>
+              <div id="f-ep" class="font-semibold">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: CUBA-LIF & 3-FACTOR STDP NEURON LAB                             -->
+    <!-- ===================================================================== -->
+    <section id="tab-neuron" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-semibold">Q8.8 Fixed-Point Core Controls</h2>
+          <div class="space-y-2.5 text-xs">
+            <label class="block">
+              <div class="flex justify-between mb-1"><span class="text-[var(--muted-foreground)]">Membrane Decay α_V (/256)</span><span id="lbl-av" class="font-mono tabular-nums">230</span></div>
+              <input id="sl-av" type="range" min="150" max="252" value="230" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block">
+              <div class="flex justify-between mb-1"><span class="text-[var(--muted-foreground)]">Synaptic Decay α_I (/256)</span><span id="lbl-ai" class="font-mono tabular-nums">192</span></div>
+              <input id="sl-ai" type="range" min="0" max="245" value="192" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block">
+              <div class="flex justify-between mb-1"><span class="text-[var(--muted-foreground)]">Threshold θ (Q8.8)</span><span id="lbl-th" class="font-mono tabular-nums">256</span></div>
+              <input id="sl-th" type="range" min="120" max="420" value="256" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block">
+              <div class="flex justify-between mb-1"><span class="text-[var(--muted-foreground)]">Plasticity Mode</span></div>
+              <select id="sel-plast" class="w-full p-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs">
+                <option value="rstdp">3-Factor R-STDP (Eligibility + M[t])</option>
+                <option value="stdp">2-Factor Local STDP</option>
+                <option value="off">Static Inference Only</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1">
+            <button id="btn-pre" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Inject Pre-Spike</button>
+            <button id="btn-burst" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Pattern Burst ×4</button>
+            <button id="btn-rew-pos" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--content)] text-[var(--success)] border border-[var(--border)] cursor-pointer">Reward M = +64</button>
+            <button id="btn-rew-neg" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--content)] text-[var(--error)] border border-[var(--border)] cursor-pointer">Punish M = −64</button>
+          </div>
+          <button id="btn-n-reset" class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-pointer">Reset Compartment State</button>
+
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--card-border)] text-xs font-mono">
+            <div class="p-2 rounded bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Weight w_ij</div>
+              <div id="n-w" class="text-sm font-semibold tabular-nums">64 / 127</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Eligibility e_ij</div>
+              <div id="n-e" class="text-sm font-semibold tabular-nums">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Live Compartment &amp; Plasticity Oscilloscope</h2>
+            <div class="flex gap-3 text-xs text-[var(--muted-foreground)]">
+              <span>● V_mem</span>
+              <span>● I_syn</span>
+              <span>● Weight w_ij</span>
+              <span>● Eligibility e_ij</span>
+            </div>
+          </div>
+          <canvas id="neuronCanvas" width="700" height="330" class="w-full max-w-full rounded-lg border border-[var(--card-border)] block"></canvas>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Matches <code class="font-mono text-[var(--code-foreground)]">simulator/core.py</code> and <code class="font-mono text-[var(--code-foreground)]">neuro_core_lif.sv</code>: reset-by-subtraction, 2-tick refractory gating, and event-driven eligibility accumulation modulated by third-factor reward <code class="font-mono text-[var(--code-foreground)]">M[t]</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: POWER, SILICON AREA & THERMAL MODELER                           -->
+    <!-- ===================================================================== -->
+    <section id="tab-power" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-semibold">Dynamic Operating-Point Modeler (&lt;5 W Envelope)</h2>
+          <div class="space-y-2.5 text-xs">
+            <label class="block">
+              <div class="flex justify-between mb-1"><span class="text-[var(--muted-foreground)]">Mean Network Spike Activity</span><span id="p-act-lbl" class="font-mono tabular-nums">5.0%</span></div>
+              <input id="sl-act" type="range" min="0.5" max="18" step="0.5" value="5.0" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block">
+              <div class="flex justify-between mb-1"><span class="text-[var(--muted-foreground)]">VDD_CORE DVFS Voltage</span><span id="p-vdd-lbl" class="font-mono tabular-nums">0.85 V</span></div>
+              <input id="sl-vdd" type="range" min="0.70" max="0.90" step="0.01" value="0.85" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block">
+              <div class="flex justify-between mb-1"><span class="text-[var(--muted-foreground)]">Ambient Temperature T_amb</span><span id="p-amb-lbl" class="font-mono tabular-nums">25 °C</span></div>
+              <input id="sl-amb" type="range" min="15" max="50" step="1" value="25" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="flex items-center gap-2 pt-1 cursor-pointer">
+              <input id="chk-dvs" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>External DVS Event Camera + Online STDP Active (+0.35 W)</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--card-border)] text-center text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Total Power</div>
+              <div id="p-total" class="font-mono text-base font-bold tabular-nums mt-0.5">1.58 W</div>
+              <div id="p-status" class="text-xs font-mono text-[var(--success)]">PASS &lt;5.0W</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Junction T_j</div>
+              <div id="p-tj" class="font-mono text-base font-bold tabular-nums mt-0.5">37.3 °C</div>
+              <div id="p-tstat" class="text-xs font-mono text-[var(--success)]">LIMIT 85°C</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Eff. Energy</div>
+              <div id="p-pj" class="font-mono text-base font-bold tabular-nums mt-0.5">13.5 pJ</div>
+              <div class="text-xs text-[var(--muted-foreground)]">per SynOp</div>
+            </div>
+          </div>
+
+          <div id="power-bars" class="space-y-2 pt-2 text-xs"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-semibold">NC-1000 Silicon Area Breakdown (45.0 mm² · 12 nm FinFET)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">76.5 MB distributed on-chip 6T SRAM eliminates external DRAM bottlenecks (67.6% of total silicon area).</p>
+          <div id="area-bars" class="space-y-2.5 text-xs pt-1"></div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1">
+            <div class="font-semibold">Passive Thermal Chain (Fanless 96×72×26 mm Chassis)</div>
+            <div class="text-[var(--muted-foreground)]">
+              NC-1000 IHS → 1.0 mm Silicone TIM (6 W/m·K) → 2.5 mm C110 Copper Spreader → 0.7 mm TIM → 15-Fin 6061-T6 Anodized Aluminum Lid · Combined R_θJA = <span class="font-mono text-[var(--foreground)]">7.8 °C/W</span> (still air).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: HARDWARE STACK & VERIFICATION SCORECARD                         -->
+    <!-- ===================================================================== -->
+    <section id="tab-stack" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h2 class="text-sm font-semibold">Interactive Z-Axis Mechanical &amp; Thermal Stack (0.0 – 26.0 mm)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Select any layer to inspect verified CAD dimensions, materials, and exact contact interfaces.</p>
+          <div id="stack-list" class="space-y-1.5"></div>
+          <div id="stack-detail" class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-semibold">Full-Stack Engineering Verification Scorecard</h2>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+              <div><div class="font-semibold">Python Functional Simulator &amp; Tests</div><div class="text-[var(--muted-foreground)]">8/8 unit &amp; integration tests · STDP +50.25 sep · R-STDP 100% acc · 17.02 pJ/SynOp</div></div>
+              <span class="px-2 py-0.5 font-mono rounded bg-[var(--card)] text-[var(--success)] border border-[var(--border)] shrink-0">PASS</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+              <div><div class="font-semibold">KiCad Schematic ERC</div><div class="text-[var(--muted-foreground)]">371 placed pins · 24 self-contained symbols · 0 errors, 0 warnings</div></div>
+              <span class="px-2 py-0.5 font-mono rounded bg-[var(--card)] text-[var(--success)] border border-[var(--border)] shrink-0">0 ERR</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+              <div><div class="font-semibold">4-Layer PCB Routing &amp; KiCad DRC</div><div class="text-[var(--muted-foreground)]">86×62 mm · 111/111 nets routed · 0 DRC errors, 0 warnings · 257/257 pin parity</div></div>
+              <span class="px-2 py-0.5 font-mono rounded bg-[var(--card)] text-[var(--success)] border border-[var(--border)] shrink-0">0 ERR</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+              <div><div class="font-semibold">High-Speed &amp; Power Integrity Checks</div><div class="text-[var(--muted-foreground)]">USB 2.0 diff skew 0.17 mm (&lt;1.27 mm) · 0 tracks on In1.Cu GND · IPC-2221 OK</div></div>
+              <span class="px-2 py-0.5 font-mono rounded bg-[var(--card)] text-[var(--success)] border border-[var(--border)] shrink-0">PASS</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+              <div><div class="font-semibold">3D CAD Exact B-Rep Interference &amp; Contacts</div><div class="text-[var(--muted-foreground)]">66 parts · 0 overlapping pairs · 7/7 thermal/seating contacts = 0.0000 mm · 226.9 g</div></div>
+              <span class="px-2 py-0.5 font-mono rounded bg-[var(--card)] text-[var(--success)] border border-[var(--border)] shrink-0">0 CLASH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // Helper: Read CSS semantic theme variables live (adapts to Light & Dark!)
+    // =========================================================================
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888';
+    }
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? 'tab-btn px-3 py-2 text-xs font-medium rounded-t-lg border border-b-0 border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer'
+            : 'tab-btn px-3 py-2 text-xs font-medium rounded-t-lg border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer';
+        });
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + target));
+        if (target === 'mesh') drawMesh();
+        if (target === 'neuron') drawNeuron();
+      });
+    });
+
+    // =========================================================================
+    // TAB 1: 16x8 AER MESH SIMULATOR
+    // =========================================================================
+    const COLS = 16, ROWS = 8;
+    const meshCanvas = document.getElementById('meshCanvas');
+    const mctx = meshCanvas.getContext('2d');
+    const coreHeat = Array.from({ length: ROWS }, () => new Float32Array(COLS));
+    let packets = [];
+    let meshStats = { pkts: 0, hops: 0, synops: 0, energyPj: 0, epoch: 0 };
+    let dvsStreaming = false;
+    let dvsTimer = null;
+
+    function updateFlitInspector(pkt) {
+      const word = (
+        ((pkt.vc & 3) << 30) |
+        ((pkt.mc ? 1 : 0) << 29) |
+        ((pkt.dx & 15) << 25) |
+        ((pkt.dy & 7) << 22) |
+        ((pkt.axon & 0x1fff) << 9) |
+        ((pkt.pay & 255) << 1) |
+        (pkt.ep & 1)
+      ) >>> 0;
+      const vcNames = ['00 (SPK)', '01 (MOD)', '10 (SYNC)', '11 (CFG)'];
+      document.getElementById('flit-hex').textContent = '0x' + word.toString(16).toUpperCase().padStart(8, '0');
+      document.getElementById('f-vc').textContent = vcNames[pkt.vc];
+      document.getElementById('f-mc').textContent = pkt.mc ? '1' : '0';
+      document.getElementById('f-x').textContent = pkt.dx;
+      document.getElementById('f-y').textContent = pkt.dy;
+      document.getElementById('f-axon').textContent = pkt.axon;
+      document.getElementById('f-pay').textContent = pkt.pay;
+      document.getElementById('f-ep').textContent = pkt.ep;
+    }
+
+    function spawnPacket(sx, sy, dx, dy, vc = 0, mc = false, pay = 1) {
+      const path = [[sx, sy]];
+      let cx = sx, cy = sy;
+      while (cx !== dx) { cx += dx > cx ? 1 : -1; path.push([cx, cy]); }
+      while (cy !== dy) { cy += dy > cy ? 1 : -1; path.push([cx, cy]); }
+      const pkt = {
+        path, seg: 0, t: 0, vc, mc, dx, dy,
+        axon: (dx * 512 + dy * 64 + Math.floor(Math.random() * 64)) & 0x1fff,
+        pay, ep: meshStats.epoch & 1
+      };
+      packets.push(pkt);
+      const hops = Math.max(0, path.length - 1);
+      meshStats.pkts++;
+      meshStats.hops += hops;
+      const syn = vc === 0 ? 128 : 16;
+      meshStats.synops += syn;
+      meshStats.energyPj += syn * 12.0 + (hops + 1) * 2.5 + 8.0;
+      coreHeat[sy][sx] = 1.0;
+      updateFlitInspector(pkt);
+    }
+
+    function meshLayout() {
+      const padL = 56, padR = 56, padT = 36, padB = 30;
+      const cw = (meshCanvas.width - padL - padR) / COLS;
+      const ch = (meshCanvas.height - padT - padB) / ROWS;
+      return { padL, padT, cw, ch };
+    }
+
+    meshCanvas.addEventListener('click', (ev) => {
+      const rect = meshCanvas.getBoundingClientRect();
+      const mx = (ev.clientX - rect.left) * (meshCanvas.width / rect.width);
+      const my = (ev.clientY - rect.top) * (meshCanvas.height / rect.height);
+      const { padL, padT, cw, ch } = meshLayout();
+      const c = Math.floor((mx - padL) / cw);
+      const r = Math.floor((my - padT) / ch);
+      if (c >= 0 && c < COLS && r >= 0 && r < ROWS) {
+        for (let k = 0; k < 4; k++) {
+          const dx = Math.min(COLS - 1, Math.max(0, c + Math.floor(Math.random() * 7) - 1));
+          const dy = Math.min(ROWS - 1, Math.max(0, r + Math.floor(Math.random() * 5) - 2));
+          spawnPacket(c, r, dx, dy, 0, false, 1 + Math.floor(Math.random() * 6));
+        }
+      }
+    });
+
+    document.getElementById('btn-dvs').addEventListener('click', () => {
+      dvsStreaming = !dvsStreaming;
+      document.getElementById('btn-dvs').textContent = dvsStreaming ? 'Stop DVS Stream' : 'Stream DVS Vision';
+      if (dvsStreaming) {
+        dvsTimer = setInterval(() => {
+          const sy = Math.floor(Math.random() * ROWS);
+          const dx = 4 + Math.floor(Math.random() * 11);
+          const dy = Math.floor(Math.random() * ROWS);
+          spawnPacket(0, sy, dx, dy, 0, false, 1 + Math.floor(Math.random() * 8));
+        }, 160);
+      } else {
+        clearInterval(dvsTimer);
+      }
+    });
+
+    document.getElementById('btn-reward').addEventListener('click', () => {
+      for (let r = 0; r < ROWS; r += 2) {
+        for (let c = 3; c < COLS; c += 4) {
+          spawnPacket(0, 0, c, r, 1, true, 64);
+        }
+      }
+    });
+
+    document.getElementById('btn-barrier').addEventListener('click', () => {
+      meshStats.epoch ^= 1;
+      for (let r = 0; r < ROWS; r++) {
+        spawnPacket(0, r, COLS - 1, r, 2, true, meshStats.epoch);
+      }
+    });
+
+    document.getElementById('btn-mesh-clear').addEventListener('click', () => {
+      dvsStreaming = false;
+      clearInterval(dvsTimer);
+      document.getElementById('btn-dvs').textContent = 'Stream DVS Vision';
+      packets = [];
+      meshStats = { pkts: 0, hops: 0, synops: 0, energyPj: 0, epoch: 0 };
+      for (let r = 0; r < ROWS; r++) coreHeat[r].fill(0);
+    });
+
+    function drawMesh() {
+      const w = meshCanvas.width, h = meshCanvas.height;
+      const { padL, padT, cw, ch } = meshLayout();
+      const fg = cssVar('--foreground');
+      const muted = cssVar('--muted-foreground');
+      const border = cssVar('--border');
+      const card = cssVar('--card');
+      const c1 = cssVar('--chart-1');
+      const c2 = cssVar('--chart-2');
+      const c3 = cssVar('--chart-3');
+
+      mctx.clearRect(0, 0, w, h);
+
+      // Edge labels
+      mctx.font = '12px ui-monospace, monospace';
+      mctx.fillStyle = muted;
+      mctx.textAlign = 'center';
+      mctx.fillText('16 × 8 NC-1000 Neurosynaptic Mesh (128 Cores · 8,192 Neurons / Core · 512 KB SRAM / Core)', w / 2, 20);
+      mctx.save();
+      mctx.translate(18, h / 2);
+      mctx.rotate(-Math.PI / 2);
+      mctx.fillText('DVS / RV32IMC INGRESS', 0, 0);
+      mctx.restore();
+      mctx.save();
+      mctx.translate(w - 14, h / 2);
+      mctx.rotate(Math.PI / 2);
+      mctx.fillText('EAST AER EXPANSION', 0, 0);
+      mctx.restore();
+
+      // Grid links
+      mctx.strokeStyle = border;
+      mctx.lineWidth = 1;
+      for (let r = 0; r < ROWS; r++) {
+        const y = padT + (r + 0.5) * ch;
+        mctx.beginPath(); mctx.moveTo(padL + cw * 0.5, y); mctx.lineTo(padL + (COLS - 0.5) * cw, y); mctx.stroke();
+      }
+      for (let c = 0; c < COLS; c++) {
+        const x = padL + (c + 0.5) * cw;
+        mctx.beginPath(); mctx.moveTo(x, padT + ch * 0.5); mctx.lineTo(x, padT + (ROWS - 0.5) * ch); mctx.stroke();
+      }
+
+      // Cores
+      let activeCount = 0;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const heat = coreHeat[r][c];
+          if (heat > 0.05) activeCount++;
+          const x = padL + c * cw + 4;
+          const y = padT + r * ch + 4;
+          const bw = cw - 8, bh = ch - 8;
+          mctx.fillStyle = card;
+          mctx.fillRect(x, y, bw, bh);
+          if (heat > 0.01) {
+            mctx.save();
+            mctx.globalAlpha = Math.min(0.85, heat);
+            mctx.fillStyle = c1;
+            mctx.fillRect(x, y, bw, bh);
+            mctx.restore();
+          }
+          mctx.strokeStyle = heat > 0.2 ? c1 : border;
+          mctx.lineWidth = heat > 0.2 ? 1.5 : 1;
+          mctx.strokeRect(x, y, bw, bh);
+          mctx.fillStyle = heat > 0.5 ? fg : muted;
+          mctx.font = '10px ui-monospace, monospace';
+          mctx.textAlign = 'center';
+          mctx.fillText(`${c},${r}`, x + bw / 2, y + bh / 2 + 3.5);
+          coreHeat[r][c] = Math.max(0, heat - 0.015);
+        }
+      }
+
+      // Advance & draw active AER packets
+      const nextPkts = [];
+      for (const p of packets) {
+        p.t += 0.14;
+        if (p.t >= 1.0) {
+          p.t -= 1.0;
+          p.seg++;
+          if (p.seg < p.path.length) {
+            const [nx, ny] = p.path[p.seg];
+            coreHeat[ny][nx] = Math.min(1.0, coreHeat[ny][nx] + 0.65);
+          }
+        }
+        if (p.seg < p.path.length - 1) {
+          const [x0, y0] = p.path[p.seg];
+          const [x1, y1] = p.path[p.seg + 1];
+          const px = padL + (x0 + (x1 - x0) * p.t + 0.5) * cw;
+          const py = padT + (y0 + (y1 - y0) * p.t + 0.5) * ch;
+          const col = p.vc === 0 ? c1 : (p.vc === 1 ? c2 : c3);
+          mctx.fillStyle = col;
+          mctx.beginPath();
+          mctx.arc(px, py, p.vc === 0 ? 4.5 : 5.5, 0, Math.PI * 2);
+          mctx.fill();
+          nextPkts.push(p);
+        } else {
+          // Delivered: trigger cascade probabilistically for VC0
+          const [fx, fy] = p.path[p.path.length - 1];
+          coreHeat[fy][fx] = 1.0;
+          if (p.vc === 0 && p.pay > 2 && fx < COLS - 1 && Math.random() < 0.35 && packets.length < 40) {
+            spawnPacket(fx, fy, Math.min(COLS - 1, fx + 2), fy, 0, false, 1);
+          }
+        }
+      }
+      packets = nextPkts;
+
+      document.getElementById('m-pkts').textContent = meshStats.pkts.toLocaleString();
+      document.getElementById('m-synops').textContent = meshStats.synops.toLocaleString();
+      document.getElementById('m-hops').textContent = meshStats.pkts ? (meshStats.hops / meshStats.pkts).toFixed(2) : '0.00';
+      document.getElementById('m-energy').textContent = (meshStats.energyPj / 1000).toFixed(2) + ' nJ';
+      document.getElementById('m-active').textContent = `${activeCount} / 128`;
+    }
+
+    // Seed initial visual pulse so mesh is alive on open
+    setTimeout(() => {
+      spawnPacket(0, 2, 10, 5, 0, false, 4);
+      spawnPacket(0, 5, 12, 1, 0, false, 3);
+      spawnPacket(2, 3, 14, 6, 1, true, 64);
+    }, 150);
+
+    // =========================================================================
+    // TAB 2: CUBA-LIF & 3-FACTOR STDP NEURON LAB
+    // =========================================================================
+    const nCanvas = document.getElementById('neuronCanvas');
+    const nctx = nCanvas.getContext('2d');
+    const N_HIST = 140;
+    let ns = {
+      iSyn: 0, vMem: 0, ref: 0, w: 64, preTr: 0, postTr: 0, elig: 0,
+      histV: new Array(N_HIST).fill(0),
+      histI: new Array(N_HIST).fill(0),
+      histW: new Array(N_HIST).fill(64),
+      histE: new Array(N_HIST).fill(0),
+      histSpk: new Array(N_HIST).fill(0),
+      pendingPre: 0, pendingMod: 0,
+    };
+
+    function stepNeuron() {
+      const av = +document.getElementById('sl-av').value;
+      const ai = +document.getElementById('sl-ai').value;
+      const th = +document.getElementById('sl-th').value;
+      const mode = document.getElementById('sel-plast').value;
+      document.getElementById('lbl-av').textContent = av;
+      document.getElementById('lbl-ai').textContent = ai;
+      document.getElementById('lbl-th').textContent = th;
+
+      ns.preTr = (ns.preTr * 230) >> 8;
+      ns.postTr = (ns.postTr * 230) >> 8;
+      ns.elig = (ns.elig * 242) >> 8;
+
+      let inj = 0;
+      if (ns.pendingPre > 0) {
+        ns.pendingPre--;
+        inj = ns.w;
+        ns.preTr = Math.min(255, ns.preTr + 48);
+        if (mode === 'stdp' && ns.postTr > 0) ns.w = Math.max(8, ns.w - Math.max(1, ns.postTr >> 4));
+        if (mode === 'rstdp' && ns.postTr > 0) ns.elig = Math.max(-255, ns.elig - ns.postTr);
+      }
+
+      ns.iSyn = Math.trunc((ns.iSyn * ai) / 256) + inj;
+      let spiked = 0;
+      if (ns.ref > 0) {
+        ns.vMem = 0;
+        ns.ref--;
+      } else {
+        const vNext = Math.trunc((ns.vMem * av) / 256) + ns.iSyn;
+        if (vNext >= th) {
+          spiked = 1;
+          ns.vMem = vNext - th; // reset by subtraction
+          ns.ref = 2;
+          ns.postTr = Math.min(255, ns.postTr + 40);
+          if (mode === 'stdp' && ns.preTr > 0) ns.w = Math.min(127, ns.w + Math.max(1, ns.preTr >> 4));
+          if (mode === 'rstdp' && ns.preTr > 0) ns.elig = Math.min(255, ns.elig + ns.preTr);
+        } else {
+          ns.vMem = vNext;
+        }
+      }
+
+      if (mode === 'rstdp' && ns.pendingMod !== 0) {
+        const dw = Math.trunc((ns.pendingMod * ns.elig) / 256);
+        ns.w = Math.max(8, Math.min(127, ns.w + dw));
+        ns.pendingMod = 0;
+      }
+
+      ns.histV.push(ns.vMem); ns.histV.shift();
+      ns.histI.push(ns.iSyn); ns.histI.shift();
+      ns.histW.push(ns.w);    ns.histW.shift();
+      ns.histE.push(ns.elig); ns.histE.shift();
+      ns.histSpk.push(spiked); ns.histSpk.shift();
+
+      document.getElementById('n-w').textContent = `${ns.w} / 127`;
+      document.getElementById('n-e').textContent = `${ns.elig}`;
+    }
+
+    function drawNeuron() {
+      const w = nCanvas.width, h = nCanvas.height;
+      const border = cssVar('--border');
+      const muted = cssVar('--muted-foreground');
+      const c1 = cssVar('--chart-1'), c2 = cssVar('--chart-2'), c3 = cssVar('--chart-3'), c4 = cssVar('--chart-4');
+      const th = +document.getElementById('sl-th').value;
+
+      nctx.clearRect(0, 0, w, h);
+      const mid = h * 0.58;
+
+      // Grid divider
+      nctx.strokeStyle = border;
+      nctx.lineWidth = 1;
+      nctx.beginPath(); nctx.moveTo(0, mid); nctx.lineTo(w, mid); nctx.stroke();
+
+      // Top plot: V_mem & I_syn & Threshold line
+      const vMax = 440;
+      const thY = mid - 12 - (th / vMax) * (mid - 26);
+      nctx.setLineDash([5, 4]);
+      nctx.strokeStyle = muted;
+      nctx.beginPath(); nctx.moveTo(0, thY); nctx.lineTo(w, thY); nctx.stroke();
+      nctx.setLineDash([]);
+      nctx.fillStyle = muted;
+      nctx.font = '12px ui-monospace, monospace';
+      nctx.fillText(`θ = ${th}`, 8, thY - 4);
+
+      function plotLine(arr, maxVal, yTop, yBot, col) {
+        nctx.strokeStyle = col;
+        nctx.lineWidth = 2;
+        nctx.beginPath();
+        for (let i = 0; i < arr.length; i++) {
+          const x = (i / (arr.length - 1)) * w;
+          const norm = Math.max(0, Math.min(1, arr[i] / maxVal));
+          const y = yBot - norm * (yBot - yTop);
+          if (i === 0) nctx.moveTo(x, y); else nctx.lineTo(x, y);
+        }
+        nctx.stroke();
+      }
+      plotLine(ns.histI, vMax, 14, mid - 10, c2);
+      plotLine(ns.histV, vMax, 14, mid - 10, c1);
+
+      // Spike tick vertical markers
+      nctx.strokeStyle = c1;
+      nctx.lineWidth = 2;
+      for (let i = 0; i < ns.histSpk.length; i++) {
+        if (ns.histSpk[i]) {
+          const x = (i / (ns.histSpk.length - 1)) * w;
+          nctx.beginPath(); nctx.moveTo(x, 8); nctx.lineTo(x, thY); nctx.stroke();
+        }
+      }
+
+      // Bottom plot: Weight w_ij (0..127) and Eligibility trace (-255..+255 mapped)
+      nctx.fillStyle = muted;
+      nctx.fillText('Synaptic Weight w_ij (8-bit) & Eligibility e_ij', 8, mid + 16);
+      plotLine(ns.histW, 130, mid + 24, h - 10, c3);
+      plotLine(ns.histE.map(v => v + 255), 510, mid + 24, h - 10, c4);
+    }
+
+    document.getElementById('btn-pre').addEventListener('click', () => { ns.pendingPre += 1; });
+    document.getElementById('btn-burst').addEventListener('click', () => { ns.pendingPre += 4; });
+    document.getElementById('btn-rew-pos').addEventListener('click', () => { ns.pendingMod = 64; });
+    document.getElementById('btn-rew-neg').addEventListener('click', () => { ns.pendingMod = -64; });
+    document.getElementById('btn-n-reset').addEventListener('click', () => {
+      ns.iSyn = 0; ns.vMem = 0; ns.ref = 0; ns.w = 64; ns.preTr = 0; ns.postTr = 0; ns.elig = 0;
+      ns.histV.fill(0); ns.histI.fill(0); ns.histW.fill(64); ns.histE.fill(0); ns.histSpk.fill(0);
+    });
+
+    // =========================================================================
+    // TAB 3: POWER, SILICON AREA & THERMAL MODELER
+    // =========================================================================
+    const AREA_DATA = [
+      { label: 'Synaptic SRAM (64 MB · 128 × 512 KB)', mm2: 25.60, colorVar: '--chart-1' },
+      { label: 'NeuroCore Pipelines & STDP ALUs (128×)', mm2: 6.40, colorVar: '--chart-2' },
+      { label: 'I/O Ring, ESD, PLLs & Power Grid', mm2: 3.80, colorVar: '--chart-3' },
+      { label: 'Compartment State SRAM (8 MB)', mm2: 3.20, colorVar: '--chart-4' },
+      { label: '2D AER Mesh Routers & Links (128×)', mm2: 2.60, colorVar: '--chart-5' },
+      { label: '2× RV32IMC Supervisors + 512 KB TCM', mm2: 1.80, colorVar: '--chart-6' },
+      { label: 'Axon Routing Table SRAM (4 MB)', mm2: 1.60, colorVar: '--primary' },
+    ];
+
+    function renderArea() {
+      const box = document.getElementById('area-bars');
+      box.innerHTML = AREA_DATA.map(d => {
+        const pct = (d.mm2 / 45.0) * 100;
+        return `<div>
+          <div class="flex justify-between mb-1"><span>${d.label}</span><span class="font-mono tabular-nums">${d.mm2.toFixed(2)} mm² (${pct.toFixed(1)}%)</span></div>
+          <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
+            <div class="h-full rounded-full" style="width:${pct.toFixed(1)}%; background: var(${d.colorVar});"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function updatePower() {
+      const act = +document.getElementById('sl-act').value; // %
+      const vdd = +document.getElementById('sl-vdd').value; // V
+      const amb = +document.getElementById('sl-amb').value; // C
+      const dvsOn = document.getElementById('chk-dvs').checked;
+
+      document.getElementById('p-act-lbl').textContent = act.toFixed(1) + '%';
+      document.getElementById('p-vdd-lbl').textContent = vdd.toFixed(2) + ' V';
+      document.getElementById('p-amb-lbl').textContent = amb + ' °C';
+
+      // Physics scaling: P_dyn ~ activity * (V / 0.80)^2; P_leak ~ (V / 0.80) * exp((T-25)/35)
+      const vScale = (vdd / 0.80) ** 2;
+      const pDyn = 0.60 * (act / 5.0) * vScale;
+      const pLeak = 0.18 * (vdd / 0.80) * Math.exp((amb - 25) / 55);
+      const pRv = 0.14 + 0.04 * (act / 5.0);
+      const pIo = 0.09 + (dvsOn ? 0.35 : 0.0);
+      const pSub = pDyn + pLeak + pRv + pIo;
+      const pLoss = pSub * (1 / 0.88 - 1);
+      const pTot = pSub + pLoss;
+
+      // Junction Temp via verified passive chain R_thetaJA = 7.8 C/W
+      const tj = amb + (pDyn + pLeak + pRv) * 7.8 + 4.0;
+      const pjSynop = 12.0 * vScale;
+
+      document.getElementById('p-total').textContent = pTot.toFixed(2) + ' W';
+      const pStat = document.getElementById('p-status');
+      pStat.textContent = pTot <= 5.0 ? `MARGIN ${(5.0 - pTot).toFixed(2)}W` : 'OVER 5.0W!';
+      pStat.style.color = pTot <= 5.0 ? 'var(--success)' : 'var(--error)';
+
+      document.getElementById('p-tj').textContent = tj.toFixed(1) + ' °C';
+      const tStat = document.getElementById('p-tstat');
+      tStat.textContent = tj < 85 ? 'SAFE <85°C' : 'THROTTLE!';
+      tStat.style.color = tj < 85 ? 'var(--success)' : 'var(--error)';
+
+      document.getElementById('p-pj').textContent = pjSynop.toFixed(1) + ' pJ';
+
+      const rows = [
+        { name: 'NC-1000 Dynamic Core & SRAM', w: pDyn, c: '--chart-1' },
+        { name: 'NC-1000 12nm Static Leakage', w: pLeak, c: '--chart-2' },
+        { name: '2× RV32IMC + NoC + QSPI', w: pRv, c: '--chart-3' },
+        { name: 'Host Bridge + DVS / AER I/O', w: pIo, c: '--chart-4' },
+        { name: 'Buck/LDO Conversion Losses (88%)', w: pLoss, c: '--chart-5' },
+      ];
+      document.getElementById('power-bars').innerHTML = rows.map(r => {
+        const pct = Math.min(100, (r.w / 5.0) * 100);
+        return `<div>
+          <div class="flex justify-between mb-1"><span>${r.name}</span><span class="font-mono tabular-nums">${(r.w * 1000).toFixed(0)} mW</span></div>
+          <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
+            <div class="h-full rounded-full" style="width:${pct.toFixed(1)}%; background: var(${r.c});"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    ['sl-act', 'sl-vdd', 'sl-amb', 'chk-dvs'].forEach(id => document.getElementById(id).addEventListener('input', updatePower));
+
+    // =========================================================================
+    // TAB 4: INTERACTIVE HARDWARE Z-STACK INSPECTOR
+    // =========================================================================
+    const STACK_LAYERS = [
+      { id: 'lid', z: '14.6 – 26.0 mm', name: '15-Fin Anodized Aluminum Heatsink Lid + Copper Badge', mat: '6061-T6 Aluminum (Dark Graphite Anodized) + C110 Copper', desc: '15 longitudinal 7.0 mm CNC cooling fins (~265 cm² convective area), milled center badge island, 4× M2.5 black-oxide corner fasteners. Seats directly on lower tray at Z = 14.6 mm (0.0000 mm contact).' },
+      { id: 'tim2', z: '15.3 – 16.0 mm', name: 'Upper Silicone Thermal Interface Pad', mat: 'High-k Silicone Elastomer (6 W/m·K, 0.7 mm)', desc: 'Compresses cleanly between copper spreader top deck (Z = 15.3 mm) and heatsink lid ceiling (Z = 16.0 mm) with 0.0000 mm B-rep contact.' },
+      { id: 'cu', z: '10.8 – 15.3 mm', name: 'Stepped C110 Solid Copper Thermal Spreader', mat: 'C110 Electrolytic Tough Pitch Copper (398 W/m·K)', desc: '42 × 28 × 2.5 mm spreader deck at Z = 12.8–15.3 mm (clears all passives/headers) with an integral 11.2 × 11.2 mm pedestal reaching down to Z = 10.8 mm over NC-1000.' },
+      { id: 'tim1', z: '9.8 – 10.8 mm', name: 'Lower ASIC Thermal Interface Pad', mat: 'High-k Silicone Elastomer (6 W/m·K, 1.0 mm)', desc: 'Directly couples the NC-1000 nickel IHS cap (Z = 9.8 mm) into the copper spreader pedestal (Z = 10.8 mm).' },
+      { id: 'pcb', z: '7.0 – 8.6 mm', name: '4-Layer SYNAPSE-M1 Carrier PCB & NC-1000 ASIC', mat: 'FR-4 1.6 mm Matte Black Soldermask · ENIG · 1 oz / 0.5 oz Cu', desc: '86 × 62 mm DRC-clean 4-layer board: F.Cu (NC-1000 QFN-64, USB-C, bucks, 50 MHz osc, W25Q128JW Flash, DVS/PWM/AER headers), In1.Cu (100% solid unbroken GND plane), In2.Cu (+0V85 VDD_CORE power island), B.Cu (stitched GND pour).' },
+      { id: 'tray', z: '1.5 – 14.6 mm', name: 'CNC Aluminum Bottom Carrier Tray & Polycarbonate Lightpipe', mat: '6061-T6 Aluminum + Smoked Cyan Polycarbonate', desc: '96 × 72 mm CNC unibody lower tray with 4× 3.0 mm M3 PCB standoffs, 8 precision I/O bezel cutouts (USB-C, 5V Aux, DVS, PWM, AER-A/B, JTAG), and smoked polycarbonate status lightpipe bar aligned to PWR/SPK/LRN LEDs.' },
+      { id: 'feet', z: '0.0 – 1.5 mm', name: '4× Anti-Vibration Silicone Rubber Feet', mat: 'Shore 60A Silicone Elastomer (Ø 10 × 1.5 mm)', desc: 'Provides robotics benchtop damping and bottom airflow clearance beneath the CNC tray floor.' },
+    ];
+
+    function renderStack(activeId = 'pcb') {
+      const list = document.getElementById('stack-list');
+      list.innerHTML = STACK_LAYERS.map(l => {
+        const sel = l.id === activeId;
+        return `<button data-sid="${l.id}" class="w-full text-left px-3 py-2 rounded-lg border text-xs flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+          sel
+            ? 'bg-[var(--secondary)] border-[var(--primary)] text-[var(--foreground)] font-semibold'
+            : 'bg-[var(--content)] border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        }">
+          <span class="truncate">${l.name}</span>
+          <span class="font-mono shrink-0">${l.z}</span>
+        </button>`;
+      }).join('');
+      const item = STACK_LAYERS.find(l => l.id === activeId);
+      document.getElementById('stack-detail').innerHTML = `
+        <div class="font-semibold text-[var(--foreground)]">${item.name}</div>
+        <div class="font-mono text-[var(--primary)]">${item.mat} · Z: ${item.z}</div>
+        <p class="text-[var(--muted-foreground)] pt-1">${item.desc}</p>
+      `;
+      list.querySelectorAll('button').forEach(b => b.addEventListener('click', () => renderStack(b.dataset.sid)));
+    }
+
+    // Main animation loop + live theme sync
+    renderArea();
+    updatePower();
+    renderStack('pcb');
+
+    let frame = 0;
+    function tick() {
+      frame++;
+      if (!document.getElementById('tab-mesh').classList.contains('hidden')) {
+        drawMesh();
+      }
+      if (!document.getElementById('tab-neuron').classList.contains('hidden')) {
+        if (frame % 3 === 0) stepNeuron();
+        drawNeuron();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    window.addEventListener('themechange', () => {
+      drawMesh();
+      drawNeuron();
+    });
+  </script>
+</body>
+</html>

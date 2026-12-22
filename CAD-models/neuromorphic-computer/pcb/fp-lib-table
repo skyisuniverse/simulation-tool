@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "synapse_m1")(type "KiCad")(uri "${KIPRJMOD}/synapse_m1.pretty")(options "")(descr "SYNAPSE-M1 project footprints"))
+)

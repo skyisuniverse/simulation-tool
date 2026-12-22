@@ -1,0 +1,6720 @@
+(export
+	(version "E")
+	(design
+		(source "/Users/cybyrynth/MyDocuments/apps/test/neuromorphic-computer/pcb/synapse_m1.kicad_sch")
+		(date "2026-12-22T06:41:06")
+		(tool "Eeschema 10.99.0-6305-g5ac898839d")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "SYNAPSE-M1 Edge Neuromorphic Computer Carrier Board")
+				(company "SYNAPSE-M1 Hardware Architecture")
+				(rev "1.0")
+				(date "2026-12-22")
+				(source "synapse_m1.kicad_sch")
+				(comment
+					(number "1")
+					(value "NC-1000 128-Core 1.05M-Neuron Digital Event-Driven ASIC")
+				)
+				(comment
+					(number "2")
+					(value "4-Layer FR-4 86x62mm | <5W Peak | +0V85 Core / +1V8 IO / +3V3 Aux")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "10uF")
+			(footprint "synapse_m1:C_0805")
+			(fields
+				(field
+					(name "MPN") "CL21A106KAYNNNE")
+				(field
+					(name "Footprint") "synapse_m1:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL21A106KAYNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "676c639c-da92-5917-a32d-19595698c794")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "22uF")
+			(footprint "synapse_m1:C_0805")
+			(fields
+				(field
+					(name "MPN") "CL21A226MAQNNNE")
+				(field
+					(name "Footprint") "synapse_m1:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL21A226MAQNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f5442a1b-7ee5-5153-924b-c19138d26c86")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "10uF")
+			(footprint "synapse_m1:C_0805")
+			(fields
+				(field
+					(name "MPN") "CL21A106KAYNNNE")
+				(field
+					(name "Footprint") "synapse_m1:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL21A106KAYNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ea033f61-4f57-52c5-a39e-b4cb32ede104")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "22uF")
+			(footprint "synapse_m1:C_0805")
+			(fields
+				(field
+					(name "MPN") "CL21A226MAQNNNE")
+				(field
+					(name "Footprint") "synapse_m1:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL21A226MAQNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "125ce88d-4b13-59d5-9ae6-71b0421d4666")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "4.7uF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10A475KO8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10A475KO8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6676ff11-1cdb-51dc-ba97-feae736bf72c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "4.7uF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10A475KO8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10A475KO8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "60f9c5bb-fc6c-52d4-85bf-81660fcfffb3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2d80e4d5-e7a8-51b3-9662-cd6a45d81430")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b62e990f-fa56-5d86-b43a-8467fe51cc3e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7130960f-b096-5410-806c-5843a6f94bfe")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "03cc4145-946e-5871-821a-42e713909857")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f13f8299-878a-576d-85d0-a67145652e2f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7df3593d-8a6f-5fe0-a140-6cf01e84265b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6de85f4d-2a46-573d-adf4-46223582edf2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7c966998-c892-5a32-bbc5-2d16acca40e6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f6ff0616-07f1-5d95-adcb-b017df3bfd23")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C16")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a995cae4-8a50-5631-9b95-378d86c30cca")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C17")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d437b05e-b849-5932-ab0d-e55ca2034ab5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C18")
+			(value "100nF")
+			(footprint "synapse_m1:C_0603")
+			(fields
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b3505a0d-e497-5f8c-8760-719f4ce46c44")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C19")
+			(value "10uF")
+			(footprint "synapse_m1:C_0805")
+			(fields
+				(field
+					(name "MPN") "CL21A106KAYNNNE")
+				(field
+					(name "Footprint") "synapse_m1:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL21A106KAYNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5322b367-c91b-5d47-bbb7-e9639d7910ba")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "PWR_GRN")
+			(footprint "synapse_m1:LED_0805")
+			(fields
+				(field
+					(name "MPN") "LTST-C170KGKT")
+				(field
+					(name "Footprint") "synapse_m1:LED_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "LED")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "LTST-C170KGKT")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a224f8b9-6813-507b-8b20-d6d521780be5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "SPK_CYN")
+			(footprint "synapse_m1:LED_0805")
+			(fields
+				(field
+					(name "MPN") "LTST-C170TBKT")
+				(field
+					(name "Footprint") "synapse_m1:LED_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "LED")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "LTST-C170TBKT")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ee6730f5-5121-5d4d-8dbf-54c10ad815a6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "LRN_AMB")
+			(footprint "synapse_m1:LED_0805")
+			(fields
+				(field
+					(name "MPN") "LTST-C170KSKT")
+				(field
+					(name "Footprint") "synapse_m1:LED_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "LED")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "LTST-C170KSKT")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fa3937de-8f00-5dcf-ac62-e149020837ad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "SS34")
+			(footprint "synapse_m1:D_SMA")
+			(fields
+				(field
+					(name "MPN") "SS34-E3")
+				(field
+					(name "Footprint") "synapse_m1:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "D_Schottky")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "SS34-E3")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "baa3b758-fe2f-5d5a-a44c-136973a3a8c7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D5")
+			(value "SS34")
+			(footprint "synapse_m1:D_SMA")
+			(fields
+				(field
+					(name "MPN") "SS34-E3")
+				(field
+					(name "Footprint") "synapse_m1:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "D_Schottky")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "SS34-E3")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b778fe02-7a4f-5fa6-9e80-e9501117cf3c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H1")
+			(value "M3_GND")
+			(footprint "synapse_m1:MountingHole_M3_Pad")
+			(fields
+				(field
+					(name "MPN") "M3_PTH_GND")
+				(field
+					(name "Footprint") "synapse_m1:MountingHole_M3_Pad")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "MountingHole_Pad")
+				(description "M3 grounded mounting hole")
+			)
+			(property
+				(name "MPN")
+				(value "M3_PTH_GND")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8799daef-dfaf-57c5-b6af-2cc1941d4aeb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H2")
+			(value "M3_GND")
+			(footprint "synapse_m1:MountingHole_M3_Pad")
+			(fields
+				(field
+					(name "MPN") "M3_PTH_GND")
+				(field
+					(name "Footprint") "synapse_m1:MountingHole_M3_Pad")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "MountingHole_Pad")
+				(description "M3 grounded mounting hole")
+			)
+			(property
+				(name "MPN")
+				(value "M3_PTH_GND")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d83e8026-ddb0-5a06-99a7-40faf4ead295")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "M3_GND")
+			(footprint "synapse_m1:MountingHole_M3_Pad")
+			(fields
+				(field
+					(name "MPN") "M3_PTH_GND")
+				(field
+					(name "Footprint") "synapse_m1:MountingHole_M3_Pad")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "MountingHole_Pad")
+				(description "M3 grounded mounting hole")
+			)
+			(property
+				(name "MPN")
+				(value "M3_PTH_GND")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d2510b63-7477-5559-b2d1-63e4b1b17b2e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "M3_GND")
+			(footprint "synapse_m1:MountingHole_M3_Pad")
+			(fields
+				(field
+					(name "MPN") "M3_PTH_GND")
+				(field
+					(name "Footprint") "synapse_m1:MountingHole_M3_Pad")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "MountingHole_Pad")
+				(description "M3 grounded mounting hole")
+			)
+			(property
+				(name "MPN")
+				(value "M3_PTH_GND")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d9ef8359-3f9e-56e1-a27f-c7a70f3a7dbf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "USB_C_5V")
+			(footprint "synapse_m1:USB_C_Receptacle_12P")
+			(fields
+				(field
+					(name "MPN") "USB4105-GF-A")
+				(field
+					(name "Footprint") "synapse_m1:USB_C_Receptacle_12P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "USB_C_Receptacle")
+				(description "USB Type-C 5V/3A Power & USB 2.0 Receptacle")
+			)
+			(property
+				(name "MPN")
+				(value "USB4105-GF-A")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "115dd80f-e6d4-5783-9991-632e41eec3d3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "AUX_5V_IN")
+			(footprint "synapse_m1:PinHeader_1x02_P2.54mm")
+			(fields
+				(field
+					(name "MPN") "B2B-XH-A")
+				(field
+					(name "Footprint") "synapse_m1:PinHeader_1x02_P2.54mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "Conn_01x02")
+				(description "2-pin 2.54mm Power Header")
+			)
+			(property
+				(name "MPN")
+				(value "B2B-XH-A")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6236dc59-184e-5ab9-8373-d0f4aa657962")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "DVS_CAMERA")
+			(footprint "synapse_m1:PinHeader_1x08_P2.54mm")
+			(fields
+				(field
+					(name "MPN") "M20-9990846")
+				(field
+					(name "Footprint") "synapse_m1:PinHeader_1x08_P2.54mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "Conn_01x08")
+				(description "8-pin 2.54mm Header")
+			)
+			(property
+				(name "MPN")
+				(value "M20-9990846")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8664eb2e-c2e3-532a-bb2e-1466335a37d1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "ROBOTICS_PWM")
+			(footprint "synapse_m1:PinHeader_1x08_P2.54mm")
+			(fields
+				(field
+					(name "MPN") "M20-9990846")
+				(field
+					(name "Footprint") "synapse_m1:PinHeader_1x08_P2.54mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "Conn_01x08")
+				(description "8-pin 2.54mm Header")
+			)
+			(property
+				(name "MPN")
+				(value "M20-9990846")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4fe69b59-9c86-580e-8bbc-fe041bfae9eb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "AER_MESH_A")
+			(footprint "synapse_m1:PinHeader_1x06_P2.54mm")
+			(fields
+				(field
+					(name "MPN") "M20-9990646")
+				(field
+					(name "Footprint") "synapse_m1:PinHeader_1x06_P2.54mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "Conn_01x06")
+				(description "6-pin 2.54mm Header")
+			)
+			(property
+				(name "MPN")
+				(value "M20-9990646")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7f356693-3695-58b7-85a6-d326f237a5e1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J6")
+			(value "AER_MESH_B")
+			(footprint "synapse_m1:PinHeader_1x06_P2.54mm")
+			(fields
+				(field
+					(name "MPN") "M20-9990646")
+				(field
+					(name "Footprint") "synapse_m1:PinHeader_1x06_P2.54mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "Conn_01x06")
+				(description "6-pin 2.54mm Header")
+			)
+			(property
+				(name "MPN")
+				(value "M20-9990646")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5c3714b6-b356-5871-beff-8cb5ce77cb62")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J7")
+			(value "JTAG_DEBUG")
+			(footprint "synapse_m1:PinHeader_1x06_P2.54mm")
+			(fields
+				(field
+					(name "MPN") "M20-9990646")
+				(field
+					(name "Footprint") "synapse_m1:PinHeader_1x06_P2.54mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "Conn_01x06")
+				(description "6-pin 2.54mm Header")
+			)
+			(property
+				(name "MPN")
+				(value "M20-9990646")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "87bac969-0e02-5bd2-85e5-4f97f83354ef")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "1.0uH")
+			(footprint "synapse_m1:L_1210")
+			(fields
+				(field
+					(name "MPN") "XFL3012-102ME")
+				(field
+					(name "Footprint") "synapse_m1:L_1210")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "L")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "XFL3012-102ME")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "55abdedd-4d79-5669-bcb6-12cf039ca0cc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L2")
+			(value "0.47uH")
+			(footprint "synapse_m1:L_1210")
+			(fields
+				(field
+					(name "MPN") "XFL3012-471ME")
+				(field
+					(name "Footprint") "synapse_m1:L_1210")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "L")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "XFL3012-471ME")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "54ae500f-182f-576d-9364-7427b6979af5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "DMG1012T")
+			(footprint "synapse_m1:SOT-23")
+			(fields
+				(field
+					(name "MPN") "DMG1012T-7")
+				(field
+					(name "Footprint") "synapse_m1:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "NMOS_SOT23")
+				(description "Logic-level N-MOSFET Vgs(th)=0.65V")
+			)
+			(property
+				(name "MPN")
+				(value "DMG1012T-7")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d90976f6-579e-57c4-b336-d69ead846646")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q2")
+			(value "DMG1012T")
+			(footprint "synapse_m1:SOT-23")
+			(fields
+				(field
+					(name "MPN") "DMG1012T-7")
+				(field
+					(name "Footprint") "synapse_m1:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "NMOS_SOT23")
+				(description "Logic-level N-MOSFET Vgs(th)=0.65V")
+			)
+			(property
+				(name "MPN")
+				(value "DMG1012T-7")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cb54c6c1-e9a1-559e-a8e4-7d1124df038d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "5.1k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-075K1L")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-075K1L")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "669f56cb-90a8-50b9-8b8e-15ef0cdd7af9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "5.1k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-075K1L")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-075K1L")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8e29f4c6-a5d3-54a2-8cfd-b6331db03322")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "100k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-07100KL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-07100KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "284918f9-689c-5e38-bf4f-4a88386b1f55")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "22.1k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0722K1L")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0722K1L")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fc730e96-f313-596c-a2dd-71c6f3628533")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "41.2k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0741K2L")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0741K2L")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "49b2132e-7ea4-542c-8168-80ae037019fd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "100k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-07100KL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-07100KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d0f25d3f-f8f6-51e9-841d-afc6961b6d45")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "0.05R")
+			(footprint "synapse_m1:R_1206")
+			(fields
+				(field
+					(name "MPN") "CSR1206FKR050")
+				(field
+					(name "Footprint") "synapse_m1:R_1206")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CSR1206FKR050")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6b1607ed-4869-5017-97fc-00c886576b4a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "10k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0738ac42-e827-5135-a57c-061b9e673a37")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "10k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "aa6e4e37-0c0f-540d-95d0-6887169139e5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "4.7k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-074K7L")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-074K7L")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8efeb3e3-7936-5368-b62b-1205c89af498")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "4.7k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-074K7L")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-074K7L")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6786825c-8808-5bed-8931-fddc502dec0e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "1k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-071KL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2ed0e010-3c99-57ce-92b4-88989136050a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R13")
+			(value "330R")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-07330RL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-07330RL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "faf2012c-1502-57e8-b3b6-9f0e7b7dea2e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R14")
+			(value "330R")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-07330RL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-07330RL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "adf5c9f1-b87d-50ed-bc68-8157f48a0b52")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R15")
+			(value "10k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5c42c425-2611-5f8c-bea3-d635d4821f5c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R16")
+			(value "33R")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0733RL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0733RL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d89c7207-e846-52a7-99f2-323a508ed4bf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R17")
+			(value "10k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "de94223c-5746-546f-a04d-51623159de22")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R18")
+			(value "10k")
+			(footprint "synapse_m1:R_0603")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8cdf53ea-786a-5caa-a484-92e4c2b7a8e1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "NC-1000")
+			(footprint "synapse_m1:QFN-64-1EP_10x10mm_P0.5mm")
+			(fields
+				(field
+					(name "MPN") "NC1000-QFN64-ES1")
+				(field
+					(name "Footprint") "synapse_m1:QFN-64-1EP_10x10mm_P0.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "NC1000_ASIC")
+				(description "NC-1000 128-Core 1.05M-Neuron Digital Event-Driven Neuromorphic ASIC")
+			)
+			(property
+				(name "MPN")
+				(value "NC1000-QFN64-ES1")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ee8e1391-fc48-5a9e-ba01-a595fc1c397c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "63")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "49")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "61")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "50")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "56")
+						)
+						(pin
+							(num "47")
+						)
+						(pin
+							(num "62")
+						)
+						(pin
+							(num "55")
+						)
+						(pin
+							(num "65")
+						)
+						(pin
+							(num "64")
+						)
+						(pin
+							(num "57")
+						)
+						(pin
+							(num "58")
+						)
+						(pin
+							(num "59")
+						)
+						(pin
+							(num "60")
+						)
+						(pin
+							(num "51")
+						)
+						(pin
+							(num "52")
+						)
+						(pin
+							(num "53")
+						)
+						(pin
+							(num "54")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "43")
+						)
+						(pin
+							(num "44")
+						)
+						(pin
+							(num "45")
+						)
+						(pin
+							(num "46")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "40")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "TPS62827_3V3")
+			(footprint "synapse_m1:SOT-563")
+			(fields
+				(field
+					(name "MPN") "TPS62827DMQR")
+				(field
+					(name "Footprint") "synapse_m1:SOT-563")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "TPS62827_Buck")
+				(description "2.2 MHz Synchronous Buck Converter")
+			)
+			(property
+				(name "MPN")
+				(value "TPS62827DMQR")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5947de99-0668-58a5-90ad-d1d5f05d37a9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "TPS62827_0V85")
+			(footprint "synapse_m1:SOT-563")
+			(fields
+				(field
+					(name "MPN") "TPS62827DMQR")
+				(field
+					(name "Footprint") "synapse_m1:SOT-563")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "TPS62827_Buck")
+				(description "2.2 MHz Synchronous Buck Converter")
+			)
+			(property
+				(name "MPN")
+				(value "TPS62827DMQR")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "77c56dec-3322-5644-ae3d-6f377b119004")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "TLV75718P_1V8")
+			(footprint "synapse_m1:SOT-23-5")
+			(fields
+				(field
+					(name "MPN") "TLV75718PDBVR")
+				(field
+					(name "Footprint") "synapse_m1:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "TLV75718P_LDO")
+				(description "1.8V 1A Low-Noise LDO Regulator")
+			)
+			(property
+				(name "MPN")
+				(value "TLV75718PDBVR")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6723b64f-97ff-5df5-a756-a0db8b35093c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "INA226")
+			(footprint "synapse_m1:SOIC-8")
+			(fields
+				(field
+					(name "MPN") "INA226AIDGSR")
+				(field
+					(name "Footprint") "synapse_m1:SOIC-8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "INA226_Monitor")
+				(description "I2C Current & Power Telemetry Monitor (1.8V I2C compatible)")
+			)
+			(property
+				(name "MPN")
+				(value "INA226AIDGSR")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2f8c7282-540e-5ff6-8454-1036cfecdcea")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "W25Q128JW")
+			(footprint "synapse_m1:SOIC-8")
+			(fields
+				(field
+					(name "MPN") "W25Q128JWSSIQ")
+				(field
+					(name "Footprint") "synapse_m1:SOIC-8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "W25Q128JW_Flash")
+				(description "1.8V 128Mbit QSPI NOR Flash for Synaptic Weights & Firmware")
+			)
+			(property
+				(name "MPN")
+				(value "W25Q128JWSSIQ")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8e1020b3-7daf-5bd0-8101-986e70d7d197")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "CP2102N")
+			(footprint "synapse_m1:SOIC-12")
+			(fields
+				(field
+					(name "MPN") "CP2102N-A02-GQFN20")
+				(field
+					(name "Footprint") "synapse_m1:SOIC-12")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "CP2102N_Bridge")
+				(description "USB 2.0 to 1.8V UART Host Bridge")
+			)
+			(property
+				(name "MPN")
+				(value "CP2102N-A02-GQFN20")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "24f021e9-db7e-587b-8f38-cc77ed705d20")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Y1")
+			(value "50MHz_1V8")
+			(footprint "synapse_m1:OSC_3225")
+			(fields
+				(field
+					(name "MPN") "DSC6001CI2A-050.0000")
+				(field
+					(name "Footprint") "synapse_m1:OSC_3225")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "synapse_m1")
+				(part "MEMS_OSC_50MHz")
+				(description "50 MHz 1.8V Low-Jitter MEMS Oscillator")
+			)
+			(property
+				(name "MPN")
+				(value "DSC6001CI2A-050.0000")
+			)
+			(property
+				(name "Sheetname")
+				(value "synapse_m1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "synapse_m1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "99279097-b73f-592f-8fda-12b0d83266ca")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "synapse_m1")
+			(part "C")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "100nF")
+				(field
+					(name "Footprint") "synapse_m1:C_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "CP2102N_Bridge")
+			(description "USB 2.0 to 1.8V UART Host Bridge")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "CP2102N")
+				(field
+					(name "Footprint") "synapse_m1:SOIC-12")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "USB 2.0 to 1.8V UART Host Bridge")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VBUS")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "VDD_3V3")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "VIO_1V8")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "USB_D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "USB_D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "TXD")
+					(type "output")
+				)
+				(pin
+					(num "8")
+					(name "RXD")
+					(type "input")
+				)
+				(pin
+					(num "9")
+					(name "RST_N")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "SUSPEND_N")
+					(type "output")
+				)
+				(pin
+					(num "11")
+					(name "VREGIN")
+					(type "power_in")
+				)
+				(pin
+					(num "12")
+					(name "GND2")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "Conn_01x02")
+			(description "2-pin 2.54mm Power Header")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint") "synapse_m1:PinHeader_1x02_P2.54mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "2-pin 2.54mm Power Header")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "Conn_01x06")
+			(description "6-pin 2.54mm Header")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x06")
+				(field
+					(name "Footprint") "synapse_m1:PinHeader_1x06_P2.54mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "6-pin 2.54mm Header")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "Conn_01x08")
+			(description "8-pin 2.54mm Header")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x08")
+				(field
+					(name "Footprint") "synapse_m1:PinHeader_1x08_P2.54mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "8-pin 2.54mm Header")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "Pin_7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "Pin_8")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "D_Schottky")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SS34")
+				(field
+					(name "Footprint") "synapse_m1:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "K")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "INA226_Monitor")
+			(description "I2C Current & Power Telemetry Monitor (1.8V I2C compatible)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "INA226")
+				(field
+					(name "Footprint") "synapse_m1:SOIC-8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "I2C Current & Power Telemetry Monitor (1.8V I2C compatible)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN+")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "IN-")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "VS")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "A0")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "A1")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "L")
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "1.0uH")
+				(field
+					(name "Footprint") "synapse_m1:L_1210")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "LED")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint") "synapse_m1:LED_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "K")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "MEMS_OSC_50MHz")
+			(description "50 MHz 1.8V Low-Jitter MEMS Oscillator")
+			(fields
+				(field
+					(name "Reference") "Y")
+				(field
+					(name "Value") "50MHz_1V8")
+				(field
+					(name "Footprint") "synapse_m1:OSC_3225")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "50 MHz 1.8V Low-Jitter MEMS Oscillator")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "OUT")
+					(type "output")
+				)
+				(pin
+					(num "4")
+					(name "VDD")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "MountingHole_Pad")
+			(description "M3 grounded mounting hole")
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "M3_GND")
+				(field
+					(name "Footprint") "synapse_m1:MountingHole_M3_Pad")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "M3 grounded mounting hole")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "NC1000_ASIC")
+			(description "NC-1000 128-Core 1.05M-Neuron Digital Event-Driven Neuromorphic ASIC")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "NC-1000")
+				(field
+					(name "Footprint") "synapse_m1:QFN-64-1EP_10x10mm_P0.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "NC-1000 128-Core 1.05M-Neuron Digital Event-Driven Neuromorphic ASIC")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD_CORE1")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "VDD_CORE2")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "GND1")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "VDD_IO1")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "CLK_IN")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "RESET_N")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "BOOT_SEL")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "UART_RX")
+					(type "input")
+				)
+				(pin
+					(num "9")
+					(name "UART_TX")
+					(type "output")
+				)
+				(pin
+					(num "10")
+					(name "I2C_SCL")
+					(type "bidirectional")
+				)
+				(pin
+					(num "11")
+					(name "I2C_SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "12")
+					(name "PG_CORE")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "PG_3V3")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VDD_IO2")
+					(type "power_in")
+				)
+				(pin
+					(num "15")
+					(name "GND2")
+					(type "power_in")
+				)
+				(pin
+					(num "16")
+					(name "VDD_CORE3")
+					(type "power_in")
+				)
+				(pin
+					(num "17")
+					(name "QSPI_CS_N")
+					(type "output")
+				)
+				(pin
+					(num "18")
+					(name "QSPI_CLK")
+					(type "output")
+				)
+				(pin
+					(num "19")
+					(name "QSPI_D0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "20")
+					(name "QSPI_D1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "21")
+					(name "QSPI_D2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "22")
+					(name "QSPI_D3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "23")
+					(name "GND3")
+					(type "power_in")
+				)
+				(pin
+					(num "24")
+					(name "VDD_CORE4")
+					(type "power_in")
+				)
+				(pin
+					(num "25")
+					(name "JTAG_TCK")
+					(type "input")
+				)
+				(pin
+					(num "26")
+					(name "JTAG_TMS")
+					(type "input")
+				)
+				(pin
+					(num "27")
+					(name "JTAG_TDI")
+					(type "input")
+				)
+				(pin
+					(num "28")
+					(name "JTAG_TDO")
+					(type "output")
+				)
+				(pin
+					(num "29")
+					(name "LED_SPK")
+					(type "output")
+				)
+				(pin
+					(num "30")
+					(name "LED_LRN")
+					(type "output")
+				)
+				(pin
+					(num "31")
+					(name "VDD_IO3")
+					(type "power_in")
+				)
+				(pin
+					(num "32")
+					(name "GND4")
+					(type "power_in")
+				)
+				(pin
+					(num "33")
+					(name "VDD_CORE5")
+					(type "power_in")
+				)
+				(pin
+					(num "34")
+					(name "GND5")
+					(type "power_in")
+				)
+				(pin
+					(num "35")
+					(name "PWM0")
+					(type "output")
+				)
+				(pin
+					(num "36")
+					(name "PWM1")
+					(type "output")
+				)
+				(pin
+					(num "37")
+					(name "PWM2")
+					(type "output")
+				)
+				(pin
+					(num "38")
+					(name "PWM3")
+					(type "output")
+				)
+				(pin
+					(num "39")
+					(name "GPIO_SPK0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "40")
+					(name "GPIO_SPK1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "41")
+					(name "DVS_INT")
+					(type "input")
+				)
+				(pin
+					(num "42")
+					(name "DVS_CS_N")
+					(type "output")
+				)
+				(pin
+					(num "43")
+					(name "DVS_SCK")
+					(type "output")
+				)
+				(pin
+					(num "44")
+					(name "DVS_MOSI")
+					(type "output")
+				)
+				(pin
+					(num "45")
+					(name "DVS_MISO")
+					(type "input")
+				)
+				(pin
+					(num "46")
+					(name "DVS_SYNC")
+					(type "output")
+				)
+				(pin
+					(num "47")
+					(name "VDD_IO4")
+					(type "power_in")
+				)
+				(pin
+					(num "48")
+					(name "GND6")
+					(type "power_in")
+				)
+				(pin
+					(num "49")
+					(name "VDD_CORE6")
+					(type "power_in")
+				)
+				(pin
+					(num "50")
+					(name "GND7")
+					(type "power_in")
+				)
+				(pin
+					(num "51")
+					(name "AER_B_D0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "52")
+					(name "AER_B_D1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "53")
+					(name "AER_B_REQ")
+					(type "bidirectional")
+				)
+				(pin
+					(num "54")
+					(name "AER_B_ACK")
+					(type "bidirectional")
+				)
+				(pin
+					(num "55")
+					(name "VDD_IO5")
+					(type "power_in")
+				)
+				(pin
+					(num "56")
+					(name "GND8")
+					(type "power_in")
+				)
+				(pin
+					(num "57")
+					(name "AER_A_D0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "58")
+					(name "AER_A_D1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "59")
+					(name "AER_A_REQ")
+					(type "bidirectional")
+				)
+				(pin
+					(num "60")
+					(name "AER_A_ACK")
+					(type "bidirectional")
+				)
+				(pin
+					(num "61")
+					(name "VDD_CORE7")
+					(type "power_in")
+				)
+				(pin
+					(num "62")
+					(name "GND9")
+					(type "power_in")
+				)
+				(pin
+					(num "63")
+					(name "TEST_EN")
+					(type "input")
+				)
+				(pin
+					(num "64")
+					(name "VDD_IO6")
+					(type "power_in")
+				)
+				(pin
+					(num "65")
+					(name "EPAD_GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "NMOS_SOT23")
+			(description "Logic-level N-MOSFET Vgs(th)=0.65V")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "DMG1012T")
+				(field
+					(name "Footprint") "synapse_m1:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Logic-level N-MOSFET Vgs(th)=0.65V")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "10k")
+				(field
+					(name "Footprint") "synapse_m1:R_0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "TLV75718P_LDO")
+			(description "1.8V 1A Low-Noise LDO Regulator")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TLV75718P")
+				(field
+					(name "Footprint") "synapse_m1:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1.8V 1A Low-Noise LDO Regulator")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "5")
+					(name "OUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "TPS62827_Buck")
+			(description "2.2 MHz Synchronous Buck Converter")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS62827")
+				(field
+					(name "Footprint") "synapse_m1:SOT-563")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "2.2 MHz Synchronous Buck Converter")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "SW")
+					(type "power_out")
+				)
+				(pin
+					(num "4")
+					(name "FB")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "PG")
+					(type "open_collector")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "USB_C_Receptacle")
+			(description "USB Type-C 5V/3A Power & USB 2.0 Receptacle")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "USB_C_5V")
+				(field
+					(name "Footprint") "synapse_m1:USB_C_Receptacle_12P")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "USB Type-C 5V/3A Power & USB 2.0 Receptacle")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VBUS1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "VBUS2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "CC1")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "CC2")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "D+")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "D-")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "GND1")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "GND2")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "SHIELD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "synapse_m1")
+			(part "W25Q128JW_Flash")
+			(description "1.8V 128Mbit QSPI NOR Flash for Synaptic Weights & Firmware")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "W25Q128JW")
+				(field
+					(name "Footprint") "synapse_m1:SOIC-8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "1.8V 128Mbit QSPI NOR Flash for Synaptic Weights & Firmware")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "CS_N")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "IO1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "IO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "IO0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "CLK")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "IO3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "synapse_m1")
+			(uri "${KIPRJMOD}/synapse_m1.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+0V85")
+			(class "Power")
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "VDD_CORE1_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "16")
+				(pinfunction "VDD_CORE3_16")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "VDD_CORE2_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "24")
+				(pinfunction "VDD_CORE4_24")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "33")
+				(pinfunction "VDD_CORE5_33")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "49")
+				(pinfunction "VDD_CORE6_49")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "61")
+				(pinfunction "VDD_CORE7_61")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "+1V8")
+			(class "Power")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "14")
+				(pinfunction "VDD_IO2_14")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "31")
+				(pinfunction "VDD_IO3_31")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "VDD_IO1_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "47")
+				(pinfunction "VDD_IO4_47")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "55")
+				(pinfunction "VDD_IO5_55")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "64")
+				(pinfunction "VDD_IO6_64")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "OUT_5")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U6")
+				(pin "8")
+				(pinfunction "VCC_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
+				(pinfunction "VIO_1V8_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "Y1")
+				(pin "1")
+				(pinfunction "EN_1")
+				(pintype "input")
+			)
+			(node
+				(ref "Y1")
+				(pin "4")
+				(pinfunction "VDD_4")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "3")
+			(name "+3V3")
+			(class "Power")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "IN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "VS_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "2")
+				(pinfunction "VDD_3V3_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "4")
+			(name "+5V")
+			(class "Power")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "EN_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "EN_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "IN-_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "11")
+				(pinfunction "VREGIN_11")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "5")
+			(name "/AER_A_ACK")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "60")
+				(pinfunction "AER_A_ACK_60")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "6")
+			(name "/AER_A_D0")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "57")
+				(pinfunction "AER_A_D0_57")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "7")
+			(name "/AER_A_D1")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "58")
+				(pinfunction "AER_A_D1_58")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "8")
+			(name "/AER_A_REQ")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "59")
+				(pinfunction "AER_A_REQ_59")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "9")
+			(name "/AER_B_ACK")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "54")
+				(pinfunction "AER_B_ACK_54")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "10")
+			(name "/AER_B_D0")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "51")
+				(pinfunction "AER_B_D0_51")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "11")
+			(name "/AER_B_D1")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "52")
+				(pinfunction "AER_B_D1_52")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "12")
+			(name "/AER_B_REQ")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "53")
+				(pinfunction "AER_B_REQ_53")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "13")
+			(name "/BOOT_SEL")
+			(class "Default")
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "BOOT_SEL_7")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "14")
+			(name "/CLK_50M_RAW")
+			(class "Default")
+			(node
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Y1")
+				(pin "3")
+				(pinfunction "OUT_3")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "15")
+			(name "/CLK_IN")
+			(class "Default")
+			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "CLK_IN_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "16")
+			(name "/DVS_CS_N")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "42")
+				(pinfunction "DVS_CS_N_42")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "17")
+			(name "/DVS_INT")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "41")
+				(pinfunction "DVS_INT_41")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "18")
+			(name "/DVS_MISO")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "45")
+				(pinfunction "DVS_MISO_45")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "19")
+			(name "/DVS_MOSI")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "44")
+				(pinfunction "DVS_MOSI_44")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "20")
+			(name "/DVS_SCK")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "43")
+				(pinfunction "DVS_SCK_43")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "21")
+			(name "/DVS_SYNC")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "46")
+				(pinfunction "DVS_SYNC_46")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "22")
+			(name "/FB_0V85")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "FB_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "23")
+			(name "/FB_3V3")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "FB_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "24")
+			(name "/GPIO_SPK0")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "39")
+				(pinfunction "GPIO_SPK0_39")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "25")
+			(name "/GPIO_SPK1")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "40")
+				(pinfunction "GPIO_SPK1_40")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "26")
+			(name "/HOST_TX_TO_NC")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "UART_RX_8")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "7")
+				(pinfunction "TXD_7")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "27")
+			(name "/I2C_SCL")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "I2C_SCL_10")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "SCL_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "28")
+			(name "/I2C_SDA")
+			(class "Default")
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "I2C_SDA_11")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "SDA_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "29")
+			(name "/JTAG_TCK")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "25")
+				(pinfunction "JTAG_TCK_25")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "30")
+			(name "/JTAG_TDI")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "27")
+				(pinfunction "JTAG_TDI_27")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "31")
+			(name "/JTAG_TDO")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "28")
+				(pinfunction "JTAG_TDO_28")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "32")
+			(name "/JTAG_TMS")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "26")
+				(pinfunction "JTAG_TMS_26")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "33")
+			(name "/LED_LRN")
+			(class "Default")
+			(node
+				(ref "Q2")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U1")
+				(pin "30")
+				(pinfunction "LED_LRN_30")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "34")
+			(name "/LED_LRN_A")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/LED_LRN_K")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "/LED_PWR_A")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "/LED_SPK")
+			(class "Default")
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U1")
+				(pin "29")
+				(pinfunction "LED_SPK_29")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "38")
+			(name "/LED_SPK_A")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "/LED_SPK_K")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "/NC_TX_TO_HOST")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "UART_TX_9")
+				(pintype "output")
+			)
+			(node
+				(ref "U7")
+				(pin "8")
+				(pinfunction "RXD_8")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "41")
+			(name "/PG_3V3")
+			(class "Default")
+			(node
+				(ref "R17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "13")
+				(pinfunction "PG_3V3_13")
+				(pintype "input")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "PG_5")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "42")
+			(name "/PG_CORE")
+			(class "Default")
+			(node
+				(ref "R18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "PG_CORE_12")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "PG_5")
+				(pintype "open_collector")
+			)
+		)
+		(net
+			(code "43")
+			(name "/PWM0")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "35")
+				(pinfunction "PWM0_35")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "44")
+			(name "/PWM1")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "36")
+				(pinfunction "PWM1_36")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "45")
+			(name "/PWM2")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "37")
+				(pinfunction "PWM2_37")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "46")
+			(name "/PWM3")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "38")
+				(pinfunction "PWM3_38")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "47")
+			(name "/QSPI_CLK")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "18")
+				(pinfunction "QSPI_CLK_18")
+				(pintype "output")
+			)
+			(node
+				(ref "U6")
+				(pin "6")
+				(pinfunction "CLK_6")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "48")
+			(name "/QSPI_CS_N")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "17")
+				(pinfunction "QSPI_CS_N_17")
+				(pintype "output")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pinfunction "CS_N_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "49")
+			(name "/QSPI_D0")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "19")
+				(pinfunction "QSPI_D0_19")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pinfunction "IO0_5")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "50")
+			(name "/QSPI_D1")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "20")
+				(pinfunction "QSPI_D1_20")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "IO1_2")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "51")
+			(name "/QSPI_D2")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "21")
+				(pinfunction "QSPI_D2_21")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "IO2_3")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "52")
+			(name "/QSPI_D3")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "22")
+				(pinfunction "QSPI_D3_22")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "7")
+				(pinfunction "IO3_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "53")
+			(name "/RESET_N")
+			(class "Default")
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "RESET_N_6")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "9")
+				(pinfunction "RST_N_9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "54")
+			(name "/SW_0V85")
+			(class "Default")
+			(node
+				(ref "L2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "SW_3")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "55")
+			(name "/SW_3V3")
+			(class "Default")
+			(node
+				(ref "L1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "SW_3")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "56")
+			(name "/TEST_EN")
+			(class "Default")
+			(node
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "63")
+				(pinfunction "TEST_EN_63")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "57")
+			(name "/USB_CC1")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "CC1_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "58")
+			(name "/USB_CC2")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "CC2_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "/USB_D+")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "D+_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "5")
+				(pinfunction "USB_D+_5")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "60")
+			(name "/USB_D-")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "6")
+				(pinfunction "D-_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "6")
+				(pinfunction "USB_D-_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "61")
+			(name "/VAUX_5V")
+			(class "Default")
+			(node
+				(ref "D5")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "62")
+			(name "/VBUS_5V")
+			(class "Default")
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "VBUS1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "VBUS2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "1")
+				(pinfunction "VBUS_1")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "63")
+			(name "/V_OR_5V")
+			(class "Default")
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "IN+_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "64")
+			(name "GND")
+			(class "Power")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "H1")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "H2")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "H3")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "H4")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "7")
+				(pinfunction "GND1_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "GND2_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "9")
+				(pinfunction "SHIELD_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q2")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "15")
+				(pinfunction "GND2_15")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "23")
+				(pinfunction "GND3_23")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "GND1_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "32")
+				(pinfunction "GND4_32")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "34")
+				(pinfunction "GND5_34")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "48")
+				(pinfunction "GND6_48")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "50")
+				(pinfunction "GND7_50")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "56")
+				(pinfunction "GND8_56")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "62")
+				(pinfunction "GND9_62")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "65")
+				(pinfunction "EPAD_GND_65")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "7")
+				(pinfunction "A0_7")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "8")
+				(pinfunction "A1_8")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "12")
+				(pinfunction "GND2_12")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "Y1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "65")
+			(name "unconnected-(U4-NC-Pad4)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "NC_4")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "66")
+			(name "unconnected-(U7-SUSPEND_N-Pad10)")
+			(class "Default")
+			(node
+				(ref "U7")
+				(pin "10")
+				(pinfunction "SUSPEND_N_10")
+				(pintype "output+no_connect")
+			)
+		)
+	)
+)

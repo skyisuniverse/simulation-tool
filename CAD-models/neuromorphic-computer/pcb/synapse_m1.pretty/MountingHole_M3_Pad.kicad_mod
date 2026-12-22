@@ -1,0 +1,11 @@
+(footprint "MountingHole_M3_Pad"
+  (version 20241229)
+  (generator "synapse_m1_gen")
+  (layer "F.Cu")
+  (descr "M3 Grounded Mounting Hole (3.2mm drill)")
+  (property "Reference" "REF**" (at 0 -4.10 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.15))))
+  (property "Value" "MountingHole_M3_Pad" (at 0 4.10 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.15))))
+  (attr through_hole)
+  (fp_rect (start -3.200 -3.200) (end 3.200 3.200) (stroke (width 0.050) (type solid)) (fill none) (layer "F.CrtYd"))
+  (pad "1" thru_hole circle (at 0.000 0.000) (size 5.600 5.600) (drill 3.200) (layers "*.Cu" "*.Mask"))
+)
