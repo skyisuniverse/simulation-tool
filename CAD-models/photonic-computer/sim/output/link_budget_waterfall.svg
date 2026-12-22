@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470">
+<style>
+  .bg { fill: #0f141c; }
+  .panel { fill: #161d29; stroke: #273244; stroke-width: 1; }
+  .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #f0f4f8; }
+  .sub { font: 400 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #94a3b8; }
+  .axis { stroke: #475569; stroke-width: 1.2; }
+  .grid { stroke: #243044; stroke-width: 1; stroke-dasharray: 3,4; }
+  .tick { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #cbd5e1; }
+  .label { font: 600 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #e2e8f0; }
+  .val { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #f8fafc; }
+</style>
+<rect class="bg" x="0" y="0" width="920" height="470" rx="10"/>
+<text class="title" x="28" y="34">LUMA-8P Optical Link Budget Waterfall (1550 nm C-Band)</text>
+<text class="sub" x="28" y="54">Per-wavelength power cascade from +18.0 dBm CW comb laser launch to balanced Ge-on-Si photodiode (-9.35 dBm, 27.35 dB total loss)</text>
+<rect class="panel" x="85" y="80" width="795" height="250" rx="6"/>
+<line class="grid" x1="85" y1="316.1" x2="880" y2="316.1"/>
+<text class="tick" x="75" y="320.1" text-anchor="end">-12 dBm</text>
+<line class="grid" x1="85" y1="274.4" x2="880" y2="274.4"/>
+<text class="tick" x="75" y="278.4" text-anchor="end">-6 dBm</text>
+<line class="grid" x1="85" y1="232.8" x2="880" y2="232.8"/>
+<text class="tick" x="75" y="236.8" text-anchor="end">+0 dBm</text>
+<line class="grid" x1="85" y1="191.1" x2="880" y2="191.1"/>
+<text class="tick" x="75" y="195.1" text-anchor="end">+6 dBm</text>
+<line class="grid" x1="85" y1="149.4" x2="880" y2="149.4"/>
+<text class="tick" x="75" y="153.4" text-anchor="end">+12 dBm</text>
+<line class="grid" x1="85" y1="107.8" x2="880" y2="107.8"/>
+<text class="tick" x="75" y="111.8" text-anchor="end">+18 dBm</text>
+<line x1="85" y1="232.8" x2="880" y2="232.8" stroke="#64748b" stroke-width="1.3"/>
+<rect x="101.7" y="107.8" width="46.1" height="222.2" fill="#38bdf8" fill-opacity="0.82" rx="3"/>
+<text class="val" x="124.8" y="100.8" text-anchor="middle">+18.0</text>
+<text class="tick" transform="translate(128.8,344) rotate(32)" text-anchor="start">CW Comb Laser Lau…</text>
+<rect x="181.2" y="114.7" width="46.1" height="215.3" fill="#60a5fa" fill-opacity="0.82" rx="3"/>
+<text class="val" x="204.2" y="107.7" text-anchor="middle">+17.0</text>
+<text class="tick" x="204.2" y="129.7" text-anchor="middle" fill="#fde047">-1.0</text>
+<text class="tick" transform="translate(208.2,344) rotate(32)" text-anchor="start">External PM-1550 …</text>
+<rect x="260.7" y="127.2" width="46.1" height="202.8" fill="#60a5fa" fill-opacity="0.82" rx="3"/>
+<text class="val" x="283.8" y="120.2" text-anchor="middle">+15.2</text>
+<text class="tick" x="283.8" y="142.2" text-anchor="middle" fill="#fde047">-1.8</text>
+<text class="tick" transform="translate(287.8,344) rotate(32)" text-anchor="start">Spot-Size Inverte…</text>
+<rect x="340.2" y="193.9" width="46.1" height="136.1" fill="#60a5fa" fill-opacity="0.82" rx="3"/>
+<text class="val" x="363.2" y="186.9" text-anchor="middle">+5.6</text>
+<text class="tick" x="363.2" y="208.9" text-anchor="middle" fill="#fde047">-9.6</text>
+<text class="tick" transform="translate(367.2,344) rotate(32)" text-anchor="start">1x8 MMI Optical D…</text>
+<rect x="419.7" y="223.1" width="46.1" height="106.9" fill="#60a5fa" fill-opacity="0.82" rx="3"/>
+<text class="val" x="442.8" y="216.1" text-anchor="middle">+1.4</text>
+<text class="tick" x="442.8" y="238.1" text-anchor="middle" fill="#fde047">-4.2</text>
+<text class="tick" transform="translate(446.8,344) rotate(32)" text-anchor="start">Input MRM Modulat…</text>
+<rect x="499.2" y="243.9" width="46.1" height="86.1" fill="#60a5fa" fill-opacity="0.82" rx="3"/>
+<text class="val" x="522.2" y="236.9" text-anchor="middle">-1.6</text>
+<text class="tick" x="522.2" y="258.9" text-anchor="middle" fill="#fde047">-3.0</text>
+<text class="tick" transform="translate(526.2,344) rotate(32)" text-anchor="start">On-Chip Si Wavegu…</text>
+<rect x="578.7" y="257.8" width="46.1" height="72.2" fill="#60a5fa" fill-opacity="0.82" rx="3"/>
+<text class="val" x="601.8" y="250.8" text-anchor="middle">-3.6</text>
+<text class="tick" x="601.8" y="272.8" text-anchor="middle" fill="#fde047">-2.0</text>
+<text class="tick" transform="translate(605.8,344) rotate(32)" text-anchor="start">V† Clements MZI M…</text>
+<rect x="658.2" y="266.5" width="46.1" height="63.5" fill="#60a5fa" fill-opacity="0.82" rx="3"/>
+<text class="val" x="681.2" y="259.5" text-anchor="middle">-4.8</text>
+<text class="tick" x="681.2" y="281.5" text-anchor="middle" fill="#fde047">-1.2</text>
+<text class="tick" transform="translate(685.2,344) rotate(32)" text-anchor="start">Σ Diagonal VOA St…</text>
+<rect x="737.7" y="280.3" width="46.1" height="49.7" fill="#60a5fa" fill-opacity="0.82" rx="3"/>
+<text class="val" x="760.8" y="273.3" text-anchor="middle">-6.8</text>
+<text class="tick" x="760.8" y="295.3" text-anchor="middle" fill="#fde047">-2.0</text>
+<text class="tick" transform="translate(764.8,344) rotate(32)" text-anchor="start">U Clements MZI Me…</text>
+<rect x="817.2" y="297.7" width="46.1" height="32.3" fill="#22c55e" fill-opacity="0.82" rx="3"/>
+<text class="val" x="840.2" y="290.7" text-anchor="middle">-9.3</text>
+<text class="tick" x="840.2" y="312.7" text-anchor="middle" fill="#fde047">-2.5</text>
+<text class="tick" transform="translate(844.2,344) rotate(32)" text-anchor="start">Output 1x8 AWG WD…</text>
+<polyline points="124.8,107.8 204.2,114.7 283.8,127.2 363.2,193.9 442.8,223.1 522.2,243.9 601.8,257.8 681.2,266.5 760.8,280.3 840.2,297.7" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+</svg>

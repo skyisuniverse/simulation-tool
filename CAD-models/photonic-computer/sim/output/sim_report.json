@@ -1,0 +1,298 @@
+{
+  "wdm_wavelengths_nm": [
+    1544.53,
+    1546.12,
+    1547.72,
+    1549.32,
+    1550.92,
+    1552.52,
+    1554.13,
+    1555.75
+  ],
+  "clements_and_dft": {
+    "haar_trials": 10,
+    "haar_max_frobenius_error": 2.6414968791009772e-15,
+    "dft8_ideal_frobenius_error": 2.6787181854632197e-15,
+    "dft8_n_mzis": 28,
+    "dft8_hw_nrmse": 0.10268583021155453,
+    "dft8_hw_cosine_sim": 0.9969370195290196,
+    "dft8_per_wdm_nrmse": [
+      0.09773986422265074,
+      0.11745229584141541,
+      0.08320406015057598,
+      0.08961386366951299,
+      0.10031061352274095,
+      0.09570245697238527,
+      0.11746360392408002,
+      0.11981601379231145
+    ],
+    "dft8_thetas_rad": [
+      0.7854,
+      0.3927,
+      1.1071,
+      0.9117,
+      0.3927,
+      0.8249,
+      1.1223,
+      1.0618,
+      0.8384,
+      0.7854,
+      1.1071,
+      1.1223,
+      0.9596,
+      1.1208,
+      1.199,
+      1.1266,
+      0.9117,
+      1.0618,
+      1.1208,
+      0.9916,
+      0.8832,
+      0.4961,
+      0.8384,
+      1.199,
+      0.8832,
+      0.3655,
+      1.1266,
+      0.4961
+    ],
+    "dft8_phis_rad": [
+      5.4978,
+      4.7124,
+      3.5343,
+      2.9188,
+      3.927,
+      1.9635,
+      1.9635,
+      1.4397,
+      0.6042,
+      3.1416,
+      0.3927,
+      0.3927,
+      0.3927,
+      5.7187,
+      5.039,
+      4.3197,
+      0.6155,
+      1.1392,
+      2.0964,
+      2.0964,
+      1.8181,
+      1.5708,
+      0.8355,
+      1.5152,
+      1.7936,
+      1.7936,
+      0.7193,
+      0.9666
+    ]
+  },
+  "link_budget": {
+    "modes": {
+      "burst": {
+        "name": "High-Throughput Burst",
+        "symbol_rate_ghz": 4.0,
+        "noise_bw_ghz": 2.8,
+        "total_loss_db": 27.35,
+        "rx_power_dbm": -9.35,
+        "rx_power_uw": 116.14,
+        "photocurrent_ua": 98.72,
+        "shot_noise_ua": 0.2977,
+        "tia_noise_ua": 0.635,
+        "rin_noise_ua": 0.0294,
+        "adc_noise_ua": 0.0557,
+        "total_noise_ua": 0.7041,
+        "snr_db": 42.94,
+        "enob_bits": 6.34,
+        "peak_tops": 4.096,
+        "optical_latency_ps": 224.2
+      },
+      "standard": {
+        "name": "Balanced Standard",
+        "symbol_rate_ghz": 2.0,
+        "noise_bw_ghz": 1.4,
+        "total_loss_db": 27.35,
+        "rx_power_dbm": -9.35,
+        "rx_power_uw": 116.14,
+        "photocurrent_ua": 98.72,
+        "shot_noise_ua": 0.2105,
+        "tia_noise_ua": 0.449,
+        "rin_noise_ua": 0.0208,
+        "adc_noise_ua": 0.0557,
+        "total_noise_ua": 0.4994,
+        "snr_db": 45.92,
+        "enob_bits": 6.84,
+        "peak_tops": 2.048,
+        "optical_latency_ps": 224.2
+      },
+      "precision": {
+        "name": "High-Precision Lab",
+        "symbol_rate_ghz": 0.5,
+        "noise_bw_ghz": 0.35,
+        "total_loss_db": 27.35,
+        "rx_power_dbm": -9.35,
+        "rx_power_uw": 116.14,
+        "photocurrent_ua": 98.72,
+        "shot_noise_ua": 0.1053,
+        "tia_noise_ua": 0.2245,
+        "rin_noise_ua": 0.0104,
+        "adc_noise_ua": 0.0139,
+        "total_noise_ua": 0.2486,
+        "snr_db": 51.98,
+        "enob_bits": 7.84,
+        "peak_tops": 0.512,
+        "optical_latency_ps": 224.2
+      }
+    },
+    "waterfall": [
+      {
+        "stage": "CW Comb Laser Launch (PM-1550)",
+        "loss_db": 0.0,
+        "power_dbm": 18.0
+      },
+      {
+        "stage": "External PM-1550 Patch & FAU Connector",
+        "loss_db": 1.0,
+        "power_dbm": 17.0
+      },
+      {
+        "stage": "Spot-Size Inverted-Taper Edge Coupler",
+        "loss_db": 1.8,
+        "power_dbm": 15.2
+      },
+      {
+        "stage": "1x8 MMI Optical Distribution Tree",
+        "loss_db": 9.6,
+        "power_dbm": 5.6
+      },
+      {
+        "stage": "Input MRM Modulator Bank (IL + Bias)",
+        "loss_db": 4.2,
+        "power_dbm": 1.4
+      },
+      {
+        "stage": "On-Chip Si Waveguides (2.5 cm @ 1.2 dB/cm)",
+        "loss_db": 3.0,
+        "power_dbm": -1.6
+      },
+      {
+        "stage": "V\u2020 Clements MZI Mesh (8 layers)",
+        "loss_db": 2.0,
+        "power_dbm": -3.6
+      },
+      {
+        "stage": "\u03a3 Diagonal VOA Stage (IL + Headroom)",
+        "loss_db": 1.25,
+        "power_dbm": -4.85
+      },
+      {
+        "stage": "U Clements MZI Mesh (8 layers)",
+        "loss_db": 2.0,
+        "power_dbm": -6.85
+      },
+      {
+        "stage": "Output 1x8 AWG WDM Demultiplexer",
+        "loss_db": 2.5,
+        "power_dbm": -9.35
+      }
+    ],
+    "launch_powers_dbm": [
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0
+    ],
+    "enob_sweep": {
+      "burst": [
+        3.151,
+        3.806,
+        4.456,
+        5.098,
+        5.728,
+        6.34,
+        6.925,
+        7.472
+      ],
+      "standard": [
+        3.651,
+        4.306,
+        4.956,
+        5.598,
+        6.226,
+        6.835,
+        7.415,
+        7.951
+      ],
+      "precision": [
+        4.651,
+        5.306,
+        5.957,
+        6.599,
+        7.229,
+        7.842,
+        8.43,
+        8.984
+      ]
+    }
+  },
+  "thermal_and_crosstalk": {
+    "scenarios": [
+      {
+        "scenario": "Ideal (No Impairments)",
+        "nrmse": 0.0,
+        "nrmse_pct": 0.0,
+        "cosine_sim": 1.0,
+        "effective_snr_db": 240.0
+      },
+      {
+        "scenario": "TEC Locked (0.01 K) + K_th Comp",
+        "nrmse": 0.04352,
+        "nrmse_pct": 4.352,
+        "cosine_sim": 0.99915,
+        "effective_snr_db": 27.23
+      },
+      {
+        "scenario": "TEC Locked (0.01 K), Uncomp Xtalk",
+        "nrmse": 0.25577,
+        "nrmse_pct": 25.577,
+        "cosine_sim": 0.98183,
+        "effective_snr_db": 11.84
+      },
+      {
+        "scenario": "Moderate Drift (0.5 K) + Comp",
+        "nrmse": 0.17313,
+        "nrmse_pct": 17.313,
+        "cosine_sim": 0.99429,
+        "effective_snr_db": 15.23
+      },
+      {
+        "scenario": "Unstabilized (+2.0 K) + Comp",
+        "nrmse": 1.25817,
+        "nrmse_pct": 125.817,
+        "cosine_sim": 0.53401,
+        "effective_snr_db": -1.99
+      }
+    ]
+  },
+  "optical_neural_network": {
+    "n_test_samples": 160,
+    "wdm_batches": 20,
+    "float64_accuracy": 1.0,
+    "photonic_modes": {
+      "burst": {
+        "hw_accuracy": 1.0,
+        "ref_agreement": 1.0,
+        "accuracy_delta": 0.0
+      },
+      "precision": {
+        "hw_accuracy": 1.0,
+        "ref_agreement": 1.0,
+        "accuracy_delta": 0.0
+      }
+    }
+  }
+}

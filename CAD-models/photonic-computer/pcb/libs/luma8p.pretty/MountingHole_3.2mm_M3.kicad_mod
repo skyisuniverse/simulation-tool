@@ -1,0 +1,12 @@
+(footprint "MountingHole_3.2mm_M3"
+  (version 20240108)
+  (generator "luma8p_build_libs")
+  (layer "F.Cu")
+  (descr "M3 Mechanical Mounting Hole (3.2mm NPTH, 6.0mm Keepout)")
+  (attr exclude_from_pos_files exclude_from_bom)
+  (property "Reference" "H**" (at 0 -3.9 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.15))))
+  (property "Value" "M3_Hole" (at 0 3.9 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.15))))
+  (fp_circle (center 0 0) (end 3.0 0) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))
+  (fp_circle (center 0 0) (end 3.0 0) (stroke (width 0.12) (type default)) (fill none) (layer "F.SilkS"))
+  (pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Mask"))
+)

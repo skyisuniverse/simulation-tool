@@ -22,3 +22,7 @@
 - [Neuromorphic Computer - CAD Model](../ideas/production/production-methodology/integrated-products/devices/computers/neuromorphic-computer/neuromorphic-computer.md) ([README.md: SYNAPSE-M1 — Edge Digital Event-Driven Neuromorphic Computer](../CAD-models/neuromorphic-computer/README.md))
 
   ![](../CAD-models/neuromorphic-computer/img/synapse_m1-2.png)
+
+- [Photonic Computer - CAD Model](../ideas/production/production-methodology/integrated-products/devices/computers/photonic-computer/photonic-computer.md) ([LUMA-8P Desktop Photonic AI Workstation](../CAD-models/photonic-computer/README.md))
+
+  ![](../CAD-models/photonic-computer/img/photonic-computer.png)

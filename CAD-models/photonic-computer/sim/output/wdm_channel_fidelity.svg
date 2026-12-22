@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420">
+<style>
+  .bg { fill: #0f141c; }
+  .panel { fill: #161d29; stroke: #273244; stroke-width: 1; }
+  .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #f0f4f8; }
+  .sub { font: 400 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #94a3b8; }
+  .axis { stroke: #475569; stroke-width: 1.2; }
+  .grid { stroke: #243044; stroke-width: 1; stroke-dasharray: 3,4; }
+  .tick { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #cbd5e1; }
+  .label { font: 600 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #e2e8f0; }
+  .val { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #f8fafc; }
+</style>
+<rect class="bg" x="0" y="0" width="860" height="420" rx="10"/>
+<text class="title" x="28" y="34">8-Channel C-Band WDM Optical DFT Fidelity (λ0 – λ7)</text>
+<text class="sub" x="28" y="54">Normalized RMS matrix-vector error (%) per ITU-T 200 GHz wavelength including MMI chromatic dispersion, 16-bit DAC, and Ge-PD noise</text>
+<rect class="panel" x="80" y="82" width="730" height="260" rx="6"/>
+<line class="grid" x1="80" y1="342.0" x2="810" y2="342.0"/>
+<text class="tick" x="70" y="346.0" text-anchor="end">0.0%</text>
+<line class="grid" x1="80" y1="277.0" x2="810" y2="277.0"/>
+<text class="tick" x="70" y="281.0" text-anchor="end">4.2%</text>
+<line class="grid" x1="80" y1="212.0" x2="810" y2="212.0"/>
+<text class="tick" x="70" y="216.0" text-anchor="end">8.5%</text>
+<line class="grid" x1="80" y1="147.0" x2="810" y2="147.0"/>
+<text class="tick" x="70" y="151.0" text-anchor="end">12.8%</text>
+<line class="grid" x1="80" y1="82.0" x2="810" y2="82.0"/>
+<text class="tick" x="70" y="86.0" text-anchor="end">17.0%</text>
+<rect x="100.1" y="192.5" width="51.1" height="149.5" fill="#38bdf8" rx="4" fill-opacity="0.88"/>
+<text class="val" x="125.6" y="185.5" text-anchor="middle">9.77%</text>
+<text class="tick" x="125.6" y="360" text-anchor="middle">λ0</text>
+<text class="tick" x="125.6" y="376" text-anchor="middle">1544.53 nm</text>
+<rect x="191.3" y="162.4" width="51.1" height="179.6" fill="#22d3ee" rx="4" fill-opacity="0.88"/>
+<text class="val" x="216.9" y="155.4" text-anchor="middle">11.75%</text>
+<text class="tick" x="216.9" y="360" text-anchor="middle">λ1</text>
+<text class="tick" x="216.9" y="376" text-anchor="middle">1546.12 nm</text>
+<rect x="282.6" y="214.7" width="51.1" height="127.3" fill="#2dd4bf" rx="4" fill-opacity="0.88"/>
+<text class="val" x="308.1" y="207.7" text-anchor="middle">8.32%</text>
+<text class="tick" x="308.1" y="360" text-anchor="middle">λ2</text>
+<text class="tick" x="308.1" y="376" text-anchor="middle">1547.72 nm</text>
+<rect x="373.8" y="204.9" width="51.1" height="137.1" fill="#34d399" rx="4" fill-opacity="0.88"/>
+<text class="val" x="399.4" y="197.9" text-anchor="middle">8.96%</text>
+<text class="tick" x="399.4" y="360" text-anchor="middle">λ3</text>
+<text class="tick" x="399.4" y="376" text-anchor="middle">1549.32 nm</text>
+<rect x="465.1" y="188.6" width="51.1" height="153.4" fill="#a3e635" rx="4" fill-opacity="0.88"/>
+<text class="val" x="490.6" y="181.6" text-anchor="middle">10.03%</text>
+<text class="tick" x="490.6" y="360" text-anchor="middle">λ4</text>
+<text class="tick" x="490.6" y="376" text-anchor="middle">1550.92 nm</text>
+<rect x="556.3" y="195.6" width="51.1" height="146.4" fill="#facc15" rx="4" fill-opacity="0.88"/>
+<text class="val" x="581.9" y="188.6" text-anchor="middle">9.57%</text>
+<text class="tick" x="581.9" y="360" text-anchor="middle">λ5</text>
+<text class="tick" x="581.9" y="376" text-anchor="middle">1552.52 nm</text>
+<rect x="647.6" y="162.3" width="51.1" height="179.7" fill="#fb923c" rx="4" fill-opacity="0.88"/>
+<text class="val" x="673.1" y="155.3" text-anchor="middle">11.75%</text>
+<text class="tick" x="673.1" y="360" text-anchor="middle">λ6</text>
+<text class="tick" x="673.1" y="376" text-anchor="middle">1554.13 nm</text>
+<rect x="738.8" y="158.8" width="51.1" height="183.2" fill="#f87171" rx="4" fill-opacity="0.88"/>
+<text class="val" x="764.4" y="151.8" text-anchor="middle">11.98%</text>
+<text class="tick" x="764.4" y="360" text-anchor="middle">λ7</text>
+<text class="tick" x="764.4" y="376" text-anchor="middle">1555.75 nm</text>
+<text class="label" x="445.0" y="406" text-anchor="middle">ITU-T 200 GHz C-Band WDM Optical Channel</text>
+</svg>

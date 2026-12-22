@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "luma8p")(type "KiCad")(uri "${KIPRJMOD}/libs/luma8p.pretty")(options "")(descr "LUMA-8P Photonic Workstation Control Footprints"))
+)

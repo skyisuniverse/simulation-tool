@@ -1,0 +1,11 @@
+[project]
+name = "luma8p-sim"
+version = "1.0.0"
+description = "First-principles Silicon Photonics optical physics, Clements MZI mesh, and 8-channel WDM tensor core simulator for the LUMA-8P Desktop Photonic AI Workstation."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.scripts]
+luma8p-sim = "run_sim:main"
