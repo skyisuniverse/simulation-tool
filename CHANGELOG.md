@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.18.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.17.0..v0.18.0) - 2026-12-22
+
+### 🚀 Features
+
+- **(neuromorphic-computer-CAD-model)**: Add a 3D CAD-model of a neuromorphic computer - ([a61bfd8](https://github.com/skyisuniverse/simulation-tool/commit/a61bfd8baaed18313af1ecc935d35836c3ffd139))
+- **(photonic-computer-CAD-model)**: Add a 3D CAD-model of a photonic computer - ([200d2a2](https://github.com/skyisuniverse/simulation-tool/commit/200d2a206ef53cdb419793c4f0b677643c08cb1b))
+
+### ⚙️  Chore
+
+- **(release)**: V0.17.0 - ([293f0cc](https://github.com/skyisuniverse/simulation-tool/commit/293f0ccf7596ff2e9f036df6ba13f729fae312dd))
+
 ## [0.17.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.16.0..v0.17.0) - 2026-12-22
 
 ### 🚀 Features
