@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.20.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.19.0..v0.20.0) - 2026-12-25
+
+### 🚀 Features
+
+- **(air-separation-unit-CAD-model)**: Add a 3D CAD-model of an air separation unit automated with humanoid robots and AI agents - ([5a2fe1e](https://github.com/skyisuniverse/simulation-tool/commit/5a2fe1e690b0cffd9b3ea6eb91fe142a71728f32))
+- **(die-casting-press-CAD-model)**: Add a 3D CAD-model of a die-casting press for ultra-large high-pressure die-casting (HDPC) - ([dab468f](https://github.com/skyisuniverse/simulation-tool/commit/dab468fb553f9712a7f181eff1a498e3402ec595))
+- **(propellant-tank-farm-CAD-model)**: Add a 3D CAD-model a propellant tank farm for Starbase (Starships) - ([91a3d56](https://github.com/skyisuniverse/simulation-tool/commit/91a3d56808da45ef5c13da4ac2f95e36fd1543b4))
+
+### ⚙️  Chore
+
+- **(release)**: V0.19.0 - ([413b744](https://github.com/skyisuniverse/simulation-tool/commit/413b74490fc594c51487851acf02baee07ff8729))
+
 ## [0.19.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.18.0..v0.19.0) - 2026-12-25
 
 ### 🚀 Features
