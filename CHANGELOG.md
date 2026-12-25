@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.19.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.18.0..v0.19.0) - 2026-12-25
+
+### 🚀 Features
+
+- **(starbase-autonomous-CAD-model)**: Add a 3D CAD-model of a Starbase entirely automated with humanoid robots and AI agents - ([b8997e8](https://github.com/skyisuniverse/simulation-tool/commit/b8997e836fba711c41aeb67341224c163dc7a02d))
+- **(warp-drive-CAD-model)**: Add a 3D CAD-model of a warp drive for Starships - ([c87b34e](https://github.com/skyisuniverse/simulation-tool/commit/c87b34e89962944e6eaf9bf07c08f133cb65d4a3))
+
+### 📚 Documentation
+
+- **(robots)**: Add docs for the cost of production of a metal frame (structural skeleton) of a humanoid robot - ([da196e8](https://github.com/skyisuniverse/simulation-tool/commit/da196e841bcd87af570920fbf0a2975ab710ce1a))
+
+### ⚙️  Chore
+
+- **(release)**: V0.18.0 - ([03e6fdd](https://github.com/skyisuniverse/simulation-tool/commit/03e6fddc4aeb4762e15256939f589b489b921bce))
+
 ## [0.18.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.17.0..v0.18.0) - 2026-12-22
 
 ### 🚀 Features
