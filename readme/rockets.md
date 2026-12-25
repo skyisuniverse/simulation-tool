@@ -1,5 +1,11 @@
 # Rockets
 
+## Mars
+
+- [Human Habitat for Mars - CAD Model](../ideas/production/production-methodology/bases/mars/mars-human-habitat/mars-human-habitat.md)
+
+  ![](../CAD-models/mars-human-habitat/tmp/10.jpg)
+
 ## Starbase
 
 - [Starbase (entirely automated with humanoid robots & AI agents) - CAD Model](../ideas/production/production-methodology/bases/starbase/starbase.md)

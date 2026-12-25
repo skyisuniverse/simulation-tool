@@ -1,0 +1,59 @@
+[
+  {
+    "input": "e41644f8-3583-588e-b603-4fc3b1f6541b",
+    "preview": true,
+    "camera": "-55:24",
+    "outputs": [{"path": "tmp/hab_iso_front.png", "width": 1600, "height": 1100}]
+  },
+  {
+    "input": "e41644f8-3583-588e-b603-4fc3b1f6541b",
+    "preview": true,
+    "camera": "135:25",
+    "outputs": [{"path": "tmp/hab_iso_rear.png", "width": 1600, "height": 1100}]
+  },
+  {
+    "input": "e41644f8-3583-588e-b603-4fc3b1f6541b",
+    "display": {"mode": "solid", "grid": true},
+    "camera": "top",
+    "outputs": [{"path": "tmp/hab_top.png", "width": 1400, "height": 1050}]
+  },
+  {
+    "input": "e41644f8-3583-588e-b603-4fc3b1f6541b",
+    "preview": true,
+    "jointValues": "eva_egress",
+    "camera": "-35:20",
+    "outputs": [{"path": "tmp/hab_eva_open.png", "width": 1400, "height": 1000}]
+  },
+  {
+    "input": "e41644f8-3583-588e-b603-4fc3b1f6541b",
+    "preview": true,
+    "jointValues": "dust_storm_safe",
+    "camera": "-55:22",
+    "outputs": [{"path": "tmp/hab_storm_safe.png", "width": 1400, "height": 1000}]
+  },
+  {
+    "input": "e41644f8-3583-588e-b603-4fc3b1f6541b",
+    "preview": true,
+    "jointValues": "rover_docking",
+    "camera": "-145:18",
+    "outputs": [{"path": "tmp/hab_rover_dock.png", "width": 1400, "height": 1000}]
+  },
+  {
+    "input": "572d684c-4553-5787-b797-c5ade34b781d",
+    "preview": true,
+    "camera": "-75:20",
+    "outputs": [{"path": "tmp/cutaway_hero.png", "width": 1600, "height": 1100}]
+  },
+  {
+    "input": "572d684c-4553-5787-b797-c5ade34b781d",
+    "display": {"mode": "solid", "grid": true},
+    "camera": "front",
+    "outputs": [{"path": "tmp/cutaway_front.png", "width": 1600, "height": 1100}]
+  },
+  {
+    "input": "6f5e8d24-991d-5bac-8591-9bf71862279f",
+    "preview": true,
+    "camera": "-68:28",
+    "outputs": [{"path": "tmp/interior_iso.png", "width": 1600, "height": 1100}]
+  }
+]
