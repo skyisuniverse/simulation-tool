@@ -28,6 +28,10 @@
 
 ## Rocket engines
 
+- [Warp Drive - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/warp-drive/warp-drive.md)
+
+  ![](../CAD-models/warp-drive-for-starships/tmp/preview_cutaway.png)
+
 - [Starship Fusion Engine - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/fusion-engine/fusion-engine.md) ([Design report](../CAD-models/fusion-engine-starship/helios_f3_design_report.md))
 
   ![](../CAD-models/fusion-engine-starship/tmp/starship_bay_preview.png)
