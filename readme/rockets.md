@@ -6,6 +6,10 @@
 
   ![](../CAD-models/starbase-entirely-automated-with-robots-&-ai-agents/assets/starbase-aerial-masterplan.jpg)
 
+- [Propellant tank farm (entirely automated with humanoid robots & AI agents) - CAD Model](../ideas/production/production-methodology/bases/starbase/propellant-tank-farm/propellant-tank-farm.md)
+
+  ![](../CAD-models/starship-propellant-tank-farm-with-ai-&-robots/tmp/farm_iso_south.png)
+
 ## Rockets
 
 - [Starship CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/starship.md)

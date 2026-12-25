@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project CRYO-AUTON — Autonomous Starbase Propellant Tank Farm</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes flowDash {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    .pipe-active {
+      stroke-dasharray: 8 6;
+      animation: flowDash 0.85s linear infinite;
+    }
+    .pipe-slow {
+      stroke-dasharray: 6 8;
+      animation: flowDash 2.0s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 py-5 space-y-4 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">PROJECT CRYO-AUTON</span>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">104 m × 72 m · 5,000 t Load · 6 CRYO-BOTs · SIL-3 Bounded</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-bold mt-1 tracking-tight">Autonomous Starbase Starship Propellant Tank Farm</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Interactive Cryogenic P&amp;ID Simulator, 6-Agent AI Hierarchy, Humanoid Fleet Drills &amp; Engineering Sizing</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs">
+          <span class="text-[var(--muted-foreground)]">SIS Barrier:</span>
+          <span id="hdr-sis" class="font-mono font-semibold text-[var(--success)] ml-1">SIL-3 ARMED</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs">
+          <span class="text-[var(--muted-foreground)]">Mode:</span>
+          <span id="hdr-mode" class="font-mono font-semibold text-[var(--primary)] ml-1">FAST_FILL</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="flex gap-1.5 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]" role="tablist">
+      <button data-tab="sim" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">1. Site &amp; Cryo-Tanking Sim</button>
+      <button data-tab="agents" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">2. Multi-Agent AI &amp; SIL-3</button>
+      <button data-tab="fleet" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">3. Humanoid Fleet &amp; Drills</button>
+      <button data-tab="sizing" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]">4. Cryogenic Sizing Calc</button>
+    </nav>
+
+    <!-- TAB 1: SITE & CRYO-TANKING SIM -->
+    <section id="tab-sim" class="tab-panel space-y-4">
+      <!-- Timeline Controls -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="btn-play" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">▶ Play Sequence</button>
+            <span id="sim-clock" class="font-mono text-sm font-bold tabular-nums px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--border)]">T-00:35:00</span>
+            <span id="sim-phase" class="text-xs font-semibold text-[var(--primary)]">ORBITAL FAST-FILL</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button data-t="-110" class="preset-t px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">Pre-Chill</button>
+            <button data-t="-75" class="preset-t px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">Chilldown</button>
+            <button data-t="-35" class="preset-t px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">Fast-Fill</button>
+            <button data-t="-5" class="preset-t px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">Subcool Trim</button>
+            <button data-t="0" class="preset-t px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">T-0 Liftoff</button>
+            <button data-t="20" class="preset-t px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">Turnaround</button>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <input id="sim-slider" type="range" min="-120" max="30" step="1" value="-35" class="w-full accent-[var(--primary)]" />
+          <div class="flex justify-between text-xs font-mono text-[var(--muted-foreground)]">
+            <span>T-120m Inspection</span>
+            <span>T-90m Chill</span>
+            <span>T-55m Fast-Fill</span>
+            <span>T-10m Trim</span>
+            <span>T-0 Liftoff</span>
+            <span>T+30m Sweep</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">LOX Flow / Temp</div>
+          <div id="kpi-lox-flow" class="text-base font-bold font-mono tabular-nums mt-0.5" style="color: var(--chart-1)">1,420 kg/s</div>
+          <div id="kpi-lox-temp" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">70.1 K · Farm 68%</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">LCH4 Flow / Temp</div>
+          <div id="kpi-lch4-flow" class="text-base font-bold font-mono tabular-nums mt-0.5" style="color: var(--chart-3)">405 kg/s</div>
+          <div id="kpi-lch4-temp" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">95.2 K · Farm 70%</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">Starship Load Progress</div>
+          <div id="kpi-ship-load" class="text-base font-bold font-mono tabular-nums mt-0.5 text-[var(--success)]">48% (2,400 t)</div>
+          <div class="w-full h-2 rounded-full bg-[var(--content)] mt-1.5 overflow-hidden border border-[var(--border)]">
+            <div id="kpi-ship-bar" class="h-full transition-all" style="width: 48%; background: var(--success)"></div>
+          </div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">LN2 Subcooler / Flare</div>
+          <div id="kpi-ln2-duty" class="text-base font-bold font-mono tabular-nums mt-0.5" style="color: var(--chart-2)">42.4 MW</div>
+          <div id="kpi-flare" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">Flare: Pilot Standby</div>
+        </div>
+      </div>
+
+      <!-- Interactive Site Map SVG + Narrative Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold">Live 104 m × 72 m Top-Down Site &amp; Cryo-Flow Map (North +Y → OLM)</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Click any zone to inspect</span>
+          </div>
+          <svg id="site-svg" viewBox="0 0 840 580" class="w-full min-w-[540px] h-auto select-none">
+            <!-- Pad Outline -->
+            <rect x="16" y="16" width="808" height="548" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="2" />
+
+            <!-- North OLM Transfer Zone -->
+            <rect x="280" y="24" width="280" height="58" rx="6" fill="var(--card)" stroke="var(--border)" stroke-dasharray="4 3" />
+            <text x="420" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">OLM QUICK-DISCONNECT BRIDGE (+Y)</text>
+            <text x="420" y="58" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">600 mm VJ LOX (-6.5m) · Catwalk · LCH4 (+6.5m)</text>
+
+            <!-- LOX Pipe Network -->
+            <path id="pipe-lox-main" d="M 122 145 L 122 96 L 368 96 L 368 24 M 228 145 L 228 96 M 332 230 L 332 96" fill="none" stroke="var(--chart-1)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- LCH4 Pipe Network -->
+            <path id="pipe-lch4-main" d="M 718 145 L 718 96 L 472 96 L 472 24 M 612 145 L 612 96 M 508 230 L 508 96" fill="none" stroke="var(--chart-3)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- LN2 Subcooler Feed -->
+            <path id="pipe-ln2" d="M 235 375 L 332 375 L 332 310" fill="none" stroke="var(--chart-2)" stroke-width="4" stroke-linecap="round" />
+            <!-- LCH4 Flare Line -->
+            <path id="pipe-flare" d="M 650 400 L 758 400 L 758 492" fill="none" stroke="var(--warning)" stroke-width="4" stroke-linecap="round" />
+
+            <!-- West LOX Containment Basin -->
+            <rect x="64" y="118" width="222" height="202" rx="8" fill="none" stroke="var(--chart-1)" stroke-width="2" opacity="0.7" />
+            <text x="175" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">WEST LOX DIKE (4 × 9 m)</text>
+            <!-- 4 LOX Tanks -->
+            <g class="zone-pick cursor-pointer" data-zone="lox_tanks">
+              <circle cx="122" cy="182" r="34" fill="var(--card)" stroke="var(--chart-1)" stroke-width="3" />
+              <circle cx="228" cy="182" r="34" fill="var(--card)" stroke="var(--chart-1)" stroke-width="3" />
+              <circle cx="122" cy="272" r="34" fill="var(--card)" stroke="var(--chart-1)" stroke-width="3" />
+              <circle cx="228" cy="272" r="34" fill="var(--card)" stroke="var(--chart-1)" stroke-width="3" />
+              <text x="122" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">LOX-1</text>
+              <text x="228" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">LOX-2</text>
+              <text x="122" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">LOX-3</text>
+              <text x="228" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">LOX-4</text>
+            </g>
+
+            <!-- West Vaporizers -->
+            <rect x="28" y="152" width="24" height="62" rx="4" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.5" />
+            <rect x="28" y="236" width="24" height="62" rx="4" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.5" />
+
+            <!-- East LCH4 Containment Basin -->
+            <rect x="554" y="118" width="222" height="202" rx="8" fill="none" stroke="var(--chart-3)" stroke-width="2" opacity="0.7" />
+            <text x="665" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-3)">EAST LCH4 DIKE (ATEX DIV 1)</text>
+            <!-- 4 LCH4 Tanks -->
+            <g class="zone-pick cursor-pointer" data-zone="lch4_tanks">
+              <circle cx="612" cy="182" r="34" fill="var(--card)" stroke="var(--chart-3)" stroke-width="3" />
+              <circle cx="718" cy="182" r="34" fill="var(--card)" stroke="var(--chart-3)" stroke-width="3" />
+              <circle cx="612" cy="272" r="34" fill="var(--card)" stroke="var(--chart-3)" stroke-width="3" />
+              <circle cx="718" cy="272" r="34" fill="var(--card)" stroke="var(--chart-3)" stroke-width="3" />
+              <text x="612" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">CH4-1</text>
+              <text x="718" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">CH4-2</text>
+              <text x="612" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">CH4-3</text>
+              <text x="718" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">CH4-4</text>
+            </g>
+
+            <!-- East Vaporizer -->
+            <rect x="788" y="194" width="24" height="62" rx="4" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.5" />
+
+            <!-- Central 9m Blast Wall -->
+            <g class="zone-pick cursor-pointer" data-zone="blast_wall">
+              <rect x="411" y="114" width="18" height="332" rx="3" fill="var(--warning)" opacity="0.88" />
+              <text x="420" y="280" text-anchor="middle" font-size="12" font-weight="700" fill="var(--background)" transform="rotate(-90 420 280)">9 m CONCRETE BLAST WALL</text>
+            </g>
+
+            <!-- LOX Pump Skids + Gantry -->
+            <g class="zone-pick cursor-pointer" data-zone="lox_pumps">
+              <rect x="304" y="176" width="56" height="68" rx="5" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+              <rect x="304" y="268" width="56" height="68" rx="5" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+              <rect x="296" y="160" width="72" height="192" rx="4" fill="none" stroke="var(--warning)" stroke-width="2" stroke-dasharray="6 3" />
+              <text x="332" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">P-O1</text>
+              <text x="332" y="306" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">P-O2</text>
+            </g>
+
+            <!-- LCH4 Pump Skids -->
+            <g class="zone-pick cursor-pointer" data-zone="lch4_pumps">
+              <rect x="480" y="176" width="56" height="68" rx="5" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2" />
+              <rect x="480" y="268" width="56" height="68" rx="5" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2" />
+              <text x="508" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">P-M1</text>
+              <text x="508" y="306" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">P-M2</text>
+            </g>
+
+            <!-- Valve Manifolds -->
+            <g class="zone-pick cursor-pointer" data-zone="manifolds">
+              <rect x="306" y="376" width="52" height="28" rx="4" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+              <text x="332" y="394" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-1)">V-O</text>
+              <rect x="482" y="376" width="52" height="28" rx="4" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2" />
+              <text x="508" y="394" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-3)">V-M</text>
+            </g>
+
+            <!-- Horizontal Bullets -->
+            <g class="zone-pick cursor-pointer" data-zone="bullets">
+              <rect x="108" y="352" width="136" height="26" rx="13" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2.5" />
+              <rect x="108" y="394" width="136" height="26" rx="13" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2.5" />
+              <text x="176" y="369" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">LN2 Subcooler 1</text>
+              <text x="176" y="411" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">LN2 Subcooler 2</text>
+
+              <rect x="596" y="352" width="136" height="26" rx="13" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2.5" />
+              <rect x="596" y="394" width="136" height="26" rx="13" fill="var(--card)" stroke="var(--chart-3)" stroke-width="2.5" />
+              <text x="664" y="369" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">BOG Recond 1</text>
+              <text x="664" y="411" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">BOG Recond 2</text>
+            </g>
+
+            <!-- South Command Buildings -->
+            <g class="zone-pick cursor-pointer" data-zone="cortex">
+              <rect x="218" y="468" width="124" height="64" rx="8" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5" />
+              <text x="280" y="496" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">AI CORTEX</text>
+              <text x="280" y="514" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">GPU + SIL-3 PLC</text>
+            </g>
+
+            <g class="zone-pick cursor-pointer" data-zone="deluge">
+              <rect x="380" y="476" width="80" height="54" rx="8" fill="var(--card)" stroke="var(--error)" stroke-width="2.5" />
+              <text x="420" y="507" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">DELUGE</text>
+            </g>
+
+            <g class="zone-pick cursor-pointer" data-zone="botbay">
+              <rect x="492" y="468" width="144" height="64" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2.5" />
+              <text x="564" y="496" text-anchor="middle" font-size="12" font-weight="700" fill="var(--chart-2)">BOT-BAY (4 STALLS)</text>
+              <text x="564" y="514" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Charge + Warm-N2</text>
+            </g>
+
+            <!-- Flare Stack -->
+            <g class="zone-pick cursor-pointer" data-zone="flare">
+              <rect x="734" y="472" width="48" height="48" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="2.5" />
+              <circle id="flare-glow" cx="758" cy="496" r="10" fill="var(--warning)" opacity="0.5" />
+              <text x="758" y="536" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">32m FLARE</text>
+            </g>
+
+            <!-- 4 Sensor Masts -->
+            <circle cx="34" cy="34" r="7" fill="var(--primary)" />
+            <circle cx="806" cy="34" r="7" fill="var(--primary)" />
+            <circle cx="34" cy="546" r="7" fill="var(--primary)" />
+            <circle cx="806" cy="546" r="7" fill="var(--primary)" />
+
+            <!-- 6 Live Humanoid Markers (positioned dynamically by JS) -->
+            <g id="bots-layer"></g>
+          </svg>
+        </div>
+
+        <!-- Inspector & Phase Narrative -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Active Sequence Narrative</div>
+            <div id="sim-narrative" class="text-sm leading-relaxed">
+              Cryo-Process MPC Agent holds all 4 transfer pump skids at peak subcooled load (1,420 kg/s LOX at 70.1 K, 405 kg/s LCH4 at 95.2 K). Humanoids withdraw to safe standoff perimeter during peak pressure transfer.
+            </div>
+            <div class="border-t border-[var(--border)] pt-3">
+              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Zone Inspector</div>
+              <div id="zone-title" class="text-sm font-bold mt-1 text-[var(--primary)]">Click any subsystem on the map</div>
+              <p id="zone-desc" class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                Select tanks, blast wall, pump skids, valve manifolds, AI Cortex Bunker, Bot-Bay, or Flare Stack to inspect CAD specs, ATEX class, and automation roles.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-3 space-y-1.5 text-xs">
+            <div class="font-semibold text-[var(--muted-foreground)]">Legend</div>
+            <div class="flex flex-wrap gap-3">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-1)"></span>LOX (-203°C)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-3)"></span>LCH4 (-178°C)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-2)"></span>LN2 / Ex-p N2</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--primary)"></span>CRYO-BOT / Mast</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MULTI-AGENT AI & SIL-3 ARCHITECTURE -->
+    <section id="tab-agents" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 space-y-3">
+          <!-- Tier 4 -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs font-mono text-[var(--muted-foreground)] mb-2">TIER 4 · STRATEGIC ORCHESTRATION (1–10 s CADENCE)</div>
+            <button data-agent="orchestrator" class="agent-card w-full text-left p-3 rounded-lg border-2 border-[var(--primary)] bg-[var(--content)] transition-all">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold">Farm Orchestrator Agent</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">LLM + State Machine</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Aligns launch countdown T-0 timeline, propellant load allocations, turnaround scheduling &amp; conflict resolution.</p>
+            </button>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs font-mono text-[var(--muted-foreground)] mb-2">TIER 3 · SPECIALIZED DOMAIN AGENTS (100 ms – 1 s · CORTEX GPU CLUSTER)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button data-agent="mpc" class="agent-card text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">
+                <div class="text-sm font-bold" style="color: var(--chart-1)">Cryo-Process MPC Agent</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">Physics-informed NMPC for subcooling temp, VFD pump ramps &amp; zero-boil-off control.</p>
+              </button>
+              <button data-agent="diagnostics" class="agent-card text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">
+                <div class="text-sm font-bold" style="color: var(--chart-3)">Predictive Diagnostics Agent</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">Multi-modal FLIR + 40 kHz acoustic + TDLAS methane + vibration FFT anomaly fusion.</p>
+              </button>
+              <button data-agent="fleet" class="agent-card text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">
+                <div class="text-sm font-bold" style="color: var(--chart-2)">Fleet Task-Allocation Agent</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">MILP + MARL dispatcher routing 6 CRYO-BOTs, ATEX gates &amp; gantry co-lifts.</p>
+              </button>
+              <button data-agent="guardian" class="agent-card text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">
+                <div class="text-sm font-bold text-[var(--warning)]">Safety &amp; Formal Verification Guardian</div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-1">60 s digital-twin rollout + Signal Temporal Logic (STL) pre-execution verifier.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs font-mono text-[var(--muted-foreground)] mb-2">TIER 2 · EMBODIED ROBOTICS CONTROL (5–50 ms · ONBOARD EDGE AI)</div>
+            <button data-agent="vla" class="agent-card w-full text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold">VLA Humanoid Skill Agents &amp; Gantry Motion Controller</span>
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">200 Hz Impedance Control</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Closed-loop stereo-visuomotor valve turning, frost-break torque pulses, flange sniffer sweeps &amp; anti-sway gantry lifts.</p>
+            </button>
+          </div>
+
+          <!-- Tier 1 -->
+          <div class="bg-[var(--card)] border-2 border-[var(--error)] rounded-xl p-3">
+            <div class="text-xs font-mono text-[var(--error)] font-bold mb-2">TIER 1 · HARD-WIRED DETERMINISTIC SAFETY BARRIER (&lt; 5 ms · ABSOLUTE PHYSICAL VETO)</div>
+            <button data-agent="sis" class="agent-card w-full text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--error)]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-[var(--error)]">IEC 61511 SIL-3 Safety Instrumented System (SIS) + Process PLC</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--error)] text-white">NON-AI VETO</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Air-gapped hardwired interlocks: &gt;20% LEL CH4 ESD, tank overpressure relief, water deluge fire curtain &amp; robot Ex-p cutoff.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Selected Agent Deep-Dive -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="text-xs font-mono uppercase text-[var(--muted-foreground)]">Agent / Layer Specification</div>
+          <h2 id="ag-name" class="text-base font-bold text-[var(--primary)]">Farm Orchestrator Agent</h2>
+          <div id="ag-badge" class="inline-block text-xs font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Tier 4 · 1–10 s Cadence</div>
+          <p id="ag-summary" class="text-xs leading-relaxed text-[var(--foreground)]"></p>
+          <div class="space-y-2 pt-2 border-t border-[var(--border)] text-xs">
+            <div><span class="font-semibold text-[var(--muted-foreground)]">Model / Engine:</span> <span id="ag-model"></span></div>
+            <div><span class="font-semibold text-[var(--muted-foreground)]">Telemetry Inputs:</span> <span id="ag-in"></span></div>
+            <div><span class="font-semibold text-[var(--muted-foreground)]">Tool / Actuation Outputs:</span> <span id="ag-out"></span></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--warning)] mb-1">Deterministic Safety Guardrail</div>
+              <div id="ag-guard" class="text-[var(--foreground)]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HUMANOID FLEET & ANOMALY DRILLS -->
+    <section id="tab-fleet" class="tab-panel hidden space-y-4">
+      <!-- Drill Triggers -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Autonomous Multi-Agent Anomaly Response Drills</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Trigger a real Starbase tank-farm fault to watch AI agents, SIL-3 interlocks &amp; CRYO-BOTs coordinate live.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-drill="nominal" class="drill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Nominal Operations</button>
+          <button data-drill="leak" class="drill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)]">⚠ LCH4 Valve #3 Leak + Ice Lock</button>
+          <button data-drill="cavitation" class="drill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)]">⚠ LOX Pump #2 Cavitation + Gantry Swap</button>
+          <button data-drill="exp_drop" class="drill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)]">🚨 Robot Ex-p N2 Pressure Drop</button>
+        </div>
+        <!-- Event Log -->
+        <div id="drill-log" class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 font-mono text-xs space-y-1.5"></div>
+      </div>
+
+      <!-- 6 Humanoid Cards -->
+      <div id="fleet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- TAB 4: CRYOGENIC SIZING CALCULATOR -->
+    <section id="tab-sizing" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <h2 class="text-sm font-bold">Starship Vehicle &amp; Site Parameters</h2>
+          <div class="space-y-3 text-xs">
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>Total Vehicle Propellant Mass (O/F = 3.6:1)</span><span id="val-mass" class="font-mono font-bold">5,000 t</span></div>
+              <input id="in-mass" type="range" min="3000" max="6500" step="100" value="5000" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>Fast-Fill Tanking Window</span><span id="val-win" class="font-mono font-bold">45 min</span></div>
+              <input id="in-win" type="range" min="30" max="90" step="5" value="45" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>Ambient Starbase Temperature (Boil-Off)</span><span id="val-amb" class="font-mono font-bold">28 °C</span></div>
+              <input id="in-amb" type="range" min="5" max="42" step="1" value="28" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>Deployed CRYO-BOT Gen-3 Humanoid Fleet</span><span id="val-bots" class="font-mono font-bold">6 units</span></div>
+              <input id="in-bots" type="range" min="4" max="12" step="1" value="6" class="w-full accent-[var(--primary)]" />
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">Computed Tank Farm &amp; Robotics Requirements</h2>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">LOX Mass / Peak Flow</div>
+              <div id="out-lox" class="text-sm font-bold font-mono mt-0.5" style="color: var(--chart-1)"></div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">LCH4 Mass / Peak Flow</div>
+              <div id="out-lch4" class="text-sm font-bold font-mono mt-0.5" style="color: var(--chart-3)"></div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Peak Subcooler Thermal Duty</div>
+              <div id="out-mw" class="text-sm font-bold font-mono mt-0.5" style="color: var(--chart-2)"></div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Farm Storage Reserve Factor</div>
+              <div id="out-margin" class="text-sm font-bold font-mono mt-0.5 text-[var(--success)]"></div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Standby Boil-Off Recovery</div>
+              <div id="out-bog" class="text-sm font-bold font-mono mt-0.5"></div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Continuous Fleet Duty Coverage</div>
+              <div id="out-cov" class="text-sm font-bold font-mono mt-0.5 text-[var(--primary)]"></div>
+            </div>
+          </div>
+          <p id="out-note" class="text-xs text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--border)]"></p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ---------- TAB SWITCHING ----------
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]';
+        });
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+      });
+    });
+
+    // ---------- ZONE INSPECTOR DATA ----------
+    const ZONES = {
+      lox_tanks: {
+        title: 'West LOX Vertical Cryo-Shell Farm (4 × 9 m × 25 m)',
+        desc: 'Starship-derived vacuum/perlite-insulated double-wall stainless tanks seated inside a 1.4 m reinforced concrete spill dike. Holds ~4,600 m³ subcooled LOX (70 K) — 1.46× single Starship V3 launch capacity with automated radar level & frost-line telemetry.'
+      },
+      lch4_tanks: {
+        title: 'East LCH4 Vertical Cryo-Shell Farm (ATEX Class I Div 1)',
+        desc: 'Four 9 m vertical liquid methane storage silos (~4,600 m³ gross) physically isolated east of the 9 m blast wall. Zero routine human entry; continuously monitored by 40 kHz acoustic arrays and open-path TDLAS methane lasers.'
+      },
+      blast_wall: {
+        title: 'Central 9 m Reinforced Concrete Blast-Separation Wall',
+        desc: '44 m long tapered concrete barrier with buttress ribs every 5.5 m separating oxidizer (LOX) from fuel (LCH4) in compliance with NFPA 59A / NASA-STD-8719.16 separation principles.'
+      },
+      lox_pumps: {
+        title: 'LOX Subcooler Skids + Articulated Overhead Maintenance Gantry',
+        desc: 'Two skids housing 6 VFD centrifugal cryo pumps (N+1 redundancy, 1,450 kg/s peak) and vacuum-pumped LN2 subcooler heat exchangers. Straddled by a 15-ton robotic gantry (LinearJoints bridge_y & trolley_x) that co-lifts heavy pumps with CRYO-BOT-03.'
+      },
+      lch4_pumps: {
+        title: 'LCH4 Subcooler & High-Flow Centrifugal Pump Skids',
+        desc: 'Explosion-proof Ex-d VFD cryogenic transfer pumps delivering 420 kg/s subcooled LCH4 at 95 K. Edge-AI vibration/acoustic cabinets predict cavitation and bearing wear in real time.'
+      },
+      manifolds: {
+        title: 'Humanoid-Ergonomic Cryogenic Valve Manifolds',
+        desc: 'Pneumatically actuated globe valves equipped with front-facing 400 mm manual override handwheels at Z = 1,150 mm and cyan AR fiducial telemetry panels so CRYO-BOT-01 & 02 can break frost-locked stems autonomously.'
+      },
+      bullets: {
+        title: 'Horizontal LN2 Subcooler & LCH4 BOG Recondenser Bullets',
+        desc: 'Four 19 m × 3.8 m vacuum-jacketed horizontal Dewars on curved concrete saddles. West bullets supply boiling LN2 bath for subcooling; East bullets reliquefy methane boil-off gas for zero-loss standby.'
+      },
+      cortex: {
+        title: 'Blast-Hardened AI Cortex Bunker & SIL-3 PLC Wall',
+        desc: 'Reinforced concrete command monolith with rooftop GPU liquid chillers, Starlink/mmWave mesh radome, and air-gapped hard-wired IEC 61511 SIL-3 Safety Instrumented System holding absolute physical veto over all AI agents.'
+      },
+      deluge: {
+        title: 'Water Deluge & Cryogenic Fire-Suppression Pump House',
+        desc: 'Pressurized water-curtain accumulators triggered directly by Tier-1 SIL-3 in < 50 ms upon >20% LEL methane alarm, thermal flash, or launch acoustic overpressure.'
+      },
+      botbay: {
+        title: '4-Stall Humanoid Bot-Bay & Warm-N2 Defrost Airlock',
+        desc: 'Open-bay automated hangar with inductive charging pads, telemetry docking spines, automated battery/tool-swap rack, and a Stall-1 Warm-GN2 defrost/inerting hood to strip cryo frost before charging.'
+      },
+      flare: {
+        title: '32 m Derrick Methane Boil-Off & Emergency Detank Flare',
+        desc: 'Downwind SE corner lattice derrick with base knock-out drum (prevents liquid methane slugs) and multi-nozzle sonic burner tip for safe detank or emergency pressure blowdown.'
+      }
+    };
+
+    document.querySelectorAll('.zone-pick').forEach(el => {
+      el.addEventListener('click', () => {
+        const z = ZONES[el.dataset.zone];
+        if (!z) return;
+        document.getElementById('zone-title').textContent = z.title;
+        document.getElementById('zone-desc').textContent = z.desc;
+      });
+    });
+
+    // ---------- TAB 1: CRYO-TANKING SIMULATOR ----------
+    const slider = document.getElementById('sim-slider');
+    const botsLayer = document.getElementById('bots-layer');
+    let playing = false, timer = null;
+
+    function fmtClock(tMin) {
+      const sign = tMin <= 0 ? 'T-' : 'T+';
+      const abs = Math.abs(tMin);
+      const h = Math.floor(abs / 60);
+      const m = abs % 60;
+      return `${sign}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00`;
+    }
+
+    function updateSim(t) {
+      t = Number(t);
+      document.getElementById('sim-clock').textContent = fmtClock(t);
+
+      let phase, modeCode, loxFlow, lch4Flow, loxTemp, lch4Temp, shipPct, ln2Mw, flareTxt, narrative;
+      let botsPos = [];
+
+      if (t < -90) {
+        phase = 'PRE-CHILL HUMANOID VERIFICATION';
+        modeCode = 'PRE_INSPECT';
+        loxFlow = 0; lch4Flow = 0; loxTemp = 77.2; lch4Temp = 104.0; shipPct = 0; ln2Mw = 3.2;
+        flareTxt = 'Pilot Standby';
+        narrative = 'All 5 active CRYO-BOT humanoids inspect valve handwheels, pump flanges, and OLM quick-disconnect seals via FLIR/ultrasonic arrays. Diagnostics Agent clears all 4 TDLAS perimeter beams.';
+        botsPos = [
+          { id: 'B1', x: 332, y: 416 }, { id: 'B2', x: 508, y: 416 },
+          { id: 'B3', x: 374, y: 210 }, { id: 'B4', x: 544, y: 225 },
+          { id: 'B5', x: 420, y: 58 },  { id: 'B6', x: 540, y: 500 }
+        ];
+      } else if (t < -55) {
+        const f = (t + 90) / 35;
+        phase = 'CRYOGENIC LINE CHILLDOWN & SUBCOOL PRIME';
+        modeCode = 'CHILLDOWN';
+        loxFlow = Math.round(140 + 180 * f);
+        lch4Flow = Math.round(45 + 55 * f);
+        loxTemp = (77.0 - 6.8 * f).toFixed(1);
+        lch4Temp = (103.5 - 8.2 * f).toFixed(1);
+        shipPct = Math.round(4 * f);
+        ln2Mw = (12 + 24 * f).toFixed(1);
+        flareTxt = 'Chill Vent Flaring';
+        narrative = 'Cryo-Process MPC opens bleed valves to gently chill 600 mm vacuum-jacketed OLM trunks without thermal bowing. LN2 subcooler baths pull vacuum to 65 K while CRYO-BOT-01/02 monitor thermal contraction.';
+        botsPos = [
+          { id: 'B1', x: 332, y: 416 }, { id: 'B2', x: 508, y: 416 },
+          { id: 'B3', x: 374, y: 280 }, { id: 'B4', x: 544, y: 290 },
+          { id: 'B5', x: 420, y: 74 },  { id: 'B6', x: 540, y: 500 }
+        ];
+      } else if (t < -10) {
+        const f = (t + 55) / 45;
+        phase = 'ORBITAL HIGH-FLOW FAST-FILL';
+        modeCode = 'FAST_FILL';
+        loxFlow = 1440; lch4Flow = 410; loxTemp = 70.1; lch4Temp = 95.2;
+        shipPct = Math.round(4 + 88 * f);
+        ln2Mw = 44.8;
+        flareTxt = 'BOG Recondenser Active';
+        narrative = 'All 4 cryogenic pump skids operate at peak flow (1,440 kg/s LOX, 410 kg/s LCH4). Fleet Planner withdraws humanoids south of the hazard corridor while 4 corner sensor masts track every flange in real time.';
+        botsPos = [
+          { id: 'B1', x: 342, y: 446 }, { id: 'B2', x: 500, y: 446 },
+          { id: 'B3', x: 376, y: 448 }, { id: 'B4', x: 564, y: 452 },
+          { id: 'B5', x: 420, y: 446 }, { id: 'B6', x: 540, y: 500 }
+        ];
+      } else if (t < 0) {
+        const f = (t + 10) / 10;
+        phase = 'SUBCOOLED DENSIFICATION TRIM & TOP-OFF';
+        modeCode = 'SUBCOOL_TRIM';
+        loxFlow = Math.round(380 * (1 - 0.7 * f));
+        lch4Flow = Math.round(110 * (1 - 0.7 * f));
+        loxTemp = 69.8; lch4Temp = 94.6;
+        shipPct = Math.min(100, Math.round(92 + 8 * f));
+        ln2Mw = 22.0;
+        flareTxt = 'Low-Rate Trim Flare';
+        narrative = 'MPC trims VFD pumps to hold Starship V3 + Super Heavy at 100% subcooled density against boil-off. All 6 CRYO-BOTs shelter inside Bot-Bay stalls ahead of T-0 acoustic blast.';
+        botsPos = [
+          { id: 'B1', x: 514, y: 500 }, { id: 'B2', x: 540, y: 500 },
+          { id: 'B3', x: 566, y: 500 }, { id: 'B4', x: 592, y: 500 },
+          { id: 'B5', x: 614, y: 500 }, { id: 'B6', x: 540, y: 516 }
+        ];
+      } else if (t <= 4) {
+        phase = 'T-0 LIFTOFF & SIL-3 BLAST ISOLATION';
+        modeCode = 'LAUNCH_ISOLATE';
+        loxFlow = 0; lch4Flow = 0; loxTemp = 70.4; lch4Temp = 95.8;
+        shipPct = 100; ln2Mw = 4.0;
+        flareTxt = 'QD Purge Blowdown';
+        narrative = 'OLM Quick-Disconnect retracts; SIL-3 hardware seals trunk isolation valves and arms water deluge curtain. All 6 CRYO-BOTs remain docked in blast-protected Bot-Bay stalls.';
+        botsPos = [
+          { id: 'B1', x: 514, y: 500 }, { id: 'B2', x: 540, y: 500 },
+          { id: 'B3', x: 566, y: 500 }, { id: 'B4', x: 592, y: 500 },
+          { id: 'B5', x: 614, y: 500 }, { id: 'B6', x: 540, y: 516 }
+        ];
+      } else {
+        phase = 'POST-LAUNCH AUTONOMOUS SWEEP & BOG RECOVERY';
+        modeCode = 'TURNAROUND';
+        loxFlow = 0; lch4Flow = 0; loxTemp = 71.8; lch4Temp = 97.4;
+        shipPct = 0; ln2Mw = 6.5;
+        flareTxt = 'Zero-Loss Recondense';
+        narrative = 'Acoustic clear verified. Fleet Planner deploys 5 CRYO-BOTs across the OLM catwalk, pump skids, and tank dikes for autonomous post-launch structural, flange-leak, and debris inspection while recondensers recover boil-off.';
+        botsPos = [
+          { id: 'B1', x: 332, y: 416 }, { id: 'B2', x: 508, y: 416 },
+          { id: 'B3', x: 374, y: 245 }, { id: 'B4', x: 544, y: 205 },
+          { id: 'B5', x: 420, y: 52 },  { id: 'B6', x: 540, y: 500 }
+        ];
+      }
+
+      const farmLoxPct = Math.max(32, Math.round(96 - shipPct * 0.62));
+      const farmCh4Pct = Math.max(34, Math.round(96 - shipPct * 0.60));
+
+      document.getElementById('sim-phase').textContent = phase;
+      document.getElementById('hdr-mode').textContent = modeCode;
+      document.getElementById('kpi-lox-flow').textContent = `${loxFlow.toLocaleString()} kg/s`;
+      document.getElementById('kpi-lox-temp').textContent = `${loxTemp} K · Farm ${farmLoxPct}%`;
+      document.getElementById('kpi-lch4-flow').textContent = `${lch4Flow.toLocaleString()} kg/s`;
+      document.getElementById('kpi-lch4-temp').textContent = `${lch4Temp} K · Farm ${farmCh4Pct}%`;
+      document.getElementById('kpi-ship-load').textContent = `${shipPct}% (${Math.round(shipPct * 50).toLocaleString()} t)`;
+      document.getElementById('kpi-ship-bar').style.width = `${shipPct}%`;
+      document.getElementById('kpi-ln2-duty').textContent = `${ln2Mw} MW`;
+      document.getElementById('kpi-flare').textContent = `Flare: ${flareTxt}`;
+      document.getElementById('sim-narrative').textContent = narrative;
+
+      // Animate pipes
+      const pLox = document.getElementById('pipe-lox-main');
+      const pCh4 = document.getElementById('pipe-lch4-main');
+      const pLn2 = document.getElementById('pipe-ln2');
+      const flareGlow = document.getElementById('flare-glow');
+      pLox.setAttribute('class', loxFlow > 500 ? 'pipe-active' : loxFlow > 0 ? 'pipe-slow' : '');
+      pCh4.setAttribute('class', lch4Flow > 150 ? 'pipe-active' : lch4Flow > 0 ? 'pipe-slow' : '');
+      pLn2.setAttribute('class', Number(ln2Mw) > 15 ? 'pipe-active' : 'pipe-slow');
+      flareGlow.setAttribute('opacity', flareTxt.includes('Standby') || flareTxt.includes('Zero') ? '0.3' : '0.95');
+
+      // Render 6 humanoid markers
+      botsLayer.innerHTML = botsPos.map(b => `
+        <g transform="translate(${b.x},${b.y})">
+          <circle r="11" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+          <text y="4" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary-foreground)">${b.id}</text>
+        </g>
+      `).join('');
+    }
+
+    slider.addEventListener('input', e => updateSim(e.target.value));
+    document.querySelectorAll('.preset-t').forEach(btn => {
+      btn.addEventListener('click', () => {
+        slider.value = btn.dataset.t;
+        updateSim(btn.dataset.t);
+      });
+    });
+    document.getElementById('btn-play').addEventListener('click', () => {
+      playing = !playing;
+      document.getElementById('btn-play').textContent = playing ? '⏸ Pause' : '▶ Play Sequence';
+      if (playing) {
+        timer = setInterval(() => {
+          let v = Number(slider.value) + 2;
+          if (v > 30) v = -120;
+          slider.value = v;
+          updateSim(v);
+        }, 350);
+      } else {
+        clearInterval(timer);
+      }
+    });
+    updateSim(-35);
+
+    // ---------- TAB 2: AGENT INSPECTOR ----------
+    const AGENTS = {
+      orchestrator: {
+        name: 'Farm Orchestrator Agent',
+        badge: 'Tier 4 · 1–10 s Cadence · Cortex Bunker',
+        summary: 'Top-level mission coordinator synchronizing the tank farm with Starbase Launch Control, propellant delivery tankers, and turnaround schedules.',
+        model: 'Reasoning Foundation Model + Formal Hierarchical Finite-State Machine (HFSM)',
+        inp: 'Launch T-0 countdown, vehicle tanking telemetry, weather/wind vectors, Tier-3 agent health & fault tickets.',
+        out: 'Facility mode transitions (CHILLDOWN, FAST_FILL, DETANK, TURNAROUND), multi-agent priority arbitration.',
+        guard: 'Cannot authorize FAST_FILL or bypass standoff exclusions without cryptographically signed readiness tokens from Safety Guardian + SIL-3 PLC.'
+      },
+      mpc: {
+        name: 'Cryo-Process MPC Agent',
+        badge: 'Tier 3 · 100 ms Cadence · Cortex GPU Node A',
+        summary: 'Optimizes subcooling density, pump VFD efficiency, and zero-boil-off recondensation while suppressing cryogenic geysering and water hammer.',
+        model: 'Physics-Informed Neural Surrogate + Nonlinear Model Predictive Control (NMPC)',
+        inp: '1,200+ cryogenic RTDs, pressure transducers, Coriolis flow meters, LN2 bath vacuum sensors, pump VFD currents.',
+        out: 'Valve Cv opening trajectories, pump VFD RPM ramps, subcooler LN2 bypass flow trims.',
+        guard: 'Every setpoint is clamped in hardware PLC limits and slew-rate bounded to guarantee safe pipe thermal gradient (dT/dt).'
+      },
+      diagnostics: {
+        name: 'Predictive Diagnostics Agent',
+        badge: 'Tier 3 · 200 ms Cadence · Cortex GPU Node B',
+        summary: 'Fuses site-wide multi-spectral mast streams with onboard humanoid sensors to catch micro-leaks, frost-seized valves, and cavitation minutes before failure.',
+        model: 'Multi-Modal Vision/Audio Transformer (LWIR FLIR + 40 kHz Ultrasonic + TDLAS + Vibration FFT)',
+        inp: '4 corner sensor masts, pump piezo accelerometers, CRYO-BOT thermal visor & acoustic sniffer telemetry.',
+        out: 'Geolocalized 3D fault tickets (leak ppm/s, bearing RUL, ice-lock probability) dispatched to Fleet & Orchestrator.',
+        guard: 'High-confidence CH4 leak >10% LEL bypasses Tier-4 reasoning and raises an immediate Tier-1 / Fleet containment interrupt.'
+      },
+      fleet: {
+        name: 'Fleet Task-Allocation Agent',
+        badge: 'Tier 3 · 500 ms Cadence · Cortex Cluster',
+        summary: 'Schedules the 6 CRYO-BOT humanoids and the 15-ton overhead maintenance gantry across maintenance, inspection, charging, and defrost cycles.',
+        model: 'Mixed-Integer Linear Program (MILP) + Multi-Agent Reinforcement Learning (MARL)',
+        inp: 'Robot battery SoC, dorsal Ex-p GN2 purge pressure, wind-drift hazard cones, active fault tickets, gantry pose.',
+        out: 'Robot mission assignments, collision-free transit corridors, Bot-Bay recharge/defrost queueing, gantry-humanoid co-lift plans.',
+        guard: 'Strictly enforces >=15% GN2 purge reserve and >=20% battery SoC floor so every robot can always reach Bot-Bay safely.'
+      },
+      guardian: {
+        name: 'Safety & Formal Verification Guardian',
+        badge: 'Tier 3 · 100 ms Gatekeeper · Dual-Redundant',
+        summary: 'Deterministic gatekeeper sitting between all probabilistic AI agents and physical actuators. Simulates proposed plans in a fast cryogenic digital twin before signing.',
+        model: 'Signal Temporal Logic (STL) Policy Verifier + GPU Cryogenic/Kinematic Digital Twin',
+        inp: 'All proposed MPC valve plans, robot navigation paths, and gantry trajectories prior to execution.',
+        out: 'Cryptographically signed execution tokens OR structured rejection with violated safety invariant.',
+        guard: 'Zero-LLM deterministic rule engine; rejects any plan violating NFPA 59A, ATEX Ex-p minimums, or robot-equipment clearance.'
+      },
+      vla: {
+        name: 'VLA Humanoid Skill Agents & Gantry Controller',
+        badge: 'Tier 2 · 5–50 ms · Onboard Robot Compute',
+        summary: 'Executes whole-body bipedal loco-manipulation in frosty, steam-obscured cryogenic corridors with tactile force/torque compliance.',
+        model: 'Vision-Language-Action (VLA) Policy + 200 Hz Whole-Body Impedance Controller',
+        inp: 'Stereo RGB/FLIR visor, chest 3D LiDAR, 6-axis wrist F/T sensors, joint encoders, manifold AR fiducials.',
+        out: 'Joint torque commands for valve turning, frost-break torque pulses, flange sniffer sweeps, and inductive docking.',
+        guard: 'Hard-coded local joint torque caps prevent shearing frozen valve stems; instant compliant freeze & safe egress on comms loss.'
+      },
+      sis: {
+        name: 'IEC 61511 SIL-3 Safety Instrumented System (SIS)',
+        badge: 'Tier 1 · < 5 ms · Hard-Wired / Non-AI',
+        summary: 'Physically isolated, air-gapped safety PLC and hardwired relay wall holding absolute physical veto authority over the entire tank farm.',
+        model: 'Deterministic Triple-Modular Redundant (TMR) Safety PLC (Zero AI / Zero Network Routing)',
+        inp: 'Hardwired catalytic/IR CH4 detectors, tank high-high pressure switches, cryo spill sump floats, ESD pull loops.',
+        out: 'Fail-safe pneumatic ESD valve trips, flare emergency blowdown, water deluge activation, robot Ex-p power cutoff.',
+        guard: 'Cannot be overridden, paused, or reconfigured by any software agent or remote API.'
+      }
+    };
+
+    function selectAgent(key) {
+      const a = AGENTS[key];
+      document.getElementById('ag-name').textContent = a.name;
+      document.getElementById('ag-badge').textContent = a.badge;
+      document.getElementById('ag-summary').textContent = a.summary;
+      document.getElementById('ag-model').textContent = a.model;
+      document.getElementById('ag-in').textContent = a.inp;
+      document.getElementById('ag-out').textContent = a.out;
+      document.getElementById('ag-guard').textContent = a.guard;
+      document.querySelectorAll('.agent-card').forEach(c => {
+        const active = c.dataset.agent === key;
+        c.classList.toggle('border-2', active);
+        c.classList.toggle('border-[var(--primary)]', active && key !== 'sis');
+        c.classList.toggle('border-[var(--error)]', active && key === 'sis');
+      });
+    }
+    document.querySelectorAll('.agent-card').forEach(c => c.addEventListener('click', () => selectAgent(c.dataset.agent)));
+    selectAgent('orchestrator');
+
+    // ---------- TAB 3: FLEET & ANOMALY DRILLS ----------
+    const BASE_FLEET = [
+      { id: 'CRYO-BOT-01', role: 'LOX Valve Station', loc: 'LOX Manifold Deck', soc: 88, exp: 3.6, temp: 16, skill: 'valve_operate · Torque Verify', state: 'ok' },
+      { id: 'CRYO-BOT-02', role: 'LCH4 Valve Station (ATEX)', loc: 'LCH4 Manifold Deck', soc: 84, exp: 3.7, temp: 15, skill: 'valve_operate · Isolation Check', state: 'ok' },
+      { id: 'CRYO-BOT-03', role: 'LOX Pump & Gantry Rig', loc: 'LOX Pump Skid #1', soc: 79, exp: 3.5, temp: 14, skill: 'thermal_scan · Bearing/Suction', state: 'ok' },
+      { id: 'CRYO-BOT-04', role: 'LCH4 Tank Corridor', loc: 'East Dike Walkway', soc: 91, exp: 3.6, temp: 16, skill: 'thermal_scan · Sump & Relief', state: 'ok' },
+      { id: 'CRYO-BOT-05', role: 'OLM QD Bridge Patrol', loc: 'Elevated Catwalk Z=4.32m', soc: 74, exp: 3.5, temp: 15, skill: 'patrol · QD Coupling Sweep', state: 'ok' },
+      { id: 'CRYO-BOT-06', role: 'Bot-Bay Hot Standby', loc: 'Bot-Bay Stall 2 Pad', soc: 99, exp: 4.0, temp: 21, skill: 'charging · Inductive + GN2 Fill', state: 'ok' }
+    ];
+
+    const DRILLS = {
+      nominal: {
+        sis: 'SIL-3 ARMED',
+        log: [
+          '[00:00.0] ORCHESTRATOR: All 6 CRYO-BOT units healthy; Ex-p GN2 overpressure nominal (+3.5 to +4.0 kPa).',
+          '[00:00.4] DIAGNOSTICS: 4 TDLAS perimeter beams clear (< 1.8 ppm CH4 background); zero acoustic leak signatures.',
+          '[00:01.0] GUARDIAN: Active tanking & inspection trajectories verified clear (0 violations).'
+        ],
+        mods: {}
+      },
+      leak: {
+        sis: 'SIL-3 MONITOR (CH4 WARN)',
+        log: [
+          '[00:00.2] DIAGNOSTICS: SE Mast TDLAS +38 ppm·m CH4 plume; 40 kHz acoustic triangulates LCH4 Manifold Valve #3.',
+          '[00:01.1] MPC + GUARDIAN: Rerouting LCH4 flow via Pump Skid #1 bypass; pneumatic actuator #3 reports ICE STALL.',
+          '[00:03.5] FLEET PLANNER: Dispatching CRYO-BOT-02 upwind (Ex-p +3.7 kPa verified); CRYO-BOT-06 queued as backup.',
+          '[00:42.0] VLA SKILL (BOT-02): Fiducial locked -> pulsed 72 N·m impedance torque breaks stem frost -> valve seated.',
+          '[00:58.0] DIAGNOSTICS: Close-range sniffer confirms < 1.9 ppm CH4. BOT-02 routed to Bot-Bay Stall 1 Warm-N2 defrost.'
+        ],
+        mods: {
+          'CRYO-BOT-02': { skill: 'ACTIVE DRILL · Breaking Valve #3 Ice Lock (72 N·m)', state: 'warn', soc: 79 },
+          'CRYO-BOT-04': { skill: 'Upwind Perimeter Sniffer Overwatch', state: 'warn' },
+          'CRYO-BOT-06': { skill: 'Standby Ready -> Defrost Stall 1 Primed', state: 'ok' }
+        }
+      },
+      cavitation: {
+        sis: 'SIL-3 ARMED',
+        log: [
+          '[00:00.3] DIAGNOSTICS: 10 kHz piezo FFT detects high-frequency cavitation onset on LOX Pump Skid #2 Pump B.',
+          '[00:00.9] MPC AGENT: Soft-ramping Pump B down; shifting +480 kg/s load smoothly to N+1 standby Pump C (< 0.8 s).',
+          '[00:02.4] GUARDIAN: Verified zero suction-header pressure hammer during pump handover.',
+          '[00:05.0] FLEET PLANNER: Post-launch heavy-lift co-schedule created: Maintenance Gantry (bridge_y=-6.5m) + CRYO-BOT-03.'
+        ],
+        mods: {
+          'CRYO-BOT-03': { skill: 'ACTIVE DRILL · Rigging Overhead Gantry Hoist', state: 'warn', loc: 'LOX Pump Skid #2' },
+          'CRYO-BOT-01': { skill: 'Closing Pump #2 Suction Isolation Wheel', state: 'warn' }
+        }
+      },
+      exp_drop: {
+        sis: 'SIL-3 EX-P INTERLOCK TRIP',
+        log: [
+          '[00:00.1] HARDWARE SWITCH (BOT-04): Dorsal Ex-p GN2 overpressure dropped to +1.2 kPa inside East LCH4 ATEX zone!',
+          '[00:00.1] TIER-1 HARDWARE CUTOFF: Non-essential HV loads severed in 4 ms; switched to intrinsically safe Ex-i limp-home drive.',
+          '[00:01.0] FLEET PLANNER: All East transit lanes cleared; BOT-04 routing straight south out of Class I Div 1 boundary.',
+          '[00:04.2] FLEET PLANNER: Deploying CRYO-BOT-06 from Bot-Bay Stall 2 to assume East tank corridor watch.'
+        ],
+        mods: {
+          'CRYO-BOT-04': { exp: 1.2, skill: 'EX-I LIMP-HOME EGRESS -> Bot-Bay Purge', state: 'err', loc: 'Exiting East Dike' },
+          'CRYO-BOT-06': { skill: 'DEPLOYING · Replacing BOT-04 on East Watch', state: 'warn', loc: 'Bot-Bay North Ramp', soc: 98 }
+        }
+      }
+    };
+
+    function runDrill(key) {
+      const d = DRILLS[key];
+      document.getElementById('hdr-sis').textContent = d.sis;
+      document.getElementById('hdr-sis').className = key === 'exp_drop'
+        ? 'font-mono font-semibold text-[var(--error)] ml-1'
+        : key === 'leak'
+          ? 'font-mono font-semibold text-[var(--warning)] ml-1'
+          : 'font-mono font-semibold text-[var(--success)] ml-1';
+
+      document.querySelectorAll('.drill-btn').forEach(b => {
+        const active = b.dataset.drill === key;
+        b.className = active
+          ? 'drill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'drill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)]';
+      });
+
+      document.getElementById('drill-log').innerHTML = d.log.map(line => `<div>${line}</div>`).join('');
+
+      document.getElementById('fleet-grid').innerHTML = BASE_FLEET.map(base => {
+        const b = { ...base, ...(d.mods[base.id] || {}) };
+        const borderCls = b.state === 'err' ? 'border-[var(--error)]' : b.state === 'warn' ? 'border-[var(--warning)]' : 'border-[var(--border)]';
+        const dotColor = b.state === 'err' ? 'var(--error)' : b.state === 'warn' ? 'var(--warning)' : 'var(--success)';
+        return `
+          <div class="bg-[var(--card)] border ${borderCls} rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${dotColor}"></span>
+                <span class="text-sm font-bold font-mono">${b.id}</span>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">${b.role}</span>
+            </div>
+            <div class="text-xs font-medium">${b.skill}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Loc: ${b.loc}</div>
+            <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-[var(--border)] text-xs font-mono">
+              <div><span class="text-[var(--muted-foreground)]">SoC:</span> ${b.soc}%</div>
+              <div><span class="text-[var(--muted-foreground)]">Ex-p:</span> +${b.exp}kPa</div>
+              <div><span class="text-[var(--muted-foreground)]">Core:</span> +${b.temp}°C</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    document.querySelectorAll('.drill-btn').forEach(b => b.addEventListener('click', () => runDrill(b.dataset.drill)));
+    runDrill('nominal');
+
+    // ---------- TAB 4: SIZING CALCULATOR ----------
+    function recalcSizing() {
+      const massT = Number(document.getElementById('in-mass').value);
+      const winMin = Number(document.getElementById('in-win').value);
+      const ambC = Number(document.getElementById('in-amb').value);
+      const bots = Number(document.getElementById('in-bots').value);
+
+      document.getElementById('val-mass').textContent = `${massT.toLocaleString()} t`;
+      document.getElementById('val-win').textContent = `${winMin} min`;
+      document.getElementById('val-amb').textContent = `${ambC} °C`;
+      document.getElementById('val-bots').textContent = `${bots} units`;
+
+      // O/F = 3.6 -> LOX fraction 3.6/4.6, LCH4 fraction 1/4.6
+      const loxT = massT * (3.6 / 4.6);
+      const lch4T = massT * (1.0 / 4.6);
+      const loxVol = loxT * 1000 / 1240;   // m^3 at 70 K
+      const lch4Vol = lch4T * 1000 / 445;  // m^3 at 95 K
+
+      const winSec = winMin * 60;
+      const loxFlow = (loxT * 1000) / winSec;   // kg/s
+      const lch4Flow = (lch4T * 1000) / winSec; // kg/s
+
+      // Subcooling thermal duty (~20 kJ/kg LOX, ~52 kJ/kg LCH4)
+      const mwDuty = (loxFlow * 20 + lch4Flow * 52) / 1000;
+
+      // Farm gross usable capacity: 4 x 9m x 25m ~ 4,600 m^3 per propellant
+      const loxMargin = 4600 / loxVol;
+      const lch4Margin = 4600 / lch4Vol;
+      const minMargin = Math.min(loxMargin, lch4Margin);
+
+      // Boil-off rate scales gently with ambient Delta-T
+      const bogTpd = (4.2 * (1 + (ambC - 20) * 0.015)).toFixed(1);
+
+      // Fleet continuous coverage (each bot 3.5h active / 0.4h recharge -> 0.897 duty factor)
+      const activeAvg = (bots * 0.88).toFixed(1);
+
+      document.getElementById('out-lox').textContent = `${Math.round(loxT).toLocaleString()} t · ${Math.round(loxFlow).toLocaleString()} kg/s`;
+      document.getElementById('out-lch4').textContent = `${Math.round(lch4T).toLocaleString()} t · ${Math.round(lch4Flow).toLocaleString()} kg/s`;
+      document.getElementById('out-mw').textContent = `${mwDuty.toFixed(1)} MW`;
+      document.getElementById('out-margin').textContent = `${minMargin.toFixed(2)}× (LOX ${loxMargin.toFixed(2)}×)`;
+      document.getElementById('out-bog').textContent = `${bogTpd} t/day (Recondensed)`;
+      document.getElementById('out-cov').textContent = `${activeAvg} continuous active`;
+
+      const status = minMargin < 1.15
+        ? 'Warning: Tank farm storage margin drops near single-launch limit — add 2 additional vertical 9 m GSE cryo-shells for multi-launch cadence.'
+        : loxFlow > 1800
+          ? 'Note: Peak LOX transfer exceeds 6-pump N+1 envelope — add a 3rd LOX pump/subcooler skid or widen tanking window.'
+          : 'Optimal: Current 8-tank + 4-pump-skid + 6-bot CAD baseline comfortably satisfies mass load, subcooling duty, and N+1 redundancy.';
+      document.getElementById('out-note').textContent = status;
+    }
+
+    ['in-mass', 'in-win', 'in-amb', 'in-bots'].forEach(id => {
+      document.getElementById(id).addEventListener('input', recalcSizing);
+    });
+    recalcSizing();
+  </script>
+</body>
+</html>
