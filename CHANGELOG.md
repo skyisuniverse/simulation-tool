@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.21.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.20.0..v0.21.0) - 2026-12-25
+
+### 🚀 Features
+
+- **(human-space-habitat-CAD-model)**: Add a 3D CAD-model of a human habitat for space - ([c121cab](https://github.com/skyisuniverse/simulation-tool/commit/c121cabe971f60504ad679a6cd75dc3aebabefe4))
+- **(mars-human-habitat-CAD-model)**: Add a 3D CAD model of a human habitat for Mars - ([7284f56](https://github.com/skyisuniverse/simulation-tool/commit/7284f56f0162b723024fa1d8752a8e870e2e0443))
+- **(personal-spacecraft-for-LEO-CAD-model)**: Add a 3D CAD-model of a personal spacecraft for LEO (low earth orbit) - ([a78f671](https://github.com/skyisuniverse/simulation-tool/commit/a78f6719229338bc9bc4e150aefbea7542e4fea4))
+
+### ⚙️  Chore
+
+- **(release)**: V0.20.0 - ([cb6ae5f](https://github.com/skyisuniverse/simulation-tool/commit/cb6ae5f3746a9e80f79ccf6e0fcf12fb794f8d7b))
+
 ## [0.20.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.19.0..v0.20.0) - 2026-12-25
 
 ### 🚀 Features
