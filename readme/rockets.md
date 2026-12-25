@@ -20,6 +20,10 @@
 
   ![](../CAD-models/test-text-to-cad-starship/tmp/final_leeward.png)
 
+- [Personal Spacecraft for LEO - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/personal-spacecraft/personal-spacecraft-for-LEO/personal-spacecraft-for-LEO.md)
+
+  ![](../CAD-models/personal-spacecraft-for-LEO/tmp/01_launch_pad.png)
+
 ## Launch / Catch Towers
 
 - [MechaZilla v3 - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/mechazilla/mechazilla-v3.md)

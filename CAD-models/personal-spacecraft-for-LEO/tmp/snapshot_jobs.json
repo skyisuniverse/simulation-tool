@@ -1,0 +1,56 @@
+[
+  {
+    "input": "74e821b3-4c97-5596-ba97-755fb7e346de",
+    "camera": "35:22",
+    "jointValues": "launch_pad",
+    "preview": true,
+    "output": {"background": "#1a1f2b"},
+    "outputs": [{"path": "tmp/01_launch_pad.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "74e821b3-4c97-5596-ba97-755fb7e346de",
+    "camera": "25:18",
+    "jointValues": "boarding",
+    "preview": true,
+    "output": {"background": "#1a1f2b"},
+    "outputs": [{"path": "tmp/02_boarding_hatch.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "74e821b3-4c97-5596-ba97-755fb7e346de",
+    "camera": "35:25",
+    "jointValues": "orbit_cruise",
+    "preview": true,
+    "output": {"background": "#121722"},
+    "outputs": [{"path": "tmp/03_orbit_cruise_front.png", "width": 1800, "height": 1200}]
+  },
+  {
+    "input": "74e821b3-4c97-5596-ba97-755fb7e346de",
+    "camera": "215:20",
+    "jointValues": "orbit_cruise",
+    "preview": true,
+    "output": {"background": "#121722"},
+    "outputs": [{"path": "tmp/04_orbit_cruise_rear.png", "width": 1800, "height": 1200}]
+  },
+  {
+    "input": "74e821b3-4c97-5596-ba97-755fb7e346de",
+    "camera": "40:10",
+    "jointValues": "touchdown",
+    "preview": true,
+    "output": {"background": "#1a1f2b"},
+    "outputs": [{"path": "tmp/05_touchdown_legs.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "a0fc751b-aa4b-5024-85ab-7a34d9db3b55",
+    "camera": "50:18",
+    "preview": true,
+    "output": {"background": "#1a1f2b"},
+    "outputs": [{"path": "tmp/06_cutaway_interior.png", "width": 1800, "height": 1200}]
+  },
+  {
+    "input": "74e821b3-4c97-5596-ba97-755fb7e346de",
+    "camera": "40:-22",
+    "jointValues": "touchdown",
+    "display": {"mode": "solid", "edges": {"classes": ["feature"]}},
+    "outputs": [{"path": "tmp/07_touchdown_heatshield.png", "width": 1600, "height": 1200}]
+  }
+]
