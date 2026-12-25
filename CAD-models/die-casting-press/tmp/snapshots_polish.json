@@ -1,0 +1,29 @@
+[
+  {
+    "input": "3a9a2b97-413b-515a-beef-3e68df5b837f",
+    "camera": "40:24",
+    "preview": true,
+    "outputs": [{"path": "tmp/01_hero_iso_preview.png", "width": 1800, "height": 1200}]
+  },
+  {
+    "input": "3a9a2b97-413b-515a-beef-3e68df5b837f",
+    "camera": "220:24",
+    "preview": true,
+    "outputs": [{"path": "tmp/02_back_iso_preview.png", "width": 1800, "height": 1200}]
+  },
+  {
+    "input": "3a9a2b97-413b-515a-beef-3e68df5b837f",
+    "camera": "40:24",
+    "jointValues": "injection",
+    "preview": true,
+    "outputs": [{"path": "tmp/08_clamped_injection_preview.png", "width": 1800, "height": 1200}]
+  },
+  {
+    "input": "3a9a2b97-413b-515a-beef-3e68df5b837f",
+    "camera": "315:18",
+    "jointValues": "ejection",
+    "preview": true,
+    "display": {"hidden": ["safety_gantry_and_catwalk", "safety_door_right", "safety_door_left", "hpu_and_vacuum_skid", "operator_hmi_and_plc", "fixed_platen_unit", "cover_die_half", "injection_unit_stationary", "injection_plunger_assembly"]},
+    "outputs": [{"path": "tmp/09_ev_megacasting_ejection_closeup.png", "width": 1800, "height": 1200}]
+  }
+]

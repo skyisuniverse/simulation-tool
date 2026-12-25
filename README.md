@@ -6,7 +6,7 @@
 
 - [Devices](readme/devices.md)
 - [Rockets](readme/rockets.md)
-- [CNC-machines / 3D-Printers / DNA-Synthesizers](readme/cnc-machines-3d-printers-dna-synthesizers.md)
+- [Die-Casting / CNC-machines / 3D-Printers / DNA-Synthesizers](readme/die-casting-cnc-machines-3d-printers-dna-synthesizers.md)
 - [Energy](readme/energy.md)
 - [Hardware](readme/hardware.md)
 - [Materials](readme/materials.md)

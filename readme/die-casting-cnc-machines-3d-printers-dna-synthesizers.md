@@ -1,5 +1,9 @@
 # CNC-machines, 3D-Printers, DNA-Synthesizers
 
+- [Die Casting Press - CAD Model](../ideas/production/production-methodology/integrated-products/die-casting-press/die-casting-press.md)
+
+  ![](../CAD-models/die-casting-press/tmp/01_hero_iso_preview.png)
+
 - [DNA-Synthesizer - CAD Model](../ideas/nanotechnology/hardware-production/dna/dna-synthesizer/dna-synthesizer.md) ([Design Preview](../CAD-models/dna-synthesizer/DESIGN.md))
 
   ![](../CAD-models/dna-synthesizer/tmp/final_closed_preview.png)
