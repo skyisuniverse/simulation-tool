@@ -1,4 +1,8 @@
-# Rockets
+# Space
+
+- [Human habitat for Space - CAD Model](../ideas/production/production-methodology/bases/space/space-human-habitat/space-human-habitat.md) ([Engineering specifications](../CAD-models/space-human-habitat/README.md))
+
+  ![](../CAD-models/space-human-habitat/tmp/1.jpg)
 
 ## Mars
 
