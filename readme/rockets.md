@@ -10,6 +10,10 @@
 
   ![](../CAD-models/starship-propellant-tank-farm-with-ai-&-robots/tmp/farm_iso_south.png)
 
+- [Air Separation Unit (entirely automated with humanoid robots and AI agents) - CAD Model](../ideas/production/production-methodology/bases/starbase/air-separation-unit/air-separation-unit.md)
+
+  ![](../CAD-models/air-separation-unit-automated-with-robots-ai-agents/tmp/asu-preview-front.jpg)
+
 ## Rockets
 
 - [Starship CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/starship.md)

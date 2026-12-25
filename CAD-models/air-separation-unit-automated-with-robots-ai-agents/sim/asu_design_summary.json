@@ -1,0 +1,92 @@
+{
+  "design_basis": {
+    "lox_tpd": 1200.0,
+    "ln2_to_lox_ratio": 0.2333,
+    "o2_purity_mass": 0.997,
+    "o2_recovery": 0.975,
+    "ambient_temp_c": 32.0,
+    "ambient_rh": 0.8,
+    "ambient_press_bar": 1.01325,
+    "starship_lox_per_launch_t": 4000.0,
+    "starship_ln2_per_launch_t": 930.0,
+    "subcool_inlet_k": 91.0,
+    "subcool_outlet_k": 67.0,
+    "mac_discharge_bar": 6.0,
+    "bac_discharge_bar": 42.0,
+    "n2_cycle_high_bar": 36.0,
+    "n2_cycle_low_bar": 5.5,
+    "grid_tariff_usd_per_mwh": 48.0,
+    "num_trains": 1
+  },
+  "mass_balance": {
+    "lox_tpd": 1200.0,
+    "ln2_tpd": 280.0,
+    "total_cryogen_tpd": 1480.0,
+    "lox_kg_s": 13.889,
+    "ln2_kg_s": 3.24,
+    "dry_air_kg_s": 61.38,
+    "wet_air_kg_s": 62.86,
+    "water_knockout_kg_s": 1.489,
+    "dry_air_nm3_hr": 170980.0,
+    "waste_n2_kg_s": 44.21,
+    "waste_o2_wt_pct": 0.8,
+    "ppu_co2_captured_tpd": 3.35
+  },
+  "starship_subcooling": {
+    "lox_per_launch_t": 4000.0,
+    "subcool_delta_t_k": 24.0,
+    "subcool_heat_removed_gj": 178.46,
+    "ln2_subcool_consumed_t": 789.7,
+    "ln2_purge_inert_t": 140.3,
+    "days_per_launch_1_train": 3.33,
+    "days_per_launch_3_trains": 1.11,
+    "launches_per_year_1_train": 105.1
+  },
+  "energy_balance_mw": {
+    "mac_mw": 13.54,
+    "bac_mw": 6.81,
+    "n2_liquefier_mw": 18.76,
+    "turboexpander_recovery_mw": -3.58,
+    "chiller_mw": 1.15,
+    "dry_coolers_mw": 1.35,
+    "ppu_regen_heater_mw": 0.85,
+    "cryo_and_vac_pumps_mw": 0.42,
+    "ai_compute_and_bot_bay_mw": 0.28,
+    "total_plant_mw": 39.58,
+    "spec_energy_total_cryo_kwh_per_t": 641.8,
+    "spec_energy_lox_equiv_kwh_per_t": 791.5,
+    "electricity_cost_per_t_lox_usd": 37.99,
+    "electricity_cost_per_launch_usd": 151968.0
+  },
+  "equipment_sizing_m": {
+    "cold_box_width_m": 5.85,
+    "cold_box_depth_m": 5.85,
+    "cold_box_height_m": 38.0,
+    "hpc_diameter_m": 2.65,
+    "lpc_diameter_m": 3.45,
+    "ppu_vessel_diameter_m": 3.8,
+    "ppu_vessel_length_m": 13.5,
+    "lox_sphere_count": 2,
+    "lox_sphere_capacity_each_t": 2000.0,
+    "lox_sphere_inner_dia_m": 15.44,
+    "lox_sphere_outer_dia_m": 17.54,
+    "ln2_sphere_capacity_t": 500.0,
+    "ln2_sphere_inner_dia_m": 10.92,
+    "ln2_sphere_outer_dia_m": 12.62,
+    "bess_ride_through_mwh": 19.8
+  },
+  "humanoid_fleet": {
+    "mission_hours_per_day": 74.0,
+    "effective_hours_per_bot_day": 19.38,
+    "operational_bots": 8,
+    "maintenance_reserve_bots": 2,
+    "total_fleet_bots": 10,
+    "avg_operational_utilization_pct": 47.7,
+    "roles": {
+      "cryo_inspection_metrology": 3,
+      "mechanical_valve_filter": 3,
+      "electrical_inst_emergency": 2,
+      "depot_reserve_overhaul": 2
+    }
+  }
+}

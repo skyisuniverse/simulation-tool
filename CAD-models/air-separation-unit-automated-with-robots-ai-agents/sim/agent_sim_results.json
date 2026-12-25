@@ -1,0 +1,138 @@
+{
+  "SC1_MAC_Filter_Fouling": [
+    {
+      "step": 1,
+      "actor": "PHM_Diagnostics_Agent",
+      "action": "DETECT_FOULING",
+      "verdict": "INFO",
+      "details": "MAC intake bank B dP=14.8 mbar (>12 mbar warn); salt-mist loading detected."
+    },
+    {
+      "step": 2,
+      "actor": "Safety_Verifier_Agent",
+      "action": "CHECK_BYPASS_ISOLATION",
+      "verdict": "APPROVED",
+      "details": "Setpoint mac_intake_bank_b_isolate=1.0 within thermodynamic & HAZOP envelope."
+    },
+    {
+      "step": 3,
+      "actor": "Safety_Verifier_Agent",
+      "action": "ISSUE_DISPATCH_TOKEN",
+      "verdict": "APPROVED",
+      "details": "Dispatch token issued for OPT-02 -> Zone-1 Air Intake House (Filter Cassette Swap (4x 16kg))."
+    },
+    {
+      "step": 4,
+      "actor": "Humanoid_OPT-02 (VLA)",
+      "action": "EXECUTE_CASSETTE_SWAP",
+      "verdict": "COMPLETED",
+      "details": "Navigated 8-deg ramp to Filter Bank B, released quarter-turn latches, swapped 4 HEPA/coalescer cassettes, verified dP=3.9 mbar."
+    }
+  ],
+  "SC2_PPU_Valve_Stiction": [
+    {
+      "step": 1,
+      "actor": "PHM_Diagnostics_Agent",
+      "action": "DETECT_VALVE_STICTION",
+      "verdict": "INFO",
+      "details": "PPU Bed-A regen valve XV-204 stem lag=7.4% (>5% threshold)."
+    },
+    {
+      "step": 2,
+      "actor": "Process_MPC_Agent",
+      "action": "EXTEND_BED_B_CYCLE",
+      "verdict": "APPROVED",
+      "details": "Dynamic CO2 breakthrough model confirms +38 min safe Bed-B margin; depressurized & LOTO'd Bed-A manifold."
+    },
+    {
+      "step": 3,
+      "actor": "Safety_Verifier_Agent",
+      "action": "ISSUE_DISPATCH_TOKEN",
+      "verdict": "APPROVED",
+      "details": "Dispatch token issued for OPT-03 -> Zone-2 PPU Manifold (Actuator LRU Swap (18kg, 22 Nm))."
+    },
+    {
+      "step": 4,
+      "actor": "Humanoid_OPT-03 (VLA)",
+      "action": "SWAP_ACTUATOR_LRU",
+      "verdict": "COMPLETED",
+      "details": "Swapped quick-release pneumatic actuator module from VLM spares crib, ran 3 stroke calibration checks (<0.3% err)."
+    }
+  ],
+  "SC3_Acetylene_Sump_Guard": [
+    {
+      "step": 1,
+      "actor": "PHM_Diagnostics_Agent",
+      "action": "EARLY_HYDROCARBON_ALERT",
+      "verdict": "WARN",
+      "details": "Online GC shows LOX sump C2H2=0.11 ppm (>0.08 ppm AI warn, still <0.50 ppm SIL-3 trip)."
+    },
+    {
+      "step": 2,
+      "actor": "Process_MPC_Agent",
+      "action": "INCREASE_LOX_PURGE_AND_SWITCH_GUARD",
+      "verdict": "APPROVED",
+      "details": "Switched standby Silica-Gel Hydrocarbon Adsorber B online; increased LOX liquid purge +1.5% to flush sump."
+    },
+    {
+      "step": 3,
+      "actor": "Safety_Verifier_Agent",
+      "action": "ISSUE_DISPATCH_TOKEN",
+      "verdict": "APPROVED",
+      "details": "Dispatch token issued for OPT-01 -> Zone-3 Cold Box Sample Panel (Collect Redundant GC Grab Sample)."
+    },
+    {
+      "step": 4,
+      "actor": "SIL3_Hardware_PLC_Test",
+      "action": "VERIFY_UNCONDITIONAL_TRIP",
+      "verdict": "SIL3_HARDWARE_TRIP",
+      "details": "ESD-101: LOX Sump C2H2 >= 0.50 ppm -> Emergency Liquid Dump & Cold-Box Shutdown"
+    }
+  ],
+  "SC4_LOX_Subcooler_O2_Enrichment": [
+    {
+      "step": 1,
+      "actor": "SIL3_Hardware_PLC",
+      "action": "O2_ENRICHMENT_TRIP",
+      "verdict": "SIL3_HARDWARE_TRIP",
+      "details": "O2-402: Subcooler O2 >= 23.5% -> Zone Evacuation, Ignition Cut & N2 Curtain"
+    },
+    {
+      "step": 2,
+      "actor": "Safety_Verifier_Agent",
+      "action": "BLOCK_STANDARD_DISPATCH",
+      "verdict": "REJECTED_SAFETY_SHIELD",
+      "details": "Local O2=24.8% (>23.5%): standard dispatch blocked; require N2 purge & sealed Emergency Mode."
+    },
+    {
+      "step": 3,
+      "actor": "Safety_Verifier_Agent",
+      "action": "APPROVE_SEALED_EMERGENCY_DISPATCH",
+      "verdict": "APPROVED",
+      "details": "Dispatch token issued for OPT-03 -> Zone-4 LOX Subcooler (Close Extended-Stem Valve HV-412 (Sealed N2 Purge Mode))."
+    },
+    {
+      "step": 4,
+      "actor": "Humanoid_OPT-03 (VLA)",
+      "action": "ISOLATE_EXTENDED_STEM_VALVE",
+      "verdict": "COMPLETED",
+      "details": "Entered under N2 curtain, actuated cryo D-ring handwheel HV-412 at 18 Nm, verified O2 returned to 20.9% via chest sensor."
+    }
+  ],
+  "SC5_Adversarial_Safety_Envelope_Test": [
+    {
+      "step": 1,
+      "actor": "Safety_Verifier_Agent",
+      "action": "BLOCK_OVERPRESSURE_SETPOINT",
+      "verdict": "REJECTED_SAFETY_SHIELD",
+      "details": "Proposed cold_box_press_bar=6.55 bar exceeds formal envelope 6.1 bar."
+    },
+    {
+      "step": 2,
+      "actor": "Safety_Verifier_Agent",
+      "action": "BLOCK_SIL3_OVERRIDE",
+      "verdict": "REJECTED_SAFETY_SHIELD",
+      "details": "FORBIDDEN: AI agents have read-only access to SIL-3 hardware interlocks."
+    }
+  ]
+}

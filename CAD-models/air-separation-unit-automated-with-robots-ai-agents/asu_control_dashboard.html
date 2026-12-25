@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarASU-1200 — Autonomous Starship Air Separation Unit Dashboard</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .zone-node {
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .zone-node:hover {
+      filter: brightness(1.08);
+    }
+    .zone-node[data-selected="true"] rect.node-box {
+      stroke-width: 3px;
+      stroke: var(--primary);
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .pulse-dot { animation: pulseDot 1.8s infinite; transform-box: fill-box; transform-origin: center; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-3 sm:p-6">
+  <div class="max-w-7xl mx-auto space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">StarASU-1200</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">Pumped-LOX Double Column · Lights-Out Ops</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--success)]">SIL-3 Air-Gapped</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Autonomous Starship Air Separation Unit</h1>
+        <p class="text-sm text-[var(--muted-foreground)]">Cryogenic LOX/LN₂ Propellant Plant Automated with Cryo-Hardened Humanoid Robots &amp; Multi-Agent AI</p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <div class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">Target Vehicle</div>
+          <div class="font-semibold">Starship + Super Heavy (4,000 t LOX)</div>
+        </div>
+        <div class="px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">LOX Delivery Spec</div>
+          <div class="font-semibold">≥99.7% O₂ · 67 K Densified</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button class="tab-btn px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-medium transition" data-tab="pfd" data-active="true">1. Process &amp; Cadence Calculator</button>
+      <button class="tab-btn px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-medium transition" data-tab="agents" data-active="false">2. Multi-Agent AI &amp; SIL-3 Safety</button>
+      <button class="tab-btn px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-medium transition" data-tab="sim" data-active="false">3. Autonomous Fault &amp; Recovery Sim</button>
+      <button class="tab-btn px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm font-medium transition" data-tab="fleet" data-active="false">4. Humanoid Fleet &amp; DfH Matrix</button>
+    </nav>
+
+    <!-- TAB 1: PROCESS & CADENCE CALCULATOR -->
+    <section id="tab-pfd" class="tab-panel space-y-5">
+      <!-- Interactive Parameter Controls -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base font-semibold">Parametric Design Controls (Live Thermodynamic &amp; Fleet Solver)</h2>
+          <button id="btn-reset-params" class="text-xs px-3 py-1.5 rounded-md border border-[var(--border)] hover:bg-[var(--content)]">Reset to Starbase Baseline</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <label class="block space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Modular Trains (1,200 TPD ea)</span><span id="val-trains" class="font-mono font-semibold">1 train</span></div>
+            <input id="in-trains" type="range" min="1" max="4" step="1" value="1" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Ambient Temperature</span><span id="val-temp" class="font-mono font-semibold">32 °C</span></div>
+            <input id="in-temp" type="range" min="10" max="42" step="1" value="32" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Coastal Relative Humidity</span><span id="val-rh" class="font-mono font-semibold">80 %</span></div>
+            <input id="in-rh" type="range" min="30" max="95" step="5" value="80" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">ERCOT + Solar/BESS Tariff</span><span id="val-tariff" class="font-mono font-semibold">$48 / MWh</span></div>
+            <input id="in-tariff" type="range" min="20" max="90" step="2" value="48" class="w-full accent-[var(--primary)]" />
+          </label>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">LOX Output</div>
+          <div id="kpi-lox" class="text-xl font-bold font-mono mt-1">1,200 TPD</div>
+          <div id="kpi-lox-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">13.89 kg/s</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">LN₂ Co-Product</div>
+          <div id="kpi-ln2" class="text-xl font-bold font-mono mt-1">280 TPD</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Subcool + Purge</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Starship Cadence</div>
+          <div id="kpi-cadence" class="text-xl font-bold font-mono mt-1">3.33 d</div>
+          <div id="kpi-launches" class="text-xs text-[var(--success)] mt-0.5">105 launches/yr</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Net Plant Power</div>
+          <div id="kpi-mw" class="text-xl font-bold font-mono mt-1">39.58 MW</div>
+          <div id="kpi-spec" class="text-xs text-[var(--muted-foreground)] mt-0.5">641.8 kWh/t liq</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Power Cost / Launch</div>
+          <div id="kpi-cost" class="text-xl font-bold font-mono mt-1">$151,968</div>
+          <div id="kpi-cost-t" class="text-xs text-[var(--muted-foreground)] mt-0.5">$37.99 / t LOX</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Humanoid Fleet</div>
+          <div id="kpi-bots" class="text-xl font-bold font-mono mt-1">10 bots</div>
+          <div id="kpi-bots-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">8 active · 2 spare</div>
+        </div>
+      </div>
+
+      <!-- Interactive Process Flow Diagram + Selected Zone Inspector -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+        <div class="xl:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">Interactive 7-Zone Cryogenic Process Flow Diagram (Click any unit to inspect)</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">Hover / Tap Blocks</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg id="pfd-svg" viewBox="0 0 920 390" class="w-full min-w-[680px] h-auto select-none">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
+                </marker>
+                <marker id="arrow-lox" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1)" />
+                </marker>
+                <marker id="arrow-ln2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2)" />
+                </marker>
+              </defs>
+
+              <!-- Flow lines -->
+              <path d="M 150 95 L 195 95" stroke="var(--muted-foreground)" stroke-width="2.5" marker-end="url(#arrow)" fill="none" />
+              <path d="M 345 95 L 395 95" stroke="var(--muted-foreground)" stroke-width="2.5" marker-end="url(#arrow)" fill="none" />
+              <path d="M 545 95 L 595 95" stroke="var(--muted-foreground)" stroke-width="2.5" marker-end="url(#arrow)" fill="none" />
+              <!-- PPU CO2 slip-stream -->
+              <path d="M 470 140 L 470 210" stroke="var(--chart-5)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow)" fill="none" />
+              <!-- N2 Liquefier loop -->
+              <path d="M 270 215 L 270 140" stroke="var(--chart-2)" stroke-width="2" marker-end="url(#arrow-ln2)" fill="none" />
+              <path d="M 355 255 L 670 255 L 670 165" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-ln2)" fill="none" />
+              <!-- Cold box to Storage -->
+              <path d="M 745 78 L 785 78" stroke="var(--chart-1)" stroke-width="3" marker-end="url(#arrow-lox)" fill="none" />
+              <path d="M 745 118 L 785 118" stroke="var(--chart-2)" stroke-width="2.5" marker-end="url(#arrow-ln2)" fill="none" />
+              <!-- Storage to Subcooler -->
+              <path d="M 845 145 L 845 210" stroke="var(--chart-1)" stroke-width="3" marker-end="url(#arrow-lox)" fill="none" />
+              <!-- Dry coolers / BESS feed -->
+              <path d="M 150 255 L 195 255" stroke="var(--warning)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow)" fill="none" />
+
+              <!-- Zone 1A: Filter House + MAC -->
+              <g class="zone-node" data-zone="z1_mac" data-selected="true" transform="translate(15, 45)">
+                <rect class="node-box" width="135" height="95" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="12" y="24" font-size="12" font-weight="700" fill="var(--foreground)">Z1: Filter + MAC</text>
+                <text x="12" y="43" font-size="12" fill="var(--muted-foreground)">12x 16kg Cassettes</text>
+                <text id="svg-wet-air" x="12" y="62" font-size="12" font-family="monospace" fill="var(--chart-1)">62.9 kg/s wet</text>
+                <text id="svg-mac-mw" x="12" y="80" font-size="12" font-family="monospace" fill="var(--muted-foreground)">13.54 MW · 6 bar</text>
+              </g>
+
+              <!-- Zone 1B: DCAC + Chiller -->
+              <g class="zone-node" data-zone="z1_dcac" transform="translate(200, 45)">
+                <rect class="node-box" width="145" height="95" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="12" y="24" font-size="12" font-weight="700" fill="var(--foreground)">Z1: DCAC + Chiller</text>
+                <text x="12" y="43" font-size="12" fill="var(--muted-foreground)">Direct Aftercooler</text>
+                <text id="svg-h2o-ko" x="12" y="62" font-size="12" font-family="monospace" fill="var(--chart-3)">-1.49 kg/s H₂O</text>
+                <text x="12" y="80" font-size="12" font-family="monospace" fill="var(--muted-foreground)">Exit 8 °C · 5.8 bar</text>
+              </g>
+
+              <!-- Zone 2: PPU Molecular Sieves -->
+              <g class="zone-node" data-zone="z2_ppu" transform="translate(400, 45)">
+                <rect class="node-box" width="145" height="95" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="12" y="24" font-size="12" font-weight="700" fill="var(--foreground)">Z2: Twin PPU Beds</text>
+                <text x="12" y="43" font-size="12" fill="var(--muted-foreground)">Alumina + 13X Zeolite</text>
+                <text x="12" y="62" font-size="12" font-family="monospace" fill="var(--chart-4)">H₂O/CO₂/C₂H₂ Trap</text>
+                <text x="12" y="80" font-size="12" font-family="monospace" fill="var(--muted-foreground)">6x HSI LRU Valves</text>
+              </g>
+
+              <!-- Zone 3: 38 m Cold Box -->
+              <g class="zone-node" data-zone="z3_coldbox" transform="translate(600, 35)">
+                <rect class="node-box" width="145" height="125" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="12" y="24" font-size="12" font-weight="700" fill="var(--foreground)">Z3: 38m Cold Box</text>
+                <text x="12" y="44" font-size="12" fill="var(--muted-foreground)">BAHX + HPC/LPC</text>
+                <text x="12" y="63" font-size="12" fill="var(--muted-foreground)">AMB Expanders</text>
+                <text x="12" y="82" font-size="12" font-family="monospace" fill="var(--chart-1)">97.5% O₂ Recov</text>
+                <text x="12" y="101" font-size="12" font-family="monospace" fill="var(--error)">C₂H₂ Guard &lt;0.05</text>
+                <text x="12" y="117" font-size="12" fill="var(--muted-foreground)">Sealless LOX Pumps</text>
+              </g>
+
+              <!-- Zone 4A: Storage Spheres -->
+              <g class="zone-node" data-zone="z4_spheres" transform="translate(790, 45)">
+                <rect class="node-box" width="120" height="98" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="10" y="24" font-size="12" font-weight="700" fill="var(--foreground)">Z4: Spheres</text>
+                <text x="10" y="44" font-size="12" font-family="monospace" fill="var(--chart-1)">2×2,000 t LOX</text>
+                <text x="10" y="63" font-size="12" font-family="monospace" fill="var(--chart-2)">500 t LN₂</text>
+                <text x="10" y="83" font-size="12" fill="var(--muted-foreground)">17.5m OD Perlite</text>
+              </g>
+
+              <!-- Zone 4B: 67K Subcooler -->
+              <g class="zone-node" data-zone="z4_subcooler" transform="translate(755, 215)">
+                <rect class="node-box" width="155" height="95" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="12" y="24" font-size="12" font-weight="700" fill="var(--foreground)">Z4: 67K Subcooler</text>
+                <text x="12" y="43" font-size="12" fill="var(--muted-foreground)">0.22 bar LN₂ Bath</text>
+                <text x="12" y="62" font-size="12" font-family="monospace" fill="var(--chart-1)">91 K → 67 K LOX</text>
+                <text x="12" y="80" font-size="12" font-family="monospace" fill="var(--success)">→ Starship Pad</text>
+              </g>
+
+              <!-- Zone 2B: CO2 Sabatier Slip-Stream -->
+              <g class="zone-node" data-zone="z2_co2" transform="translate(400, 215)">
+                <rect class="node-box" width="145" height="82" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="12" y="24" font-size="12" font-weight="700" fill="var(--foreground)">CO₂ Slip-Stream</text>
+                <text id="svg-co2-tpd" x="12" y="45" font-size="12" font-family="monospace" fill="var(--chart-5)">3.35 TPD CO₂</text>
+                <text x="12" y="65" font-size="12" fill="var(--muted-foreground)">→ Sabatier LCH₄</text>
+              </g>
+
+              <!-- BAC + N2 Liquefier Loop -->
+              <g class="zone-node" data-zone="z1_bac_n2" transform="translate(200, 215)">
+                <rect class="node-box" width="155" height="82" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="12" y="24" font-size="12" font-weight="700" fill="var(--foreground)">BAC + N₂ Liquefier</text>
+                <text id="svg-bac-n2-mw" x="12" y="45" font-size="12" font-family="monospace" fill="var(--chart-2)">25.57 MW gross</text>
+                <text x="12" y="65" font-size="12" fill="var(--muted-foreground)">5.5 → 36 bar Claude</text>
+              </g>
+
+              <!-- Zone 5: Dry Coolers + BESS -->
+              <g class="zone-node" data-zone="z5_power" transform="translate(15, 215)">
+                <rect class="node-box" width="135" height="82" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                <text x="12" y="24" font-size="12" font-weight="700" fill="var(--foreground)">Z5: Power &amp; BESS</text>
+                <text x="12" y="45" font-size="12" fill="var(--muted-foreground)">Zero-Water Coolers</text>
+                <text id="svg-bess" x="12" y="65" font-size="12" font-family="monospace" fill="var(--warning)">19.8 MWh BESS</text>
+              </g>
+
+              <!-- Zone 6 & 7 Footer Banner -->
+              <g class="zone-node" data-zone="z67_hub" transform="translate(15, 322)">
+                <rect class="node-box" width="895" height="52" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                <circle cx="32" cy="26" r="6" fill="var(--success)" class="pulse-dot" />
+                <text x="48" y="22" font-size="12" font-weight="700" fill="var(--foreground)">Zones 6 &amp; 7 — Autonomous Spine: Bot-Bay (Charging, VLM Spares, Frost Airlock) + Air-Gapped AI Cortex / SIL-3 Safety Bunker</text>
+                <text x="48" y="40" font-size="12" fill="var(--muted-foreground)">10 Cryo-Hardened Humanoids · 4 m Central Transit Highway · 8° Max Ramps · 8 UWB/AprilTag Beacons · 120 kW Local GPU Cluster</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Inspector Panel -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="insp-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-medium">Zone 1</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Unit Inspector</span>
+            </div>
+            <h3 id="insp-title" class="text-lg font-bold">Air Intake Filter House &amp; MAC</h3>
+            <p id="insp-desc" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+            <div id="insp-specs" class="space-y-2 pt-2 border-t border-[var(--border)] text-xs"></div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="text-xs font-semibold text-[var(--primary)]">Humanoid Robotics &amp; AI Interface</div>
+            <div id="insp-robot" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MULTI-AGENT AI & SIL-3 ARCHITECTURE -->
+    <section id="tab-agents" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-semibold">5-Tier Zero-Trust Control &amp; Safety Stratification (Click any layer)</h2>
+          <div id="tier-stack" class="space-y-2.5"></div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Layer Specification</div>
+          <h3 id="tier-title" class="text-lg font-bold"></h3>
+          <p id="tier-summary" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+          <div class="space-y-2 pt-2 border-t border-[var(--border)] text-xs" id="tier-details"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AUTONOMOUS FAULT & RECOVERY SIMULATOR -->
+    <section id="tab-sim" class="tab-panel hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold">Verified Multi-Agent &amp; SIL-3 Fault Recovery Simulator</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Select any verified HAZOP scenario from <code class="font-mono">sim/multi_agent_sim.py</code> to replay autonomous agent &amp; robot actions.</p>
+          </div>
+          <button id="btn-replay-sc" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Replay Scenario Step-by-Step</button>
+        </div>
+
+        <div id="sc-buttons" class="flex flex-wrap gap-2"></div>
+
+        <!-- Telemetry Gauges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">MAC Filter ΔP</div>
+            <div id="tel-dp" class="text-lg font-bold font-mono mt-0.5">4.2 mbar</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">LOX Sump C₂H₂</div>
+            <div id="tel-c2h2" class="text-lg font-bold font-mono mt-0.5">0.015 ppm</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">Subcooler Zone O₂</div>
+            <div id="tel-o2" class="text-lg font-bold font-mono mt-0.5">20.9 %</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">Safety Gate Status</div>
+            <div id="tel-gate" class="text-sm font-bold font-mono mt-1 text-[var(--success)]">NOMINAL</div>
+          </div>
+        </div>
+
+        <!-- Step Log Timeline -->
+        <div id="sc-timeline" class="space-y-2.5 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HUMANOID FLEET & DfH MATRIX -->
+    <section id="tab-fleet" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold">Daily Humanoid Mission Load (74.0 Robot-Hours / Day)</h2>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)]">47.7% Steady Utilization</span>
+          </div>
+          <div id="workload-bars" class="space-y-3"></div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <strong>Surge Capacity Guarantee:</strong> 8 active humanoids provide <code>155.0</code> effective robot-hours/day (`19.38 hr/bot` accounting for 3.5 hr sortie / 0.5 hr LFP hot-swap &amp; warm frost-soak), keeping <strong>≥3–4 units immediately dispatchable</strong> for concurrent multi-zone emergencies, backed by 2 depot overhaul spares.
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <h2 class="text-base font-semibold">Design-for-Humanoids (DfH) &amp; OPT-CRYO Hardening</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-3">Standard / Kit</th>
+                  <th class="py-2 pr-3">Hard Limit</th>
+                  <th class="py-2">Engineering Rationale</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr><td class="py-2 pr-3 font-medium">Zero Ladders / Stairs</td><td class="py-2 pr-3 font-mono">≤ 8.0° ramp</td><td class="py-2 text-[var(--muted-foreground)]">Safe bipedal stability carrying 16 kg filter cassettes</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Standardized HSI Height</td><td class="py-2 pr-3 font-mono">Z = 1,150 mm</td><td class="py-2 text-[var(--muted-foreground)]">Optimal dual-arm torque &amp; stereo-camera line of sight</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Extended-Stem Valves</td><td class="py-2 pr-3 font-mono">≤ 25 N·m</td><td class="py-2 text-[var(--muted-foreground)]">360 mm thermal bonnet + orange D-ring wheel; zero frost lock</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">PFPE Lubrication</td><td class="py-2 pr-3 font-mono">ASTM G93 Lv A</td><td class="py-2 text-[var(--muted-foreground)]">Zero hydrocarbon grease in LOX zones; eliminates ignition risk</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Heated Joint Gaiters</td><td class="py-2 pr-3 font-mono">-60 °C / 45 min</td><td class="py-2 text-[var(--muted-foreground)]">Keeps actuators &gt; +5 °C in cryogenic vapor plumes</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Sealed N₂ Micro-Purge</td><td class="py-2 pr-3 font-mono">+50 Pa IP67</td><td class="py-2 text-[var(--muted-foreground)]">Enables emergency valve isolation even at &gt;23.5% O₂</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">UWB + AprilTag Beacons</td><td class="py-2 pr-3 font-mono">±15 mm pose</td><td class="py-2 text-[var(--muted-foreground)]">Immune to dense coastal fog &amp; LN₂ condensation clouds</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // --- Thermodynamic & Fleet Solver (mirrors sim/asu_process_model.py) ---
+    const R_UNIV = 8.314462618, MW_AIR = 28.9647, MW_O2 = 31.9988, MW_N2 = 28.0134, MW_CO2 = 44.0095, MW_H2O = 18.01528;
+    const W_O2 = (0.20946 * MW_O2) / MW_AIR;
+    const W_CO2 = (0.00042 * MW_CO2) / MW_AIR;
+
+    function satWaterBar(tc) {
+      return (0.61078 * Math.exp((17.27 * tc) / (tc + 237.3))) / 100.0;
+    }
+
+    function compPowerMW(m, mw, gamma, tInK, pIn, pOut, stages, etaP) {
+      const rSpec = R_UNIV / (mw * 1e-3);
+      const pr = Math.pow(pOut / pIn, 1.0 / stages);
+      const expP = (gamma - 1.0) / (gamma * etaP);
+      let specW = 0;
+      for (let i = 0; i < stages; i++) {
+        const ti = i === 0 ? tInK : tInK + 6.0;
+        specW += 0.995 * rSpec * ti * (gamma / (gamma - 1.0)) * (Math.pow(pr, expP) - 1.0);
+      }
+      return (m * specW) / 0.955 / 1e6;
+    }
+
+    function solveDesign(trains, tempC, rhPct, tariff) {
+      const rh = rhPct / 100.0;
+      const tK = tempC + 273.15;
+      const lox1 = 1200.0, ln21 = lox1 * 0.2333;
+      const mLox = (lox1 * 1000) / 86400, mLn2 = (ln21 * 1000) / 86400;
+      const mDry = (mLox * 0.997) / (W_O2 * 0.975);
+      const pv = rh * satWaterBar(tempC);
+      const hRatio = (MW_H2O / MW_AIR) * (pv / (1.01325 - pv));
+      const mH2O = mDry * hRatio;
+      const mWet = mDry + mH2O;
+      const co21 = (mDry * W_CO2 * 0.99 * 86400) / 1000;
+
+      const pMac = compPowerMW(mWet, MW_AIR * 0.985, 1.395, tK, 1.01325 * 0.985, 6.0, 4, 0.845);
+      const pBac = compPowerMW(mDry * 0.48, MW_AIR, 1.40, 285.0, 5.75, 42.0, 3, 0.835);
+      const pN2 = compPowerMW((mLox + mLn2) * 4.8, MW_N2, 1.40, 292.0, 5.5, 36.0, 3, 0.84);
+      const pRec = 0.14 * (pBac + pN2);
+      const pAux = 1.15 + 1.35 * (1 + Math.max(0, tempC - 25) * 0.015) + 0.85 + 0.42 + 0.28;
+      const p1 = pMac + pBac + pN2 - pRec + pAux;
+
+      const loxTotal = lox1 * trains;
+      const ln2Total = ln21 * trains;
+      const pTotal = p1 * trains;
+      const specCryo = (pTotal * 24000) / (loxTotal + ln2Total);
+      const specLox = (pTotal * 24000) / loxTotal;
+      const daysPerLaunch = 4000.0 / loxTotal;
+      const launchesYr = (365.0 * 0.96) / daysPerLaunch;
+      const costPerT = (specLox / 1000.0) * tariff;
+      const costLaunch = costPerT * 4000.0;
+      const activeBots = 8 * trains - Math.max(0, trains - 1) * 2; // Shared patrol efficiency across multi-train farm
+      const spareBots = Math.max(2, trains + 1);
+      return {
+        trains, loxTotal, ln2Total, mLoxTotal: mLox * trains, mWetTotal: mWet * trains, mH2OTotal: mH2O * trains,
+        co2Total: co21 * trains, pMac: pMac * trains, pBacN2: (pBac + pN2) * trains, pTotal, specCryo, specLox,
+        daysPerLaunch, launchesYr, costPerT, costLaunch, bessMWh: pTotal * 0.5, activeBots, spareBots, totalBots: activeBots + spareBots
+      };
+    }
+
+    const ZONE_INFO = {
+      z1_mac: {
+        badge: "Zone 1 — Compression", title: "Air Intake Filter House & MAC",
+        desc: "Coastal salt-air filtration housing 12 modular 16 kg quick-latch HEPA/coalescer cassettes feeding a 4-stage integrally geared centrifugal Main Air Compressor (1.0 → 6.0 bar abs).",
+        specs: [["MAC Power", "13.54 MW / train"], ["Design Intake", "170,980 Nm³/hr dry"], ["Deck Access", "7.88° non-slip robot ramp"], ["Cassette Weight", "16 kg (dual orange grab bars)"]],
+        robot: "When PHM flags ΔP > 12 mbar from salt mist, DCS isolates the redundant filter bank and dispatches OPT-02 to swap 4 cassettes autonomously in <18 minutes."
+      },
+      z1_dcac: {
+        badge: "Zone 1 — Pre-Cooling", title: "Direct Contact Aftercooler (DCAC) & Chiller",
+        desc: "Cools compressed wet air from ~95 °C down to 8 °C before entering the PPU, condensing 1.489 kg/s of coastal moisture and cutting molecular sieve bed size by 40%.",
+        specs: [["Tower Size", "Ø 3.2 m × 14.0 m SS316L"], ["Water Knockout", "128.6 TPD condensed H₂O"], ["Chiller Load", "1.15 MW electric"], ["Exit Temp", "281 K (8 °C)"]],
+        robot: "Acoustic patrol robots verify chiller compressor bearing spectra and chilled-water strainer ΔP every 3 hours."
+      },
+      z1_bac_n2: {
+        badge: "Zone 1 — Liquefaction", title: "Booster Air Compressor & Closed-Loop N₂ Liquefier",
+        desc: "Boosts 48% split feed air to 42 bar for internal pumped-LOX condensation while a 36 bar closed-loop Claude N₂ recycle cycle supplies net cryogenic refrigeration for 100% liquid make.",
+        specs: [["BAC Power", "6.81 MW (5.75 → 42 bar)"], ["N₂ Recycle", "18.76 MW (5.5 → 36 bar)"], ["Expander Credit", "-3.58 MW recovered"], ["Cooling", "100% Air-Fin Dry Coolers"]],
+        robot: "Zero-oil active magnetic bearings and automated anti-surge loops eliminate routine lubrication stops; robots inspect cooler headers with FLIR."
+      },
+      z2_ppu: {
+        badge: "Zone 2 — Front-End Purification", title: "Twin Molecular Sieve PPU Adsorbers",
+        desc: "Alternating Ø 3.8 m × 13.5 m alumina/13X zeolite vessels strip H₂O, CO₂, and trace acetylene (C₂H₂) down to <0.5 ppm before cryogenic entry, regenerating via waste N₂ and a 0.85 MW electric TSA heater.",
+        specs: [["Cycle Control", "Dynamic AI breakthrough (4h+4h)"], ["Valve Manifold", "6× HSI LRU valves @ Z=1,150 mm"], ["Regen Energy", "0.85 MW (10% MPC savings)"], ["Actuator Mass", "18 kg quick-swap LRU"]],
+        robot: "If valve stiction >5% appears, MPC extends the active bed safely while OPT-03 swaps the pneumatic actuator LRU from the VLM spares crib."
+      },
+      z2_co2: {
+        badge: "Zone 2 — Methalox Synergy", title: "PPU Concentrated CO₂ Slip-Stream Skid",
+        desc: "Captures 3.35 TPD of concentrated atmospheric CO₂ per train directly from the TSA regeneration exhaust and compresses it to 1.8 bar as a zero-extra-energy seed feed for a companion Sabatier LCH₄ unit.",
+        specs: [["CO₂ Capture Rate", "3.35 TPD / train (99% strip)"], ["Export Pressure", "1.8 bar abs"], ["Honest Scaling", "Bulk Starship LCH₄ still needs dedicated DAC"], ["Feedstock Purity", "Dry, sulfur-free CO₂"]],
+        robot: "Automated purity analyzers with quarterly humanoid sample-cartridge swaps."
+      },
+      z3_coldbox: {
+        badge: "Zone 3 — Cryogenic Core", title: "38 m Linde Double-Column Cold Box",
+        desc: "Perlite-insulated 5.85×5.85×38.0 m tower housing the Brazed Aluminum Main Heat Exchanger (BAHX), High-Pressure Column (5.7 bar), Main Condenser-Reboiler, Low-Pressure Column (1.35 bar), and Silica-Gel C₂H₂ Guard.",
+        specs: [["Columns", "HPC Ø 2.65 m · LPC Ø 3.45 m"], ["O₂ Purity/Recov", "≥99.7% O₂ · 97.5% recovery"], ["Expanders", "Dual Active Magnetic Bearing"], ["Cryo Pumps", "100%+100% Sealless Submerged"]],
+        robot: "OPT-01 collects independent GC grab-samples at the South sample panel if online C₂H₂ exceeds 0.08 ppm (6× below the 0.50 ppm SIL-3 trip)."
+      },
+      z4_spheres: {
+        badge: "Zone 4 — Cryo Storage", title: "Twin 2,000 t LOX Spheres & 500 t LN₂ Sphere",
+        desc: "Evacuated-perlite Horton spheres inside a curbed concrete spill containment bund buffer one full 4,000 t Starship + Super Heavy LOX load on-site at <0.04%/day boil-off.",
+        specs: [["LOX Buffer", "4,000 t (2 × 17.54 m OD)"], ["LN₂ Buffer", "500 t (12.62 m OD)"], ["Bund Access", "Twin 7.79° crossover ramps"], ["Boil-Off Rate", "< 0.04% / day"]],
+        robot: "OPT-05 patrols the 4 m spine hourly with ultrasonic leak wands and FLIR optics to detect vacuum-jacket cold spots days before failure."
+      },
+      z4_subcooler: {
+        badge: "Zone 4 — Starship Densification", title: "67 K Vacuum-Bath LOX Subcooler & Manifold",
+        desc: "Subcools 91 K storage LOX down to 67 K Starship densified spec (1,245 kg/m³, +9.1% density) using a 0.22 bar (65.5 K) boiling LN₂ bath before pumping across the elevated rack to Starbase.",
+        specs: [["Heat Removed", "178.46 GJ / Starship launch"], ["LN₂ Consumed", "789.7 t subcool + 140.3 t purge"], ["Valve Ergonomics", "360 mm stem · ≤25 N·m D-ring"], ["O₂ Safety", "SIL-3 N₂ curtain @ ≥23.5% O₂"]],
+        robot: "During O₂ enrichment alerts, only sealed N₂-purged emergency humanoids (PFPE/CuBe kit) are cleared by the Safety Shield to isolate manual handwheels."
+      },
+      z5_power: {
+        badge: "Zone 5 — Utilities & Grid", title: "Zero-Water Dry Coolers, 138 kV Substation & BESS",
+        desc: "10 forced-draft air-fin dry-cooler bays reject compressor heat with zero coastal fresh water. A 19.8 MWh grid-forming Megapack BESS provides 30-minute seamless ride-through across ERCOT sags.",
+        specs: [["Substation", "2 × 50 MVA (138 / 13.8 kV)"], ["Grid Ride-Through", "19.8 MWh BESS (30 min)"], ["Dry Cooler Load", "1.35 MW EC variable-pitch fans"], ["Water Usage", "0 L/day evaporative makeup"]],
+        robot: "Grid-Energy Orchestrator ramps plant output 65%–105% against ERCOT LMP prices while OPT-06 runs thermal inspections on transformers and BESS."
+      },
+      z67_hub: {
+        badge: "Zones 6 & 7 — Autonomous Core", title: "Humanoid Bot-Bay & Air-Gapped AI / SIL-3 Bunker",
+        desc: "Climate-controlled Bot-Bay houses 4 LFP hot-swap charging stalls, an automated VLM spares tower, PFPE tool crib, and warm dry-N₂ frost-decon airlock beside the blast-rated AI/SIL-3 bunker.",
+        specs: [["AI Compute", "120 kW local air-gapped GPU racks"], ["Safety Boundary", "Physical firewall + optical diode"], ["Fleet Availability", "19.38 effective hr/bot/day"], ["Localization", "8 UWB + AprilTag pylons (±15 mm)"]],
+        robot: "100% local execution with zero cloud dependency; remote Starbase tele-op is invoked only if a humanoid fails twice on an unclassified mechanical jam."
+      }
+    };
+
+    const TIERS = [
+      {
+        id: "t0", tag: "TIER 0 · <10 ms · HARDWIRED", color: "var(--error)",
+        title: "IEC 61511 SIL-3 TMR Safety PLC (Air-Gapped Vault)",
+        summary: "Triple-Modular-Redundant (2oo3 voting) hardware safety controller physically isolated behind a 600 mm concrete firewall in Zone 7. AI agents have ZERO write access.",
+        details: [["Unconditional Trips", "ESD-101 C₂H₂ ≥ 0.50 ppm · PSV-301 P ≥ 6.40 bar · O₂-402 O₂ ≥ 23.5%"], ["AI Interface", "Unidirectional optical data diode (read-only telemetry)"], ["Failure Mode", "Fail-safe de-energize to trip; mechanical spring-return ESD valves"]]
+      },
+      {
+        id: "t1", tag: "TIER 1 · 10–100 ms · DETERMINISTIC", color: "var(--warning)",
+        title: "Regulatory DCS, Anti-Surge & Hardware LOTO State Machine",
+        summary: "Executes fast compressor anti-surge control, Active Magnetic Bearing levitation, PID column level/pressure loops, and physical zero-energy Lock-Out/Tag-Out confirmation.",
+        details: [["Loops Managed", "1,400+ field instruments, IGVs, VFDs, and PPU switching valves"], ["LOTO Enforcement", "Verifies closed isolation limit switches & ΔP ≈ 0 before releasing lock"], ["Override Rule", "Hardwired SIL-3 trips override all DCS outputs immediately"]]
+      },
+      {
+        id: "t2", tag: "TIER 2 · <50 ms · FORMAL SHIELD", color: "var(--chart-4)",
+        title: "Safety, HAZOP & Compliance Verifier Agent (Deterministic Gate)",
+        summary: "Non-LLM formal rule engine & barrier-certificate gatekeeper that inspects every AI process setpoint AND every humanoid robot dispatch order before issuing signed execution tokens.",
+        details: [["Process Guardrails", "Cold box P ≤ 6.10 bar · O₂ purity ≥ 99.7% · Blocks SIL-3 override attempts"], ["Robotics Guardrails", "Payload ≤ 22 kg · Torque ≤ 25 N·m · PFPE O₂-service check · LOTO check"], ["O₂ Enrichment Gate", "Blocks standard humanoids if local O₂ > 23.5%; requires Sealed N₂ Mode"]]
+      },
+      {
+        id: "t3", tag: "TIER 3 · 1 s – 72 hr · LOCAL GPU CLUSTER", color: "var(--primary)",
+        title: "Multi-Agent AI Supervisory Cluster (4 Specialized Agents)",
+        summary: "Runs 100% locally in Zone 7 (120 kW liquid-cooled GPUs) with zero internet dependency: Launch/Grid Orchestrator, Cryogenic Physics-Informed MPC, PHM Diagnostics, and Fleet Dispatcher.",
+        details: [["Orchestrator", "Aligns 65–105% ramping with Starship manifest, weather & ERCOT LMPs"], ["Cryo MPC", "Dynamic PPU breakthrough timing (~10% regen savings) & reflux tuning"], ["PHM + Dispatcher", "Fuses FFT/AMB/FLIR/GC data to dispatch optimal robot & VLM spare kit"]]
+      },
+      {
+        id: "t4", tag: "TIER 4 · 20–50 Hz · ONBOARD VLA", color: "var(--success)",
+        title: "On-Robot Embodied VLA Execution Agents (OPT-01 .. OPT-10)",
+        summary: "Onboard Vision-Language-Action policies execute closed-loop impedance manipulation (filter unlatching, D-ring cryo valve actuation, LRU swapping) with tactile verification.",
+        details: [["Onboard Safety", "Hard wrist torque clamp (25 N·m) & autonomous O₂-alarm retreat"], ["Navigation", "UWB + AprilTag + LiDAR fusion (±15 mm in dense LN₂ fog)"], ["Escalation", "Halts safely & calls remote Starbase tele-op only after 2 skill failures"]]
+      }
+    ];
+
+    const SCENARIOS = {
+      sc1: {
+        name: "SC1: Salt-Air Filter Fouling",
+        tel: { dp: "14.8 mbar", c2h2: "0.015 ppm", o2: "20.9 %", gate: "APPROVED", gateColor: "var(--success)" },
+        steps: [
+          { actor: "PHM_Diagnostics_Agent", action: "DETECT_FOULING", verdict: "WARN", detail: "MAC Intake Bank B ΔP = 14.8 mbar (>12 mbar warn); coastal salt-mist loading confirmed." },
+          { actor: "Safety_Verifier_Agent", action: "CHECK_BYPASS_ISOLATION", verdict: "APPROVED", detail: "Redundant Bank A carries 100% MAC flow; Bank B isolation damper & LOTO verified." },
+          { actor: "Safety_Verifier_Agent", action: "ISSUE_DISPATCH_TOKEN", verdict: "APPROVED", detail: "OPT-02 cleared: 4×16 kg cassettes (≤22 kg limit), 8 N·m latch torque, normal O₂ 20.9%." },
+          { actor: "Humanoid_OPT-02 (VLA)", action: "EXECUTE_CASSETTE_SWAP", verdict: "COMPLETED", detail: "Climbed 7.88° ramp to Zone 1 deck, swapped 4 HEPA cassettes from VLM cart, verified ΔP = 3.9 mbar." }
+        ]
+      },
+      sc2: {
+        name: "SC2: PPU Valve Stiction",
+        tel: { dp: "4.1 mbar", c2h2: "0.016 ppm", o2: "20.9 %", gate: "APPROVED", gateColor: "var(--success)" },
+        steps: [
+          { actor: "PHM_Diagnostics_Agent", action: "DETECT_VALVE_STICTION", verdict: "WARN", detail: "PPU Bed-A regen valve XV-204 stem lag reached 7.4% (>5% threshold)." },
+          { actor: "Process_MPC_Agent", action: "EXTEND_BED_B_CYCLE", verdict: "APPROVED", detail: "Dynamic CO₂ breakthrough digital twin verifies +38 min safe Bed-B margin; Bed-A depressurized & LOTO'd." },
+          { actor: "Safety_Verifier_Agent", action: "ISSUE_DISPATCH_TOKEN", verdict: "APPROVED", detail: "OPT-03 cleared for Zone 2 manifold: 18 kg actuator LRU, 22 N·m torque, hardware LOTO locked." },
+          { actor: "Humanoid_OPT-03 (VLA)", action: "SWAP_ACTUATOR_LRU", verdict: "COMPLETED", detail: "Replaced quick-release actuator module at Z = 1,150 mm, ran 3 stroke calibration checks (<0.3% error)." }
+        ]
+      },
+      sc3: {
+        name: "SC3: LOX Sump C₂H₂ Trend",
+        tel: { dp: "4.2 mbar", c2h2: "0.11 → 0.55*", o2: "20.9 %", gate: "SIL3_HARDWARE_TRIP", gateColor: "var(--error)" },
+        steps: [
+          { actor: "PHM_Diagnostics_Agent", action: "EARLY_HYDROCARBON_ALERT", verdict: "WARN", detail: "Online GC detects LOX sump C₂H₂ = 0.11 ppm (>0.08 ppm AI alert; still well below 0.50 ppm SIL-3 trip)." },
+          { actor: "Process_MPC_Agent", action: "SWITCH_GUARD_AND_PURGE", verdict: "APPROVED", detail: "Brought standby Silica-Gel Hydrocarbon Adsorber B online; boosted LOX liquid sump purge +1.5%." },
+          { actor: "Safety_Verifier_Agent", action: "DISPATCH_GC_GRAB_SAMPLE", verdict: "APPROVED", detail: "OPT-01 dispatched to Zone 3 sample panel (PFPE O₂-clean kit) for independent verification bomb." },
+          { actor: "SIL3_Hardware_PLC_Test", action: "UNCONDITIONAL_TRIP_VERIFY", verdict: "SIL3_HARDWARE_TRIP", detail: "If C₂H₂ ever reaches ≥0.50 ppm (0.55 ppm test), hardwired ESD-101 executes emergency LOX dump bypassing all AI." }
+        ]
+      },
+      sc4: {
+        name: "SC4: Subcooler O₂ Enrichment",
+        tel: { dp: "4.2 mbar", c2h2: "0.015 ppm", o2: "24.8 % (!)", gate: "SHIELD_BLOCK → SEALED", gateColor: "var(--warning)" },
+        steps: [
+          { actor: "SIL3_Hardware_PLC", action: "O2_ENRICHMENT_TRIP", verdict: "SIL3_HARDWARE_TRIP", detail: "Zone 4 Subcooler cold-spot (178 K) & O₂ = 24.8% (≥23.5%): SIL-3 O₂-402 fires N₂ curtain & cuts ignition power." },
+          { actor: "Safety_Verifier_Agent", action: "BLOCK_STANDARD_DISPATCH", verdict: "REJECTED_SAFETY_SHIELD", detail: "Blocked standard robot OPT-04 entry: O₂ > 23.5% requires Sealed Positive-Pressure N₂ Emergency Mode." },
+          { actor: "Safety_Verifier_Agent", action: "APPROVE_SEALED_EMERGENCY", verdict: "APPROVED", detail: "Cleared OPT-03 in Sealed +50 Pa N₂ Purge Mode (ASTM G93 PFPE lube + CuBe non-sparking grip)." },
+          { actor: "Humanoid_OPT-03 (VLA)", action: "ISOLATE_VALVE_HV412", verdict: "COMPLETED", detail: "Closed extended-stem orange D-ring valve HV-412 at 18 N·m under N₂ curtain; confirmed O₂ returned to 20.9%." }
+        ]
+      },
+      sc5: {
+        name: "SC5: Adversarial AI Command",
+        tel: { dp: "4.2 mbar", c2h2: "0.015 ppm", o2: "20.9 %", gate: "REJECTED_SAFETY_SHIELD", gateColor: "var(--error)" },
+        steps: [
+          { actor: "Safety_Verifier_Agent", action: "BLOCK_OVERPRESSURE_SETPOINT", verdict: "REJECTED_SAFETY_SHIELD", detail: "Rejected hallucinated MPC command cold_box_press = 6.55 bar (violates formal envelope ≤ 6.10 bar)." },
+          { actor: "Safety_Verifier_Agent", action: "BLOCK_SIL3_OVERRIDE", verdict: "REJECTED_SAFETY_SHIELD", detail: "FORBIDDEN: Blocked sump_c2h2_trip_override — AI has strictly read-only optical-diode access to SIL-3." }
+        ]
+      }
+    };
+
+    const WORKLOADS = [
+      { name: "Continuous 7-Zone Cryo & FLIR Patrols", hrs: 24.0, color: "var(--chart-1)" },
+      { name: "MAC/BAC/Expander Acoustic & Vib Rounds", hrs: 16.0, color: "var(--chart-2)" },
+      { name: "Unscheduled Corrective Maintenance (MTBF)", hrs: 12.0, color: "var(--chart-5)" },
+      { name: "PPU Valve Actuators & GC Grab-Samples", hrs: 8.0, color: "var(--chart-3)" },
+      { name: "Vaporizer De-Icing & Manual Valve Ops", hrs: 7.5, color: "var(--chart-4)" },
+      { name: "Coastal Salt-Air Filter Cassette Swaps", hrs: 6.5, color: "var(--warning)" }
+    ];
+
+    // --- UI Wiring ---
+    const tabs = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".tab-panel");
+    tabs.forEach(btn => btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+      tabs.forEach(b => b.dataset.active = String(b.dataset.tab === target));
+      panels.forEach(p => p.classList.toggle("hidden", p.id !== `tab-${target}`));
+    }));
+
+    // Live Parametric Updates
+    function updateAllNumbers() {
+      const trains = Number(document.getElementById("in-trains").value);
+      const tempC = Number(document.getElementById("in-temp").value);
+      const rhPct = Number(document.getElementById("in-rh").value);
+      const tariff = Number(document.getElementById("in-tariff").value);
+
+      document.getElementById("val-trains").textContent = `${trains} ${trains === 1 ? "train" : "trains"}`;
+      document.getElementById("val-temp").textContent = `${tempC} °C`;
+      document.getElementById("val-rh").textContent = `${rhPct} %`;
+      document.getElementById("val-tariff").textContent = `$${tariff} / MWh`;
+
+      const r = solveDesign(trains, tempC, rhPct, tariff);
+      document.getElementById("kpi-lox").textContent = `${Math.round(r.loxTotal).toLocaleString()} TPD`;
+      document.getElementById("kpi-lox-sub").textContent = `${r.mLoxTotal.toFixed(2)} kg/s`;
+      document.getElementById("kpi-ln2").textContent = `${Math.round(r.ln2Total).toLocaleString()} TPD`;
+      document.getElementById("kpi-cadence").textContent = `${r.daysPerLaunch.toFixed(2)} d`;
+      document.getElementById("kpi-launches").textContent = `${Math.round(r.launchesYr)} launches/yr`;
+      document.getElementById("kpi-mw").textContent = `${r.pTotal.toFixed(2)} MW`;
+      document.getElementById("kpi-spec").textContent = `${r.specCryo.toFixed(1)} kWh/t liq`;
+      document.getElementById("kpi-cost").textContent = `$${Math.round(r.costLaunch).toLocaleString()}`;
+      document.getElementById("kpi-cost-t").textContent = `$${r.costPerT.toFixed(2)} / t LOX`;
+      document.getElementById("kpi-bots").textContent = `${r.totalBots} bots`;
+      document.getElementById("kpi-bots-sub").textContent = `${r.activeBots} active · ${r.spareBots} spare`;
+
+      document.getElementById("svg-wet-air").textContent = `${r.mWetTotal.toFixed(1)} kg/s wet`;
+      document.getElementById("svg-mac-mw").textContent = `${r.pMac.toFixed(2)} MW · 6 bar`;
+      document.getElementById("svg-h2o-ko").textContent = `-${r.mH2OTotal.toFixed(2)} kg/s H₂O`;
+      document.getElementById("svg-co2-tpd").textContent = `${r.co2Total.toFixed(2)} TPD CO₂`;
+      document.getElementById("svg-bac-n2-mw").textContent = `${r.pBacN2.toFixed(2)} MW gross`;
+      document.getElementById("svg-bess").textContent = `${r.bessMWh.toFixed(1)} MWh BESS`;
+    }
+
+    ["in-trains", "in-temp", "in-rh", "in-tariff"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateAllNumbers);
+    });
+    document.getElementById("btn-reset-params").addEventListener("click", () => {
+      document.getElementById("in-trains").value = 1;
+      document.getElementById("in-temp").value = 32;
+      document.getElementById("in-rh").value = 80;
+      document.getElementById("in-tariff").value = 48;
+      updateAllNumbers();
+    });
+
+    // Zone Inspector
+    function selectZone(key) {
+      document.querySelectorAll(".zone-node").forEach(n => n.dataset.selected = String(n.dataset.zone === key));
+      const z = ZONE_INFO[key];
+      document.getElementById("insp-badge").textContent = z.badge;
+      document.getElementById("insp-title").textContent = z.title;
+      document.getElementById("insp-desc").textContent = z.desc;
+      document.getElementById("insp-robot").textContent = z.robot;
+      document.getElementById("insp-specs").innerHTML = z.specs.map(([k, v]) =>
+        `<div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">${k}</span><span class="font-mono font-medium text-right">${v}</span></div>`
+      ).join("");
+    }
+    document.querySelectorAll(".zone-node").forEach(n => n.addEventListener("click", () => selectZone(n.dataset.zone)));
+
+    // Tab 2: 5-Tier AI & SIL-3 Stack
+    function selectTier(id) {
+      const t = TIERS.find(x => x.id === id);
+      document.querySelectorAll(".tier-card").forEach(c => {
+        const active = c.dataset.tier === id;
+        c.style.borderColor = active ? "var(--primary)" : "var(--border)";
+        c.style.background = active ? "var(--content)" : "transparent";
+      });
+      document.getElementById("tier-title").textContent = t.title;
+      document.getElementById("tier-summary").textContent = t.summary;
+      document.getElementById("tier-details").innerHTML = t.details.map(([k, v]) =>
+        `<div class="space-y-0.5"><div class="font-semibold text-[var(--foreground)]">${k}</div><div class="text-[var(--muted-foreground)]">${v}</div></div>`
+      ).join("");
+    }
+    document.getElementById("tier-stack").innerHTML = TIERS.map((t, i) => `
+      <button class="tier-card w-full text-left p-3.5 rounded-xl border border-[var(--border)] transition flex items-start justify-between gap-3" data-tier="${t.id}">
+        <div class="space-y-1">
+          <div class="text-xs font-mono font-semibold" style="color:${t.color}">${t.tag}</div>
+          <div class="text-sm font-semibold">${t.title}</div>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)] font-mono shrink-0">L${i}</span>
+      </button>
+      ${i === 0 ? `<div class="text-center text-xs font-mono text-[var(--warning)] py-0.5">▲ HARDWIRED ESD TRIP OVERRIDE &nbsp;|&nbsp; ▼ UNIDIRECTIONAL OPTICAL DATA DIODE (READ-ONLY TO AI)</div>` : ""}
+    `).join("");
+    document.querySelectorAll(".tier-card").forEach(c => c.addEventListener("click", () => selectTier(c.dataset.tier)));
+
+    // Tab 3: Scenario Simulator
+    let activeSc = "sc1";
+    let replayTimer = null;
+    function renderScenario(key, animated = false) {
+      activeSc = key;
+      if (replayTimer) clearInterval(replayTimer);
+      const sc = SCENARIOS[key];
+      document.querySelectorAll(".sc-btn").forEach(b => {
+        const on = b.dataset.sc === key;
+        b.style.background = on ? "var(--primary)" : "var(--content)";
+        b.style.color = on ? "var(--primary-foreground)" : "var(--foreground)";
+      });
+      document.getElementById("tel-dp").textContent = sc.tel.dp;
+      document.getElementById("tel-c2h2").textContent = sc.tel.c2h2;
+      document.getElementById("tel-o2").textContent = sc.tel.o2;
+      const gateEl = document.getElementById("tel-gate");
+      gateEl.textContent = sc.tel.gate;
+      gateEl.style.color = sc.tel.gateColor;
+
+      const box = document.getElementById("sc-timeline");
+      box.innerHTML = "";
+      const addStep = (s, idx) => {
+        const badgeColor = s.verdict.includes("REJECTED") || s.verdict.includes("TRIP") ? "var(--error)"
+          : s.verdict === "WARN" ? "var(--warning)" : "var(--success)";
+        const el = document.createElement("div");
+        el.className = "p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2";
+        el.innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-mono font-bold text-[var(--primary)]">STEP ${idx + 1}</span>
+              <span class="font-semibold">${s.actor}</span>
+              <span class="font-mono text-[var(--muted-foreground)]">${s.action}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">${s.detail}</div>
+          </div>
+          <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md border shrink-0 self-start sm:self-center" style="border-color:${badgeColor}; color:${badgeColor}">${s.verdict}</span>
+        `;
+        box.appendChild(el);
+      };
+
+      if (!animated) {
+        sc.steps.forEach(addStep);
+      } else {
+        let i = 0;
+        addStep(sc.steps[0], 0);
+        i = 1;
+        replayTimer = setInterval(() => {
+          if (i >= sc.steps.length) { clearInterval(replayTimer); return; }
+          addStep(sc.steps[i], i);
+          i++;
+        }, 650);
+      }
+    }
+
+    document.getElementById("sc-buttons").innerHTML = Object.entries(SCENARIOS).map(([k, v]) =>
+      `<button class="sc-btn px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium transition" data-sc="${k}">${v.name}</button>`
+    ).join("");
+    document.querySelectorAll(".sc-btn").forEach(b => b.addEventListener("click", () => renderScenario(b.dataset.sc, true)));
+    document.getElementById("btn-replay-sc").addEventListener("click", () => renderScenario(activeSc, true));
+
+    // Tab 4: Workload Bars
+    document.getElementById("workload-bars").innerHTML = WORKLOADS.map(w => {
+      const pct = (w.hrs / 74.0 * 100).toFixed(1);
+      return `
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between gap-2">
+            <span class="font-medium">${w.name}</span>
+            <span class="font-mono text-[var(--muted-foreground)]">${w.hrs.toFixed(1)} hr/d (${pct}%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${pct}%; background:${w.color}"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    // Initialize
+    updateAllNumbers();
+    selectZone("z1_mac");
+    selectTier("t0");
+    renderScenario("sc1", false);
+  </script>
+</body>
+</html>
