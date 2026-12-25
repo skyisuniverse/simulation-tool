@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starbase Autonomous — STAR-OS Interactive Architecture Explorer</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .zone-pill[aria-pressed="true"] {
+      border-color: var(--primary);
+      background-color: var(--content);
+    }
+    .sim-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    canvas {
+      display: block;
+      touch-action: manipulation;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--primary)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)] live-dot"></span>
+            PROJECT STAR-OS • ZERO-HUMAN STEADY STATE
+          </span>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">BOCA CHICA NEXT-GEN SPEC v1.0</span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+          Starbase Autonomous — Architecture & Operations Explorer
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
+          Interactive systems model of a fully automated SpaceX Starbase operated by 1,240 Astro-Optimus humanoid robots, heavy fixed automation, a 5-tier AI agent control plane, and air-gapped SIL-4 safety interlocks.
+        </p>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Target Cadence</div>
+          <div id="kpi-cadence" class="text-sm sm:text-base font-mono font-bold tabular-nums text-[var(--foreground)]">1,000/yr</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Humanoid Fleet</div>
+          <div id="kpi-fleet" class="text-sm sm:text-base font-mono font-bold tabular-nums text-[var(--foreground)]">1,240 units</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Booster Turn</div>
+          <div class="text-sm sm:text-base font-mono font-bold tabular-nums text-[var(--success)]">&lt; 4.0 hrs</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">On-Site Humans</div>
+          <div class="text-sm sm:text-base font-mono font-bold tabular-nums text-[var(--primary)]">0 routine</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist" aria-label="Architecture Views">
+      <button type="button" role="tab" aria-selected="true" data-tab="masterplan"
+        class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+        1. Spatial Masterplan
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="agents"
+        class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+        2. 5-Tier AI Control &amp; Fault Sim
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="calculator"
+        class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+        3. Cadence, Fleet &amp; Power Model
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="playbooks"
+        class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+        4. Turnaround Playbooks
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: SPATIAL MASTERPLAN                                 -->
+    <!-- ========================================================= -->
+    <section id="panel-masterplan" class="space-y-4">
+      <!-- Mode Toolbar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wide">Operational Mode:</span>
+          <button type="button" data-mode="nominal" aria-pressed="true"
+            class="sim-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+            24/7 Nominal Ops
+          </button>
+          <button type="button" data-mode="launch" aria-pressed="false"
+            class="sim-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+            T-15m Pad Vault Evac &amp; Fast-Load
+          </button>
+          <button type="button" data-mode="catch" aria-pressed="false"
+            class="sim-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+            T+03m Post-Catch Rapid Turnaround
+          </button>
+        </div>
+        <div id="mode-status-badge" class="text-xs font-mono px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-[var(--success)]">
+          STATE: STEADY_PRODUCTION • ALL 6 ZONES ACTIVE
+        </div>
+      </div>
+
+      <!-- Map + Inspector Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Blueprint Canvas -->
+        <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+            <span class="font-semibold text-[var(--foreground)]">Interactive 6-Zone Coastal Topology (Click any zone to inspect)</span>
+            <span class="font-mono">Scale: ~3.8 km East–West Axis</span>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-lg border border-[var(--card-border)] bg-[var(--content)]">
+            <canvas id="masterplan-canvas" width="900" height="470" class="w-full min-w-[540px] h-auto cursor-pointer"></canvas>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--muted-foreground)] pt-1">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-1)"></span> Active Humanoid Squads
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm" style="background: var(--chart-2)"></span> Autonomous SPMT Booster Transport
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-3)"></span> Subcooled Cryo Transfer Lines
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--warning)"></span> Subterranean Pad Vault / Utilidor
+            </span>
+          </div>
+
+          <!-- Mobile / Quick Zone Selector Strip -->
+          <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pt-1" id="zone-pills"></div>
+        </div>
+
+        <!-- Zone Inspector Card -->
+        <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+            <div>
+              <span id="insp-id" class="text-xs font-mono font-bold text-[var(--primary)]">ZONE Z5</span>
+              <h2 id="insp-name" class="text-base font-bold text-[var(--foreground)]">Orbital Launch Complex (OLM-A &amp; OLM-B)</h2>
+            </div>
+            <span id="insp-blast" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--warning)] shrink-0">15+ psi</span>
+          </div>
+
+          <p id="insp-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5">
+              <div class="text-[var(--muted-foreground)]">Coordinates (ENU)</div>
+              <div id="insp-coords" class="font-mono font-semibold text-[var(--foreground)] mt-0.5"></div>
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5">
+              <div class="text-[var(--muted-foreground)]">Orchestrator Agent</div>
+              <div id="insp-agent" class="font-mono font-semibold text-[var(--primary)] mt-0.5"></div>
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5">
+              <div class="text-[var(--muted-foreground)]">Footprint</div>
+              <div id="insp-area" class="font-mono font-semibold text-[var(--foreground)] mt-0.5"></div>
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5">
+              <div class="text-[var(--muted-foreground)]">Battery Swap Towers</div>
+              <div id="insp-swaps" class="font-mono font-semibold text-[var(--foreground)] mt-0.5"></div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Assigned Humanoid Fleet</h3>
+            <div id="insp-fleet" class="space-y-1.5"></div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Automated Infrastructure</h3>
+            <ul id="insp-assets" class="space-y-1.5 text-xs text-[var(--foreground)]"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 5-TIER AI CONTROL PLANE & FAULT SIMULATOR          -->
+    <!-- ========================================================= -->
+    <section id="panel-agents" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Interactive Tier Stack -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">STAR-OS 5-Tier Control Plane</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Probabilistic reasoning stays strictly above deterministic physics &amp; SIL-4 safety boundaries.</p>
+            </div>
+            <span class="text-xs font-mono px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--success)]">AIR-GAPPED 400G BUS</span>
+          </div>
+
+          <div id="tier-stack" class="space-y-2.5"></div>
+
+          <!-- Selected Tier Details -->
+          <div id="tier-detail" class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3.5 space-y-2 text-xs"></div>
+        </div>
+
+        <!-- Interactive Fault-Injection Simulator -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+          <div class="pb-2 border-b border-[var(--card-border)]">
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">Fault-Injection &amp; Interlock Simulator</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Inject an off-nominal event to trace deterministic SIL-4 protection, SimGate checks, and autonomous robot recovery.</p>
+          </div>
+
+          <div id="fault-buttons" class="grid grid-cols-1 gap-2"></div>
+
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="fault-title" class="text-xs font-bold text-[var(--foreground)]">Select a fault scenario above</span>
+              <span id="fault-human-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--success)]">0 HUMANS REQUIRED</span>
+            </div>
+            <ol id="fault-trace" class="space-y-2 text-xs"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: CADENCE, FLEET & POWER SCALING CALCULATOR          -->
+    <!-- ========================================================= -->
+    <section id="panel-calculator" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Sliders -->
+        <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+          <div class="pb-2 border-b border-[var(--card-border)]">
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">Starbase Sizing Parameters</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Adjust launch tempo, pad count, robot reliability, and tile damage to recalculate the entire complex.</p>
+          </div>
+
+          <div class="space-y-4 text-xs">
+            <label class="block space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)] font-medium">Annual Orbital Launches</span>
+                <span id="val-launches" class="font-mono font-bold tabular-nums text-[var(--foreground)]">1,000 / yr</span>
+              </div>
+              <input id="sl-launches" type="range" min="100" max="2000" step="50" value="1000" class="w-full accent-[var(--primary)] cursor-pointer" />
+              <div class="flex justify-between text-[var(--muted-foreground)] font-mono"><span>100</span><span>1,000</span><span>2,000</span></div>
+            </label>
+
+            <label class="block space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)] font-medium">Active Orbital Launch Mounts (OLMs)</span>
+                <span id="val-pads" class="font-mono font-bold tabular-nums text-[var(--foreground)]">2 pads</span>
+              </div>
+              <input id="sl-pads" type="range" min="1" max="4" step="1" value="2" class="w-full accent-[var(--primary)] cursor-pointer" />
+              <div class="flex justify-between text-[var(--muted-foreground)] font-mono"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+            </label>
+
+            <label class="block space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)] font-medium">Humanoid Reliability (MTBM)</span>
+                <span id="val-mtbm" class="font-mono font-bold tabular-nums text-[var(--foreground)]">450 hrs</span>
+              </div>
+              <input id="sl-mtbm" type="range" min="200" max="1000" step="25" value="450" class="w-full accent-[var(--primary)] cursor-pointer" />
+              <div class="flex justify-between text-[var(--muted-foreground)] font-mono"><span>200h</span><span>450h</span><span>1,000h</span></div>
+            </label>
+
+            <label class="block space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-[var(--muted-foreground)] font-medium">Avg TPS Tiles Replaced / Flight</span>
+                <span id="val-tiles" class="font-mono font-bold tabular-nums text-[var(--foreground)]">25 tiles</span>
+              </div>
+              <input id="sl-tiles" type="range" min="5" max="120" step="5" value="25" class="w-full accent-[var(--primary)] cursor-pointer" />
+              <div class="flex justify-between text-[var(--muted-foreground)] font-mono"><span>5</span><span>25</span><span>120</span></div>
+            </label>
+          </div>
+
+          <div id="calc-advisory" class="rounded-lg p-3 border text-xs leading-relaxed bg-[var(--content)] border-[var(--card-border)]"></div>
+        </div>
+
+        <!-- Output Visualizations -->
+        <div class="lg:col-span-8 space-y-4 min-w-0">
+          <!-- Headline Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+              <div class="text-xs text-[var(--muted-foreground)]">Required Humanoids</div>
+              <div id="out-total-bots" class="text-lg font-mono font-bold tabular-nums text-[var(--foreground)] mt-1">1,240</div>
+              <div id="out-active-bots" class="text-xs text-[var(--muted-foreground)] font-mono">1,017 active 24/7</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+              <div class="text-xs text-[var(--muted-foreground)]">Propellant Demand</div>
+              <div id="out-prop-tpd" class="text-lg font-mono font-bold tabular-nums text-[var(--foreground)] mt-1">15,175 t/d</div>
+              <div id="out-prop-split" class="text-xs text-[var(--muted-foreground)] font-mono">LOX + LCH₄</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+              <div class="text-xs text-[var(--muted-foreground)]">Avg / Peak Power</div>
+              <div id="out-power-mw" class="text-lg font-mono font-bold tabular-nums text-[var(--foreground)] mt-1">178 MW</div>
+              <div id="out-bot-power-pct" class="text-xs text-[var(--success)] font-mono">Robots: 0.7% of load</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+              <div class="text-xs text-[var(--muted-foreground)]">Est. Marginal Ops Cost</div>
+              <div id="out-cost-flight" class="text-lg font-mono font-bold tabular-nums text-[var(--primary)] mt-1">$28k/flt</div>
+              <div id="out-pad-util" class="text-xs text-[var(--muted-foreground)] font-mono">Pad load: 34%</div>
+            </div>
+          </div>
+
+          <!-- Fleet Breakdown + Power Breakdown Charts -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+              <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Humanoid Fleet Sizing by Class</h3>
+              <div id="chart-fleet" class="space-y-2.5 text-xs"></div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+              <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Site Electrical Load Breakdown (MW Avg)</h3>
+              <div id="chart-power" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: AUTONOMOUS TURNAROUND PLAYBOOKS                    -->
+    <!-- ========================================================= -->
+    <section id="panel-playbooks" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)]">End-to-End Autonomous Turnaround Timelines</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click any timeline phase bar to inspect active AI Zone Agents, humanoid squads, and SIL-4 preconditions.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="playbook-selector"></div>
+        </div>
+
+        <!-- Gantt Timeline -->
+        <div id="gantt-container" class="space-y-2.5 overflow-x-auto pb-1"></div>
+
+        <!-- Phase Detail Inspector -->
+        <div id="phase-detail" class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL (Synced with specs/starbase-topology.yaml & agent-control-plane.json)
+    // =========================================================================
+    const ZONES = [
+      {
+        id: 'Z6',
+        name: 'Robotics Hive, Microgrid & StarCore AI',
+        shortName: 'Z6: Hive & Grid',
+        coords: '(-3200, -200) m',
+        area: '320,000 m²',
+        blast: '< 0.2 psi (Hardened)',
+        agent: 'EnergyGridAgent + FleetDispatch',
+        swaps: '2 Central Towers',
+        desc: 'EMP/hurricane-hardened nerve center housing the 4,096-accelerator air-gapped StarCore AI cluster, 120 MW solar + 1.4 GWh Megapack BESS microgrid, and the self-repair Robotics Hive where OPT-MNT humanoids refurbish limbs and actuators.',
+        fleet: [
+          { cls: 'OPT-MNT', count: 70, role: 'Self-Repair & Grid Service' },
+          { cls: 'OPT-QAI', count: 10, role: 'Post-Repair Calibration' }
+        ],
+        assets: [
+          'StarCore Air-Gapped Edge AI Datacenter (6.2 MW liquid-cooled)',
+          '120 MW Solar PV + 1.4 GWh Tesla Megapack BESS (18h black-start)',
+          'Modular Line-Replaceable Limb (LRL) swap & calibration rigs'
+        ],
+        rect: { x: 24, y: 120, w: 132, h: 245 }
+      },
+      {
+        id: 'Z1',
+        name: 'Starfactory (Continuous Dark Factory)',
+        shortName: 'Z1: Starfactory',
+        coords: '(-2400, +150) m',
+        area: '140,000 m²',
+        blast: '< 0.5 psi',
+        agent: 'FactoryAgent',
+        swaps: '5 Distributed Towers',
+        desc: 'Lights-out airframe, Raptor 3, and ceramic TPS tile factory. Automated laser/plasma welders form 9 m 304L rings while humanoid teams perform interior dome brackets, cleanroom Raptor wiring harnesses, and CAD-mapped tile cartridge kitting.',
+        fleet: [
+          { cls: 'OPT-FAB', count: 260, role: 'Weld Assist & TPS Kitting' },
+          { cls: 'OPT-INT', count: 140, role: 'ISO-6 Raptor 3 Assembly' },
+          { cls: 'OPT-QAI', count: 45, role: 'X-Ray & Ultrasonic NDT' },
+          { cls: 'OPT-MNT', count: 25, role: 'CNC & Torch Servicing' }
+        ],
+        assets: [
+          'Automated 304L stainless ring roll-formers & orbital laser welders',
+          'ISO-6 robotic Raptor 3 combustion chamber & turbopump cells',
+          'Automated hexagonal ceramic TPS kiln & barcode kitting line'
+        ],
+        rect: { x: 178, y: 58, w: 158, h: 170 }
+      },
+      {
+        id: 'Z2',
+        name: 'Mega Bays 1–4 (Vertical Integration)',
+        shortName: 'Z2: Mega Bays',
+        coords: '(-1800, +100) m',
+        area: '48,000 m²',
+        blast: '< 0.8 psi (Cat-5)',
+        agent: 'MegaBayAgent',
+        swaps: '4 Bay-Level Towers',
+        desc: 'Four 115 m vertical bays equipped with 300-ton autonomous bridge cranes and 12-level retractable 360° servo work platforms. Up to 48 humanoids simultaneously replace TPS tiles or swap Raptor 3 engines guided by ±0.5 mm laser-tracker localization.',
+        fleet: [
+          { cls: 'OPT-INT', count: 170, role: 'Engine Skirt & Avionics' },
+          { cls: 'OPT-FAB', count: 160, role: 'Multi-Tier TPS Tile Swap' },
+          { cls: 'OPT-QAI', count: 55, role: 'Full-Hull 3D Laser Scan' },
+          { cls: 'OPT-MNT', count: 25, role: 'Crane & Scaffold Care' }
+        ],
+        assets: [
+          '4 × 115 m vertical bays (Bays 1–2 build, Bay 3 Booster, Bay 4 Ship)',
+          '8 × 300-ton autonomous cranes & 12-tier retractable servo rings',
+          '64 overhead structured-light & laser metrology cameras'
+        ],
+        rect: { x: 358, y: 58, w: 146, h: 170 }
+      },
+      {
+        id: 'Z3',
+        name: 'Autonomous Logistics Spine & Utilidor',
+        shortName: 'Z3: Spine & Rail',
+        coords: '(-1800 → 0, 0) m',
+        area: '1.8 km × 45 m',
+        blast: '3.0 psi Hardened',
+        agent: 'FleetDispatchAgent',
+        swaps: 'Transit Corridor',
+        desc: 'Dual-lane post-tensioned heavy highway for 450-ton electric autonomous SPMTs transporting vertical Boosters and Ships without human escorts, paired with a 4 m × 4 m subterranean blast-hardened transit & fiber/power utilidor.',
+        fleet: [
+          { cls: 'OPT-MNT', count: 10, role: 'Track, Utilidor & SPMT Maintenance' }
+        ],
+        assets: [
+          'Autonomous electric 120-wheel SPMTs with active 45 kt wind tilt-control',
+          'Subterranean 4 m × 4 m utilidor carrying 400G fiber, 35 kV feeders & robot rail',
+          'Enables uninterrupted parts & humanoid transit during pad blast windows'
+        ],
+        rect: { x: 504, y: 176, w: 204, h: 64 }
+      },
+      {
+        id: 'Z4',
+        name: 'Cryogenic Tank Farm & ASU Complex',
+        shortName: 'Z4: Cryo Farm',
+        coords: '(-650, -350) m',
+        area: '85,000 m²',
+        blast: '3.0 psi Bermed',
+        agent: 'PropellantAgent',
+        swaps: '1 Bermed Tower',
+        desc: 'Four on-site Air Separation Units producing 11,700 t/day LOX plus natural-gas LCH₄ liquefaction (3,300 t/day) and 42,000 t vacuum-jacketed storage behind 12 m earthen blast berms. Subcools LOX to 66 K and recaptures 90% of boil-off.',
+        fleet: [
+          { cls: 'OPT-PAD', count: 60, role: 'Cryo Valve & Seal Ops' },
+          { cls: 'OPT-QAI', count: 15, role: 'IR / Acoustic Leak Scan' },
+          { cls: 'OPT-MNT', count: 10, role: 'Pump & Subcooler Care' }
+        ],
+        assets: [
+          '16 × vacuum-jacketed LOX & LCH₄ spheres (7.5-launch autonomous buffer)',
+          '4 × Air Separation Units + LN₂ subcoolers & closed-loop reliquefiers',
+          '12 m reinforced-earth blast berms separating farm from OLM-A/B'
+        ],
+        rect: { x: 358, y: 268, w: 270, h: 145 }
+      },
+      {
+        id: 'Z5',
+        name: 'Orbital Launch Complex (OLM-A & OLM-B)',
+        shortName: 'Z5: OLM-A & B',
+        coords: '(0, ±280) m',
+        area: '110,000 m²',
+        blast: '15+ psi (30 psi Vaults)',
+        agent: 'PadLaunchAgent',
+        swaps: '2 Subterranean Vaults',
+        desc: 'Dual coastal launch mounts with 146 m Mechazilla catch towers spaced 560 m apart. Four subterranean blast-door Pad Vaults 18 m underground shelter 160 cryo-hardened OPT-PAD humanoids during launch and deploy them back onto the OLM deck at T+3 min post-catch.',
+        fleet: [
+          { cls: 'OPT-PAD', count: 160, role: 'Pad Vault Turnaround & QD Service' },
+          { cls: 'OPT-QAI', count: 25, role: 'Post-Catch 33-Raptor NDT' }
+        ],
+        assets: [
+          'Dual 146 m Mechazilla towers with electric/hydraulic catch chopsticks',
+          '4 × subterranean blast-hardened Pad Vaults (30 psi hydraulic doors)',
+          'Water-cooled steel flame deflectors + 16 autonomous vault inspection drones'
+        ],
+        rect: { x: 708, y: 42, w: 146, h: 386 }
+      }
+    ];
+
+    const TIERS = [
+      {
+        tier: 4,
+        title: 'Tier 4 — Strategic Governance & Manifest',
+        latency: 'Hours → Months',
+        paradigm: 'Long-Context LLM + MILP/CP-SAT Optimizer',
+        agents: ['MissionDirectorAgent'],
+        badge: 'ZERO ACTUATION',
+        badgeTone: 'primary',
+        summary: 'Translates annual launch manifests (e.g., 1,000 flights/yr, Mars transfer windows, orbital depot refills) into daily build/refurb schedules, raw steel/tile procurement, and energy tariff bids.',
+        subscribes: 'manifest.orders, qa.vehicle_status, energy.forecast, supply.inventory',
+        publishes: 'plan.daily_schedule, manifest.launch_slots, supply.purchase_intents',
+        safety: 'Cannot command any robot, crane, or valve directly. Outputs are strictly advisory targets fed through Tier 3 SimGate.'
+      },
+      {
+        tier: 3,
+        title: 'Tier 3 — Digital Twin & Sim-Before-Act Gate',
+        latency: '100 ms – 10 s',
+        paradigm: 'Real-Time USD Scene + GPU MuJoCo/PhysX + Cryo Hydraulics',
+        agents: ['SimGateEngine'],
+        badge: 'CRYPTOGRAPHIC GATE',
+        badgeTone: 'chart-2',
+        summary: 'Live 30 Hz physics twin synced from UWB, LiDAR, crane encoders, and cryo sensors. Runs 100× faster-than-real-time Monte Carlo verification before signing a short-lived (30 s TTL) Ed25519 Execution Token.',
+        subscribes: 'twin.telemetry.*, plan.proposals.*',
+        publishes: 'simgate.execution_tokens, simgate.rejections',
+        safety: 'Rejects any plan violating kinematic collision clearance, crane wind/load margins (< 75%), cryo thermal ramps, or Pad Vault escape reachability.'
+      },
+      {
+        tier: 2,
+        title: 'Tier 2 — Domain Zone Orchestrators (8 Microservice Agents)',
+        latency: '50 ms – 60 s',
+        paradigm: 'Domain Multimodal Agents + State Machines + Constraint Solvers',
+        agents: ['FactoryAgent', 'MegaBayAgent', 'PropellantAgent', 'PadLaunchAgent', 'FleetDispatchAgent', 'MetrologyQAAgent', 'EnergyGridAgent', 'SafetyAuditorAgent'],
+        badge: 'LEASED AUTHORITY',
+        badgeTone: 'chart-3',
+        summary: 'Eight isolated domain orchestrators coordinating factories, Mega Bays, cryo farms, launch pads, 1,240 humanoids, independent NDT sign-off (MetrologyQAAgent), and an air-gapped read-only red-team SafetyAuditorAgent.',
+        subscribes: 'Zone telemetry, SimGate tokens, countdown states, QA certificates',
+        publishes: 'Time-bounded Action Leases (TTL ≤ 30 s) to Tier 1 controllers',
+        safety: 'MetrologyQAAgent holds mandatory FLIGHT_READY veto; SafetyAuditorAgent runs on separate hardware with unilateral Facility Freeze power.'
+      },
+      {
+        tier: 1,
+        title: 'Tier 1 — Embodied Local Control (Robots & Heavy Assets)',
+        latency: '1 ms – 10 ms (100Hz–1kHz)',
+        paradigm: 'On-Board VLA Policy (20 Hz) → Whole-Body MPC (1 kHz)',
+        agents: ['1,240 Astro-Optimus VLA Units', 'Mechazilla Chopsticks', 'Autonomous SPMTs', '300t Bridge Cranes'],
+        badge: 'SIGNED TOKEN ONLY',
+        badgeTone: 'warning',
+        summary: 'Dual on-robot edge SoCs convert verified skill leases into dexterous bimanual torque control (pinning TPS tiles, torquing Raptor thrust-puck bolts, inspecting QD seals) with < 2 ms local collision/force reflex stops.',
+        subscribes: 'Signed Action Leases, local stereo vision, tactile fingertips, UWB/laser lock',
+        publishes: 'Joint actuator torques, robot health telemetry, tool torque logs',
+        safety: 'Drops to passive safe crouch within 500 ms if StarCore heartbeat or HSM signature expires.'
+      },
+      {
+        tier: 0,
+        title: 'Tier 0 — Deterministic Safety Envelope (SIL-4 Hardware PLCs)',
+        latency: '< 1 ms Hard Real-Time',
+        paradigm: 'Formally Verified IEC 61508 SIL-4 TMR Logic — ZERO Neural Networks',
+        agents: ['ILK-001 Vault Seal', 'ILK-002 Gas/LEL', 'ILK-003 Cryo MAWP', 'ILK-004 Chopstick Brake', 'ILK-005 Vehicle AFSS', 'ILK-006 Bus Watchdog'],
+        badge: 'ABSOLUTE VETO',
+        badgeTone: 'error',
+        summary: 'Triple-Modular-Redundant hardwired safety PLCs and independent vehicle AFSS forming an unbypassable physics safety boundary. No LLM, zone agent, or remote command can override a tripped interlock.',
+        subscribes: 'Direct hardwired sensors (UWB Vault doors, LEL gas, tank pressure, load cells)',
+        publishes: 'Hardwired valve inhibit, N₂ inerting deluge, caliper brake lock, Safe Hold',
+        safety: 'Fail-safe mechanical default on power or logic loss; zero network path from ground AI to Flight Termination System.'
+      }
+    ];
+
+    const FAULTS = [
+      {
+        id: 'lox_leak',
+        label: 'LOX Quick-Disconnect Seal Leak at T-18:00',
+        humanBadge: '0 HUMANS REQUIRED',
+        humanTone: 'success',
+        steps: [
+          { tier: 'T0', actor: 'ILK-002 / ILK-003 PLC', dt: '+0.4 ms', msg: 'Pad O₂ enrichment > 23.5% & abnormal QD manifold dP/dt detected. Hardwired inhibit immediately closes tank-farm isolation valves and opens vent dump.' },
+          { tier: 'T2', actor: 'PadLaunchAgent', dt: '+120 ms', msg: 'Transitions state machine PROPELLANT_LOAD → SAFEING. Initiates N₂ purge cycle and monitors deck temperature & O₂ decay.' },
+          { tier: 'T3', actor: 'SimGateEngine', dt: '+8 min', msg: 'Confirms safe pad atmosphere (< 21.5% O₂, deck > -20°C). Simulates seal-cartridge swap trajectory and signs 30 s Execution Token.' },
+          { tier: 'T1', actor: '2 × OPT-PAD + 1 × OPT-QAI', dt: '+9 min', msg: 'Pad Vault blast doors open; humanoids ascend OLM access lift, unbolt frost-damaged QD elastomer cartridge, install spare from Vault rack, and verify zero helium leak.' },
+          { tier: 'T2', actor: 'MetrologyQAAgent', dt: '+34 min', msg: 'Signs QD_RECERTIFIED token. Humanoids return to Pad Vault (ILK-001 green); launch countdown automatically recycles for next orbital window.' }
+        ]
+      },
+      {
+        id: 'robot_seizure',
+        label: 'Humanoid Knee Actuator Seizure Inside Raptor Skirt',
+        humanBadge: '0 HUMANS REQUIRED',
+        humanTone: 'success',
+        steps: [
+          { tier: 'T1', actor: 'OPT-INT #412 (On-Board)', dt: '+1.5 ms', msg: 'Harmonic drive current spike > 3.2× nominal. Local reflex locks limb into compliant zero-impact brake and broadcasts FAULT_IMMOBILIZED.' },
+          { tier: 'T2', actor: 'MegaBayAgent', dt: '+45 ms', msg: 'Freezes adjacent overhead crane sector and logs exact bolt torque sequence state (Raptor #19, bolt 6/12 complete).' },
+          { tier: 'T2', actor: 'FleetDispatchAgent', dt: '+400 ms', msg: 'Dispatches 2 × OPT-MNT units with low-profile extraction cart + assigns nearest idle OPT-INT #489 as seamless task relief.' },
+          { tier: 'T1', actor: 'OPT-MNT Recovery Squad', dt: '+7 min', msg: 'Extracts OPT-INT #412 via subterranean utilidor shuttle to Zone 6 Robotics Hive; limb swapped & calibrated in 12 min.' },
+          { tier: 'T1', actor: 'OPT-INT #489 Relief Unit', dt: '+9 min', msg: 'Resumes Raptor #19 integration at bolt 7/12 using shared Digital Twin torque genealogy. Zero vehicle damage or schedule slip.' }
+        ]
+      },
+      {
+        id: 'agent_hallucination',
+        label: 'Corrupted Zone Agent Proposes Unsafe Crane Lift',
+        humanBadge: 'REMOTE COUNCIL NOTIFIED',
+        humanTone: 'warning',
+        steps: [
+          { tier: 'T2', actor: 'MegaBayAgent (Corrupted)', dt: '0 ms', msg: 'Anomalous software update proposes 300-ton bridge crane lift path intersecting an active pressurized Ship header tank with 40 kt crosswind door open.' },
+          { tier: 'T3', actor: 'SimGateEngine', dt: '+310 ms', msg: '100× Monte Carlo physics rollout detects 18 cm clearance breach & > 75% crane swing load. REJECTS proposal; zero Execution Token issued.' },
+          { tier: 'T2', actor: 'SafetyAuditorAgent', dt: '+360 ms', msg: 'Independent hardware watchdog flags repeated invariant violation, issues SAFETY.AGENT_QUARANTINE, and isolates MegaBayAgent container.' },
+          { tier: 'T0', actor: 'ILK-006 Bus Watchdog', dt: '+500 ms', msg: 'Crane actuators ignore unsigned command and hold mechanical brakes; bay humanoids enter safe standby posture.' },
+          { tier: 'T4', actor: 'StarCore Orchestrator', dt: '+4.2 s', msg: 'Rolls MegaBayAgent back to last cryptographically signed deterministic checkpoint; pages off-site Remote Engineering Council before unfreezing bay.' }
+        ]
+      },
+      {
+        id: 'tps_damage',
+        label: '42 Damaged TPS Ceramic Tiles After Orbital Reentry',
+        humanBadge: '0 HUMANS REQUIRED',
+        humanTone: 'success',
+        steps: [
+          { tier: 'T1', actor: 'OPT-QAI + Mega Bay 4 Scanners', dt: '+38 min', msg: 'Full-hull 3D structured-light laser scan compares 18,000 hexagonal tiles against CAD twin; classifies 36 cracked standard tiles + 6 unique nosecone edge tiles.' },
+          { tier: 'T2', actor: 'MetrologyQAAgent', dt: '+40 min', msg: 'Verifies underlying 304L stainless skin buckling < 0.4 mm (within 1.5 mm autonomous limit). Publishes exact CAD tile manifest (TILE-*) to event bus.' },
+          { tier: 'T2', actor: 'FactoryAgent (Zone 1)', dt: '+42 min', msg: 'Pulls 36 standard tiles from automated buffer instantly and routes 6 custom edge geometries to rapid kiln/CNC cell (4 hr turnaround).' },
+          { tier: 'T3', actor: 'SimGateEngine', dt: '+45 min', msg: 'Deconflicts 16 × OPT-FAB humanoids across 4 retractable annular platform tiers so zero robotic arms cross adjacent work sectors.' },
+          { tier: 'T1', actor: '16 × OPT-FAB Squad', dt: '+4.5 hrs', msg: 'Unpins damaged tiles, inspects silica blanket, snap-pins replacements, verifies < 0.8 mm step flushness via wrist laser. Ship cleared for next flight.' }
+        ]
+      },
+      {
+        id: 'comms_blackout',
+        label: 'Complete External Internet & Starlink Outage',
+        humanBadge: '0 IMPACT ON ACTIVE OPS',
+        humanTone: 'primary',
+        steps: [
+          { tier: 'T4', actor: 'StarCore Edge Gateway', dt: '+1.0 s', msg: 'Detects simultaneous loss of external commercial fiber and Starlink backhaul. Transitions to ISLANDED_AUTONOMOUS_OPS mode.' },
+          { tier: 'T2', actor: 'All 8 Zone Agents', dt: '+1.1 s', msg: 'Zero interruption: all LLM weights, VLA checkpoints, Digital Twin assets, and NATS/DDS traffic execute locally inside air-gapped Zone 6 StarCore.' },
+          { tier: 'T1', actor: '1,240 Humanoids & Pads', dt: 'Continuous', msg: 'Private on-site 5G/6G mmWave + sub-GHz mesh continues at < 4 ms latency; active factory, Mega Bay, and pad turnaround proceed uninterrupted.' },
+          { tier: 'T2', actor: 'PadLaunchAgent', dt: 'Launch Window', msg: 'Verifies direct local FAA/Range microwave clearance link before terminal count (holds ignition automatically if Range link is also dark).' },
+          { tier: 'T4', actor: 'MissionDirectorAgent', dt: 'Post-Restore', msg: 'Queues new external manifest updates and telemetry egress digests until unidirectional data diode uplink recovers.' }
+        ]
+      }
+    ];
+
+    const PLAYBOOKS = {
+      booster_pad: {
+        name: 'Booster Pad Turnaround (3h 45m)',
+        totalMin: 225,
+        subtitle: 'Nominal Super Heavy catch-to-ready directly on OLM-A with zero Raptor swaps.',
+        phases: [
+          { name: 'Mechazilla Catch & Seat', lane: 'Pad & Tower', start: 0, dur: 12, color: 'var(--chart-1)', agents: 'PadLaunchAgent, SimGate', bots: 'Mechazilla Chopsticks (0 surface bots)', ilk: 'ILK-001 (Vaults Sealed), ILK-004 (Arm Symmetry)', detail: 'Active servo chopsticks arrest descending Super Heavy, damp structural sway, and lower onto OLM hold-down clamps.' },
+          { name: 'Cryo Inert & Deck Cool', lane: 'Pad & Tower', start: 12, dur: 13, color: 'var(--chart-3)', agents: 'PadLaunchAgent, PropellantAgent', bots: 'Automated Deluge + Gas Spectrometers', ilk: 'ILK-002 (< 10% LEL), Deck Temp < 85°C', detail: 'Bleeds residual methane vapor, purges OLM skirts with N₂, and confirms safe surface thermal/atmosphere envelope.' },
+          { name: 'Pad Vault Emerge & 33-Raptor NDT', lane: 'Humanoid Squad', start: 25, dur: 50, color: 'var(--chart-2)', agents: 'FleetDispatchAgent, MetrologyQAAgent', bots: '12 × OPT-PAD + 6 × OPT-QAI + 4 Vault Drones', ilk: 'ILK-001 pauses cryo valves while Vault doors open', detail: 'Subterranean blast doors open; humanoids laser-scan all 33 Raptor 3 nozzles, inspect QD seals, check grid-fin actuators, and inspect flame deflector.' },
+          { name: 'QA Sign-Off & Vault Evac', lane: 'Humanoid Squad', start: 75, dur: 25, color: 'var(--warning)', agents: 'MetrologyQAAgent, PadLaunchAgent', bots: '18 humanoids retract to subterranean Pad Vault', ilk: 'ILK-001 verifies 100% UWB beacons inside sealed Vault', detail: 'MetrologyQAAgent issues cryptographic FLIGHT_READY cert; all pad robots return underground and 30 psi blast doors latch.' },
+          { name: 'Tank Farm Subcool Prime', lane: 'Propellant', start: 60, dur: 75, color: 'var(--chart-4)', agents: 'PropellantAgent, EnergyGridAgent', bots: 'Zone 4 Cryo Plant (60 × OPT-PAD monitoring)', ilk: 'ILK-003 (Tank MAWP < 105%)', detail: 'LN₂ subcoolers chill 4,320 t LOX to 66 K and 1,220 t LCH₄ to 92 K while Megapack BESS shaves grid peaks.' },
+          { name: 'Ship Rollout & Chopstick Stack', lane: 'Pad & Tower', start: 105, dur: 30, color: 'var(--chart-5)', agents: 'PadLaunchAgent, FleetDispatchAgent, SimGate', bots: 'Autonomous SPMT + Mechazilla Chopsticks', ilk: 'ILK-004 (Lift Symmetry < 15%), Wind < 40 kt', detail: 'Pre-refurbished Starship arrives along Zone 3; chopsticks lift and soft-mate Ship onto Booster hot-stage ring.' },
+          { name: 'Full-Stack Fast-Load (5,500 t)', lane: 'Propellant', start: 135, dur: 75, color: 'var(--chart-3)', agents: 'PropellantAgent, PadLaunchAgent', bots: 'Zero surface robots (Vaults Sealed)', ilk: 'All ILK-001 through ILK-006 active', detail: 'Simultaneous Booster + Ship subcooled fast-load at ~1,220 kg/s combined mass flow with closed-loop boil-off capture.' },
+          { name: 'Terminal Count & Liftoff', lane: 'Launch', start: 210, dur: 15, color: 'var(--success)', agents: 'PadLaunchAgent, SafetyAuditorAgent', bots: 'Autonomous Sequencer + Vehicle AFSS', ilk: 'ILK-005 (Independent Vehicle AFSS Armed)', detail: 'Final autonomous Go/No-Go across all 8 Zone Agents, deluge activation at T-10 s, and 33-Raptor ignition.' }
+        ]
+      },
+      booster_swap: {
+        name: 'Booster w/ Raptor Swap (7h 30m)',
+        totalMin: 450,
+        subtitle: 'Off-nominal branch when post-catch NDT flags a Raptor 3 bearing or nozzle defect.',
+        phases: [
+          { name: 'Catch, Safe & NDT Fault ID', lane: 'Zone 5 Pad', start: 0, dur: 55, color: 'var(--chart-1)', agents: 'PadLaunchAgent, MetrologyQAAgent', bots: '6 × OPT-QAI + 12 × OPT-PAD', ilk: 'ILK-002 Gas Clear', detail: 'Borescope and ultrasonic probe detect turbopump vibration signature on Raptor #24; Booster automatically routed to Mega Bay 3.' },
+          { name: 'SPMT Rollback to Mega Bay 3', lane: 'Zone 3 Spine', start: 55, dur: 45, color: 'var(--chart-2)', agents: 'FleetDispatchAgent, SimGate', bots: '120-wheel Electric Autonomous SPMT', ilk: 'SimGate wind-tilt safety > 2.5×', detail: 'Chopsticks place Booster on SPMT; autonomous heavy hauler traverses 1.8 km highway into Mega Bay 3.' },
+          { name: 'Raptor 3 Unbolt, Swap & Torque', lane: 'Zone 2 Bay 3', start: 100, dur: 145, color: 'var(--chart-5)', agents: 'MegaBayAgent, FactoryAgent', bots: '12 × OPT-INT + Automated Engine Jack', ilk: 'Local force-limit MPC (< 2 ms)', detail: 'Zone 1 dispatches pre-fired spare Raptor 3; humanoids disconnect thrust-puck plumbing, swap engine, torque-verify every fastener, and run He leak test.' },
+          { name: 'NDT Re-Cert & SPMT Rollout', lane: 'Zone 3 Spine', start: 245, dur: 70, color: 'var(--chart-4)', agents: 'MetrologyQAAgent, FleetDispatchAgent', bots: '4 × OPT-QAI + SPMT + Mechazilla', ilk: 'Signed FLIGHT_READY Cert Required', detail: 'MetrologyQAAgent certifies swapped engine harness & seals; SPMT returns Booster to OLM-A and Mechazilla re-seats it.' },
+          { name: 'Ship Stack, Fast-Load & Launch', lane: 'Zone 5 Pad', start: 315, dur: 135, color: 'var(--success)', agents: 'PadLaunchAgent, PropellantAgent', bots: 'Vaults Sealed (0 surface bots)', ilk: 'All SIL-4 Interlocks Green', detail: 'Full-stack mate, 5,500 t propellant fast-load, and autonomous orbital launch.' }
+        ]
+      },
+      ship_refurb: {
+        name: 'Starship Ship Refurb (11h 30m)',
+        totalMin: 690,
+        subtitle: 'Orbital reentry catch → Mega Bay 4 full-hull laser scan, 25–45 TPS tile swaps, payload load & rollout.',
+        phases: [
+          { name: 'Tower Catch & SPMT to Bay 4', lane: 'Zone 5 → 2', start: 0, dur: 50, color: 'var(--chart-1)', agents: 'PadLaunchAgent, FleetDispatchAgent', bots: 'Mechazilla + Electric SPMT', ilk: 'ILK-004 Arm Symmetry', detail: 'Returning Ship caught at tower, thermally safed, and transported along Zone 3 straight into Mega Bay 4.' },
+          { name: '18,000-Tile 3D Laser Scan', lane: 'Mega Bay 4', start: 50, dur: 45, color: 'var(--chart-2)', agents: 'MetrologyQAAgent', bots: '8 × OPT-QAI + 12-Tier Laser Rings', ilk: '±0.1 mm Twin Registration', detail: 'Full-hull structured-light scan maps every cracked, chipped, or loose ceramic tile to exact CAD IDs and triggers FactoryAgent buffer pull.' },
+          { name: 'Parallel Humanoid TPS Tile Swap', lane: 'Mega Bay 4', start: 95, dur: 270, color: 'var(--chart-5)', agents: 'MegaBayAgent, FactoryAgent, SimGate', bots: '48 × OPT-FAB across 12 annular tiers', ilk: 'SimGate Sector Collision Locks', detail: 'Four humanoids per scaffold tier simultaneously unpin damaged tiles, inspect silica blanket, snap-pin replacements, and verify < 0.8 mm flushness.' },
+          { name: 'Flap Hinge Seals & 6-Raptor Check', lane: 'Mega Bay 4', start: 130, dur: 210, color: 'var(--chart-4)', agents: 'MegaBayAgent, MetrologyQAAgent', bots: '8 × OPT-INT + 4 × OPT-QAI', ilk: 'Cleanroom ESD + Torque Logs', detail: 'Concurrent servicing of forward/aft flap thermal hinge seals, electric actuators, and all 6 sea-level/vacuum Raptor 3s.' },
+          { name: 'Payload Integration & Fairing Seal', lane: 'Cleanroom Top', start: 365, dur: 180, color: 'var(--chart-3)', agents: 'MegaBayAgent, MissionDirectorAgent', bots: '10 × OPT-INT (ISO-7 Clean Tent)', ilk: 'ESD & Cleanroom Particulate Gate', detail: 'Automated payload dispenser loads Starlink V3 / orbital tanker hardware; payload bay doors latched and leak-checked.' },
+          { name: 'Pressurized Leak Test & Pad Rollout', lane: 'Zone 2 → 5', start: 545, dur: 145, color: 'var(--success)', agents: 'MetrologyQAAgent, FleetDispatchAgent', bots: '6 × OPT-QAI + Electric SPMT', ilk: 'Signed FLIGHT_READY Cert', detail: 'Avionics Built-In Test (BIT), tank N₂ proof check, and SPMT rollout to OLM-A/B for stacking.' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let selectedZoneId = 'Z5';
+    let opsMode = 'nominal'; // nominal | launch | catch
+    let selectedTier = 3;
+    let selectedFaultId = 'lox_leak';
+    let selectedPlaybookId = 'booster_pad';
+    let selectedPhaseIdx = 2;
+
+    // Animated entities on masterplan canvas
+    const bots = [];
+    function initCanvasBots() {
+      bots.length = 0;
+      const counts = { Z6: 10, Z1: 22, Z2: 20, Z4: 10, Z5: 14 };
+      ZONES.forEach(z => {
+        const n = counts[z.id] || 0;
+        for (let i = 0; i < n; i++) {
+          bots.push({
+            zoneId: z.id,
+            x: z.rect.x + 18 + Math.random() * (z.rect.w - 36),
+            y: z.rect.y + 34 + Math.random() * (z.rect.h - 48),
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45
+          });
+        }
+      });
+    }
+    initCanvasBots();
+
+    // =========================================================================
+    // THEME HELPER FOR CANVAS
+    // =========================================================================
+    function getThemePalette() {
+      const s = getComputedStyle(document.documentElement);
+      const get = (v, fallback) => (s.getPropertyValue(v) || '').trim() || fallback;
+      const isLight = document.documentElement.classList.contains('light');
+      return {
+        isLight,
+        bg: get('--content', isLight ? '#f4f6f9' : '#11161f'),
+        card: get('--card', isLight ? '#ffffff' : '#181e29'),
+        border: get('--border', isLight ? '#cbd5e1' : '#2d3748'),
+        fg: get('--foreground', isLight ? '#0f172a' : '#f1f5f9'),
+        muted: get('--muted-foreground', isLight ? '#475569' : '#94a3b8'),
+        primary: get('--primary', '#3b82f6'),
+        success: get('--success', '#10b981'),
+        warning: get('--warning', '#f59e0b'),
+        error: get('--error', '#ef4444'),
+        c1: get('--chart-1', '#3b82f6'),
+        c2: get('--chart-2', '#8b5cf6'),
+        c3: get('--chart-3', '#06b6d4'),
+        c4: get('--chart-4', '#10b981'),
+        c5: get('--chart-5', '#f59e0b')
+      };
+    }
+
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = {
+      masterplan: document.getElementById('panel-masterplan'),
+      agents: document.getElementById('panel-agents'),
+      calculator: document.getElementById('panel-calculator'),
+      playbooks: document.getElementById('panel-playbooks')
+    };
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabs.forEach(t => t.setAttribute('aria-selected', t === btn ? 'true' : 'false'));
+        Object.entries(panels).forEach(([k, el]) => {
+          el.classList.toggle('hidden', k !== target);
+        });
+      });
+    });
+
+    // =========================================================================
+    // TAB 1: MASTERPLAN CANVAS & ZONE INSPECTOR
+    // =========================================================================
+    const canvas = document.getElementById('masterplan-canvas');
+    const ctx = canvas.getContext('2d');
+    let animTick = 0;
+
+    function renderZonePills() {
+      const container = document.getElementById('zone-pills');
+      container.innerHTML = ZONES.map(z => `
+        <button type="button" data-zone="${z.id}" aria-pressed="${z.id === selectedZoneId}"
+          class="zone-pill px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition-colors">
+          ${z.shortName}
+        </button>
+      `).join('');
+      container.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => selectZone(b.dataset.zone));
+      });
+    }
+
+    function selectZone(id) {
+      selectedZoneId = id;
+      renderZonePills();
+      const z = ZONES.find(item => item.id === id) || ZONES[0];
+      document.getElementById('insp-id').textContent = `ZONE ${z.id}`;
+      document.getElementById('insp-name').textContent = z.name;
+      document.getElementById('insp-blast').textContent = z.blast;
+      document.getElementById('insp-desc').textContent = z.desc;
+      document.getElementById('insp-coords').textContent = z.coords;
+      document.getElementById('insp-agent').textContent = z.agent;
+      document.getElementById('insp-area').textContent = z.area;
+      document.getElementById('insp-swaps').textContent = z.swaps;
+
+      const totalZoneBots = z.fleet.reduce((a, b) => a + b.count, 0);
+      document.getElementById('insp-fleet').innerHTML = z.fleet.map(f => {
+        const pct = Math.max(8, Math.round((f.count / Math.max(1, totalZoneBots)) * 100));
+        return `
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-2.5 py-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-mono font-bold text-[var(--foreground)]">${f.cls}</span>
+              <span class="font-mono font-semibold text-[var(--primary)]">${f.count} units</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${f.role}</div>
+            <div class="w-full h-1.5 rounded-full bg-[var(--card)] mt-1.5 overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%; background: var(--primary)"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('insp-assets').innerHTML = z.assets.map(a => `
+        <li class="flex items-start gap-2">
+          <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--primary)"></span>
+          <span>${a}</span>
+        </li>
+      `).join('');
+    }
+
+    // Operational Mode buttons
+    document.querySelectorAll('.sim-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        opsMode = btn.dataset.mode;
+        document.querySelectorAll('.sim-btn').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        const badge = document.getElementById('mode-status-badge');
+        if (opsMode === 'nominal') {
+          badge.textContent = 'STATE: STEADY_PRODUCTION • ALL 6 ZONES ACTIVE';
+          badge.style.color = 'var(--success)';
+        } else if (opsMode === 'launch') {
+          badge.textContent = 'STATE: T-15m FAST-LOAD • ILK-001 PAD VAULTS SEALED';
+          badge.style.color = 'var(--error)';
+        } else {
+          badge.textContent = 'STATE: T+03m POST-CATCH • VAULT SQUADS DEPLOYING TO OLM-A';
+          badge.style.color = 'var(--warning)';
+        }
+      });
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
+      for (const z of ZONES) {
+        if (sx >= z.rect.x && sx <= z.rect.x + z.rect.w && sy >= z.rect.y && sy <= z.rect.y + z.rect.h) {
+          selectZone(z.id);
+          break;
+        }
+      }
+    });
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawMasterplan() {
+      const p = getThemePalette();
+      const W = canvas.width;
+      const H = canvas.height;
+      animTick += 1;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = p.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle engineering grid
+      ctx.strokeStyle = p.border;
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 30) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += 30) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Gulf Coastline Water Strip on Right Edge
+      ctx.fillStyle = p.c3;
+      ctx.globalAlpha = 0.14;
+      ctx.beginPath();
+      ctx.moveTo(852, 0);
+      ctx.bezierCurveTo(840, 150, 868, 310, 848, H);
+      ctx.lineTo(W, H);
+      ctx.lineTo(W, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 0.6;
+      ctx.fillStyle = p.c3;
+      ctx.font = 'bold 12px ui-monospace, SFMono-Regular, monospace';
+      ctx.save();
+      ctx.translate(888, 255);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('GULF COASTLINE', -56, 0);
+      ctx.restore();
+      ctx.globalAlpha = 1;
+
+      // Blast exclusion ring around Z5 during Launch mode
+      if (opsMode === 'launch') {
+        const pulse = 0.5 + 0.5 * Math.sin(animTick * 0.08);
+        ctx.save();
+        ctx.strokeStyle = p.error;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        ctx.globalAlpha = 0.35 + pulse * 0.35;
+        ctx.beginPath();
+        ctx.arc(792, 235, 190, Math.PI * 0.52, Math.PI * 1.48);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = p.error;
+        ctx.font = 'bold 12px ui-monospace, monospace';
+        ctx.fillText('1.2 km BLAST EXCLUSION', 610, 32);
+        ctx.restore();
+      }
+
+      // Draw connecting flows: Z6 power/fiber -> Z1/Z4, Z1 -> Z2, Z4 -> Z5 cryo pipes
+      // Cryo pipe Z4 -> Z5 OLM-A & OLM-B
+      ctx.save();
+      ctx.strokeStyle = p.c3;
+      ctx.lineWidth = opsMode === 'launch' ? 4 : 2.5;
+      ctx.setLineDash([10, 6]);
+      ctx.lineDashOffset = -(animTick * (opsMode === 'launch' ? 2.4 : 0.8));
+      ctx.beginPath();
+      ctx.moveTo(628, 330);
+      ctx.lineTo(680, 330);
+      ctx.lineTo(680, 128);
+      ctx.lineTo(758, 128);
+      ctx.moveTo(680, 330);
+      ctx.lineTo(758, 330);
+      ctx.stroke();
+      ctx.restore();
+
+      // Power & Fiber spine Z6 -> Z1 & Z4
+      ctx.save();
+      ctx.strokeStyle = p.warning;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 5]);
+      ctx.lineDashOffset = -(animTick * 0.6);
+      ctx.beginPath();
+      ctx.moveTo(156, 200);
+      ctx.lineTo(178, 160);
+      ctx.moveTo(156, 290);
+      ctx.lineTo(358, 330);
+      ctx.moveTo(336, 145);
+      ctx.lineTo(358, 145);
+      ctx.stroke();
+      ctx.restore();
+
+      // Draw each Zone card
+      ZONES.forEach(z => {
+        const isSel = z.id === selectedZoneId;
+        const { x, y, w, h } = z.rect;
+
+        ctx.save();
+        roundRect(ctx, x, y, w, h, 10);
+        ctx.fillStyle = p.card;
+        ctx.fill();
+        ctx.lineWidth = isSel ? 2.5 : 1.25;
+        ctx.strokeStyle = isSel ? p.primary : p.border;
+        ctx.stroke();
+
+        // Zone Header Tag
+        ctx.fillStyle = isSel ? p.primary : p.fg;
+        ctx.font = 'bold 12px ui-sans-serif, system-ui, sans-serif';
+        ctx.fillText(z.shortName, x + 10, y + 20);
+
+        // Zone-specific architectural features
+        if (z.id === 'Z6') {
+          // Solar panels rows
+          ctx.fillStyle = p.c1;
+          ctx.globalAlpha = 0.22;
+          for (let r = 0; r < 4; r++) {
+            ctx.fillRect(x + 12, y + 36 + r * 20, 106, 12);
+          }
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = p.muted;
+          ctx.font = '12px ui-monospace, monospace';
+          ctx.fillText('120 MW Solar', x + 14, y + 128);
+          // Megapack + StarCore boxes
+          roundRect(ctx, x + 12, y + 140, 108, 38, 6);
+          ctx.strokeStyle = p.c4; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = p.fg;
+          ctx.fillText('1.4GWh BESS', x + 22, y + 163);
+          roundRect(ctx, x + 12, y + 190, 108, 42, 6);
+          ctx.strokeStyle = p.c2; ctx.stroke();
+          ctx.fillText('StarCore AI', x + 24, y + 215);
+        } else if (z.id === 'Z1') {
+          // 4 production lines
+          const lines = ['304L Rings', 'Domes/Bulk', 'Raptor 3', 'TPS Kilns'];
+          lines.forEach((lbl, idx) => {
+            const ly = y + 34 + idx * 31;
+            roundRect(ctx, x + 10, ly, w - 20, 23, 5);
+            ctx.fillStyle = p.bg; ctx.fill();
+            ctx.strokeStyle = p.border; ctx.lineWidth = 1; ctx.stroke();
+            ctx.fillStyle = p.muted;
+            ctx.font = '12px ui-monospace, monospace';
+            ctx.fillText(lbl, x + 18, ly + 15);
+          });
+        } else if (z.id === 'Z2') {
+          // 4 Mega Bays
+          for (let b = 0; b < 4; b++) {
+            const bx = x + 10 + (b % 2) * 65;
+            const by = y + 34 + Math.floor(b / 2) * 64;
+            roundRect(ctx, bx, by, 58, 54, 6);
+            ctx.fillStyle = p.bg; ctx.fill();
+            ctx.strokeStyle = p.border; ctx.lineWidth = 1; ctx.stroke();
+            // Rocket circle footprint
+            ctx.beginPath();
+            ctx.arc(bx + 29, by + 25, 11, 0, Math.PI * 2);
+            ctx.strokeStyle = p.primary; ctx.lineWidth = 1.6; ctx.stroke();
+            ctx.fillStyle = p.muted;
+            ctx.font = '12px ui-monospace, monospace';
+            ctx.fillText(`MB${b + 1}`, bx + 16, by + 48);
+          }
+        } else if (z.id === 'Z3') {
+          // Dual highway + animated SPMT
+          ctx.strokeStyle = p.border;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath(); ctx.moveTo(x + 6, y + 38); ctx.lineTo(x + w - 6, y + 38); ctx.stroke();
+          ctx.setLineDash([]);
+          // Subterranean utilidor line
+          ctx.strokeStyle = p.warning;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(x + 8, y + 54); ctx.lineTo(x + w - 8, y + 54); ctx.stroke();
+
+          // Moving SPMT carrying booster (paused during launch)
+          const spmtProgress = opsMode === 'launch' ? 0.12 : (0.5 + 0.42 * Math.sin(animTick * 0.015));
+          const sx = x + 14 + spmtProgress * (w - 46);
+          roundRect(ctx, sx, y + 28, 28, 18, 4);
+          ctx.fillStyle = p.c2; ctx.fill();
+          ctx.fillStyle = p.card;
+          ctx.beginPath(); ctx.arc(sx + 14, y + 37, 5, 0, Math.PI * 2); ctx.fill();
+        } else if (z.id === 'Z4') {
+          // Cryo storage spheres (2 rows of 5)
+          for (let row = 0; row < 2; row++) {
+            for (let col = 0; col < 5; col++) {
+              ctx.beginPath();
+              ctx.arc(x + 28 + col * 32, y + 50 + row * 38, 11, 0, Math.PI * 2);
+              ctx.fillStyle = p.c3;
+              ctx.globalAlpha = 0.22;
+              ctx.fill();
+              ctx.globalAlpha = 1;
+              ctx.strokeStyle = p.c3;
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+            }
+          }
+          ctx.fillStyle = p.muted;
+          ctx.font = '12px ui-monospace, monospace';
+          ctx.fillText('4× ASU', x + 190, y + 60);
+          ctx.fillText('15kt/d', x + 190, y + 80);
+          ctx.fillText('12m Berm', x + 12, y + 128);
+        } else if (z.id === 'Z5') {
+          // OLM-A (top) & OLM-B (bottom) + Pad Vaults
+          const pads = [
+            { name: 'OLM-A', cy: y + 92, active: true },
+            { name: 'OLM-B', cy: y + 292, active: false }
+          ];
+          pads.forEach(pad => {
+            // Apron
+            ctx.beginPath();
+            ctx.arc(x + 88, pad.cy, 44, 0, Math.PI * 2);
+            ctx.fillStyle = p.bg; ctx.fill();
+            ctx.strokeStyle = (opsMode === 'launch' && pad.active) ? p.error : p.border;
+            ctx.lineWidth = 1.6; ctx.stroke();
+
+            // Mechazilla Tower square + chopsticks
+            ctx.fillStyle = p.fg;
+            ctx.fillRect(x + 62, pad.cy - 10, 14, 20);
+            const armGap = opsMode === 'catch' && pad.active ? 8 : 13;
+            ctx.strokeStyle = p.primary;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(x + 76, pad.cy - armGap); ctx.lineTo(x + 104, pad.cy - armGap);
+            ctx.moveTo(x + 76, pad.cy + armGap); ctx.lineTo(x + 104, pad.cy + armGap);
+            ctx.stroke();
+
+            // Rocket stack on mount
+            ctx.beginPath();
+            ctx.arc(x + 92, pad.cy, 9, 0, Math.PI * 2);
+            ctx.fillStyle = (opsMode === 'launch' && pad.active) ? p.error : p.c3;
+            ctx.fill();
+
+            ctx.fillStyle = p.fg;
+            ctx.font = 'bold 12px ui-monospace, monospace';
+            ctx.fillText(pad.name, x + 14, pad.cy - 28);
+
+            // Subterranean Pad Vault Bunker box
+            roundRect(ctx, x + 14, pad.cy + 14, 48, 22, 4);
+            ctx.fillStyle = opsMode === 'launch' ? p.warning : p.bg;
+            ctx.globalAlpha = opsMode === 'launch' ? 0.35 : 1;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = p.warning;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.fillStyle = p.fg;
+            ctx.font = '12px ui-monospace, monospace';
+            ctx.fillText('VAULT', x + 18, pad.cy + 29);
+          });
+        }
+        ctx.restore();
+      });
+
+      // Animate & draw humanoid swarm dots
+      bots.forEach((b, idx) => {
+        const z = ZONES.find(item => item.id === b.zoneId);
+        if (!z) return;
+
+        if (b.zoneId === 'Z5') {
+          const isTop = idx % 2 === 0;
+          const vaultX = z.rect.x + 38;
+          const vaultY = isTop ? z.rect.y + 117 : z.rect.y + 317;
+          const deckX = z.rect.x + 92 + Math.cos(animTick * 0.03 + idx) * 22;
+          const deckY = (isTop ? z.rect.y + 92 : z.rect.y + 292) + Math.sin(animTick * 0.03 + idx) * 22;
+
+          let tx = deckX, ty = deckY;
+          if (opsMode === 'launch') {
+            tx = vaultX + (idx % 3 - 1) * 6;
+            ty = vaultY + ((idx % 2) - 0.5) * 6;
+          } else if (opsMode === 'catch' && isTop) {
+            tx = z.rect.x + 92 + Math.cos(idx * 1.1) * 16;
+            ty = z.rect.y + 92 + Math.sin(idx * 1.1) * 16;
+          }
+          b.x += (tx - b.x) * 0.08;
+          b.y += (ty - b.y) * 0.08;
+        } else {
+          b.x += b.vx;
+          b.y += b.vy;
+          if (b.x < z.rect.x + 12 || b.x > z.rect.x + z.rect.w - 12) b.vx *= -1;
+          if (b.y < z.rect.y + 32 || b.y > z.rect.y + z.rect.h - 12) b.vy *= -1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = (b.zoneId === 'Z5' && opsMode === 'launch') ? p.warning : p.c1;
+        ctx.fill();
+      });
+
+      requestAnimationFrame(drawMasterplan);
+    }
+
+    // =========================================================================
+    // TAB 2: 5-TIER AI CONTROL PLANE & FAULT SIMULATOR
+    // =========================================================================
+    function renderTierStack() {
+      const container = document.getElementById('tier-stack');
+      container.innerHTML = TIERS.map(t => {
+        const active = t.tier === selectedTier;
+        const borderCls = active ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-[var(--card-border)] bg-[var(--card)] hover:border-[var(--primary)]';
+        return `
+          <button type="button" data-tier="${t.tier}"
+            class="w-full text-left rounded-xl p-3 border ${borderCls} transition-colors cursor-pointer space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-[var(--foreground)]">${t.title}</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]" style="color: var(--${t.badgeTone})">${t.badge}</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+              <span>${t.paradigm}</span>
+              <span class="font-mono">Loop: ${t.latency}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${t.agents.map(a => `<span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--background)] border border-[var(--card-border)] text-[var(--foreground)]">${a}</span>`).join('')}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          selectedTier = Number(b.dataset.tier);
+          renderTierStack();
+        });
+      });
+
+      const cur = TIERS.find(t => t.tier === selectedTier) || TIERS[0];
+      document.getElementById('tier-detail').innerHTML = `
+        <div class="font-bold text-[var(--foreground)] text-xs sm:text-sm">${cur.title} — Specification</div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">${cur.summary}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-[var(--muted-foreground)] font-semibold">Subscribes / Inputs</div>
+            <div class="font-mono text-[var(--foreground)] mt-1 break-words">${cur.subscribes}</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-[var(--muted-foreground)] font-semibold">Publishes / Outputs</div>
+            <div class="font-mono text-[var(--foreground)] mt-1 break-words">${cur.publishes}</div>
+          </div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
+          <span class="font-semibold text-[var(--warning)]">Authority &amp; Safety Constraint: </span>
+          <span class="text-[var(--foreground)]">${cur.safety}</span>
+        </div>
+      `;
+    }
+
+    function renderFaultSimulator() {
+      const btns = document.getElementById('fault-buttons');
+      btns.innerHTML = FAULTS.map(f => {
+        const active = f.id === selectedFaultId;
+        return `
+          <button type="button" data-fault="${f.id}"
+            class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+              active
+                ? 'border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)] font-semibold'
+                : 'border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+            }">
+            <span>${f.label}</span>
+            <span class="font-mono text-xs shrink-0" style="color: var(--${f.humanTone})">▶</span>
+          </button>
+        `;
+      }).join('');
+
+      btns.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          selectedFaultId = b.dataset.fault;
+          renderFaultSimulator();
+        });
+      });
+
+      const cur = FAULTS.find(f => f.id === selectedFaultId) || FAULTS[0];
+      document.getElementById('fault-title').textContent = cur.label;
+      const hb = document.getElementById('fault-human-badge');
+      hb.textContent = cur.humanBadge;
+      hb.style.color = `var(--${cur.humanTone})`;
+
+      document.getElementById('fault-trace').innerHTML = cur.steps.map((s, i) => `
+        <li class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded font-mono font-bold text-xs bg-[var(--content)] border border-[var(--card-border)] text-[var(--primary)]">${s.tier}</span>
+              <span class="font-semibold text-[var(--foreground)]">${s.actor}</span>
+            </div>
+            <span class="font-mono text-[var(--muted-foreground)]">${s.dt}</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${s.msg}</p>
+        </li>
+      `).join('');
+    }
+
+    // =========================================================================
+    // TAB 3: CADENCE, FLEET & POWER SCALING MODEL
+    // =========================================================================
+    function updateCalculator() {
+      const launches = Number(document.getElementById('sl-launches').value);
+      const pads = Number(document.getElementById('sl-pads').value);
+      const mtbm = Number(document.getElementById('sl-mtbm').value);
+      const tiles = Number(document.getElementById('sl-tiles').value);
+
+      document.getElementById('val-launches').textContent = `${launches.toLocaleString()} / yr`;
+      document.getElementById('val-pads').textContent = `${pads} ${pads === 1 ? 'pad' : 'pads'}`;
+      document.getElementById('val-mtbm').textContent = `${mtbm} hrs`;
+      document.getElementById('val-tiles').textContent = `${tiles} tiles`;
+
+      const scale = launches / 1000;
+      const tileFactor = tiles / 25;
+
+      // Fleet sizing formula grounded in baseline 1,000 launches/yr = 1,240 units
+      const fab = Math.round(160 + 260 * scale * (0.65 + 0.35 * tileFactor));
+      const intg = Math.round(120 + 190 * scale);
+      const padBots = Math.round(60 * pads + 100 * scale);
+      const qai = Math.round(50 + 100 * scale * (0.8 + 0.2 * tileFactor));
+      const opsSubTotal = fab + intg + padBots + qai;
+      // Self-repair MNT scales inversely with MTBM plus base facility maintenance
+      const mnt = Math.round(45 + (opsSubTotal * 0.086) * (450 / mtbm));
+      const totalBots = opsSubTotal + mnt;
+      const activeBots = Math.round(totalBots * 0.82);
+
+      // Propellant mass balance (~5,540 t/flight net)
+      const flightsPerDay = launches / 365;
+      const totalPropTpd = Math.round(flightsPerDay * 5540);
+      const loxTpd = Math.round(totalPropTpd * 0.78);
+      const lch4Tpd = totalPropTpd - loxTpd;
+
+      // Power budget (MW average)
+      const pCryo = +(128 * scale).toFixed(1);
+      const pFactory = +(10 + 18.5 * Math.pow(scale, 0.85)).toFixed(1);
+      const pBays = +(3.5 + 6.0 * scale).toFixed(1);
+      const pCompute = +(4.2 + 2.0 * Math.pow(scale, 0.6)).toFixed(1);
+      const pBots = +((totalBots * 1.05) / 1000).toFixed(2);
+      const pAux = 4.5;
+      const totalMw = +(pCryo + pFactory + pBays + pCompute + pBots + pAux).toFixed(1);
+      const botPct = ((pBots / totalMw) * 100).toFixed(2);
+
+      // Pad utilization (assuming avg 6h effective pad occupancy incl. weather/margin per flight)
+      const padUtilPct = Math.round((launches * 6.0) / (pads * 8760) * 100);
+      // Marginal turnaround cost per flight ($k)
+      const marginalCostK = Math.round(14 + (totalBots * 11.2) / Math.max(100, launches));
+
+      // Update KPIs
+      document.getElementById('kpi-cadence').textContent = `${launches.toLocaleString()}/yr`;
+      document.getElementById('kpi-fleet').textContent = `${totalBots.toLocaleString()} units`;
+      document.getElementById('out-total-bots').textContent = totalBots.toLocaleString();
+      document.getElementById('out-active-bots').textContent = `${activeBots.toLocaleString()} active 24/7`;
+      document.getElementById('out-prop-tpd').textContent = `${totalPropTpd.toLocaleString()} t/d`;
+      document.getElementById('out-prop-split').textContent = `${loxTpd.toLocaleString()} LOX / ${lch4Tpd.toLocaleString()} LCH₄`;
+      document.getElementById('out-power-mw').textContent = `${totalMw} MW`;
+      document.getElementById('out-bot-power-pct').textContent = `Robots: ${botPct}% of site load`;
+      document.getElementById('out-cost-flight').textContent = `$${marginalCostK}k/flt`;
+      document.getElementById('out-pad-util').textContent = `Pad load: ${padUtilPct}%`;
+
+      // Advisory message
+      const adv = document.getElementById('calc-advisory');
+      if (padUtilPct > 75) {
+        adv.innerHTML = `<span class="font-bold text-[var(--error)]">Pad Bottleneck Warning:</span> At ${launches.toLocaleString()} flights/yr on ${pads} pad(s), average pad occupancy reaches <strong>${padUtilPct}%</strong>, leaving minimal coastal weather margin. Add an Orbital Launch Mount (OLM-C/D).`;
+      } else if (mtbm < 300) {
+        adv.innerHTML = `<span class="font-bold text-[var(--warning)]">Self-Maintenance Overhead:</span> Low robot MTBM (${mtbm}h) drives <strong>${mnt} OPT-MNT</strong> repair units (${Math.round(mnt / totalBots * 100)}% of fleet). Improving salt/cryo joint seal life reduces Hive load sharply.`;
+      } else {
+        adv.innerHTML = `<span class="font-bold text-[var(--success)]">Balanced Autonomous Envelope:</span> ${pads} OLM(s) operate at <strong>${padUtilPct}%</strong> utilization with healthy hurricane/weather buffer. Entire ${totalBots.toLocaleString()}-unit humanoid fleet draws just <strong>${pBots} MW (${botPct}%)</strong> of Starbase electricity.`;
+      }
+
+      // Render Fleet Chart
+      const fleetRows = [
+        { lbl: 'OPT-FAB (Fabrication & TPS)', val: fab, col: 'var(--chart-1)' },
+        { lbl: 'OPT-INT (Raptor & Avionics)', val: intg, col: 'var(--chart-2)' },
+        { lbl: 'OPT-PAD (Cryo & Pad Ops)', val: padBots, col: 'var(--chart-3)' },
+        { lbl: 'OPT-QAI (Laser & NDT QA)', val: qai, col: 'var(--chart-4)' },
+        { lbl: 'OPT-MNT (Self-Repair Hive)', val: mnt, col: 'var(--chart-5)' }
+      ];
+      const maxBot = Math.max(...fleetRows.map(r => r.val), 1);
+      document.getElementById('chart-fleet').innerHTML = fleetRows.map(r => `
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span class="text-[var(--foreground)]">${r.lbl}</span>
+            <span class="font-mono font-bold tabular-nums text-[var(--foreground)]">${r.val}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-200" style="width:${Math.round(r.val / maxBot * 100)}%; background:${r.col}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Power Chart
+      const powerRows = [
+        { lbl: 'Cryo ASU + LCH₄ Subcooling', val: pCryo, col: 'var(--chart-3)' },
+        { lbl: 'Starfactory (Welders/Kilns)', val: pFactory, col: 'var(--chart-1)' },
+        { lbl: 'Mega Bays, Cranes & Deluge', val: pBays, col: 'var(--chart-2)' },
+        { lbl: 'StarCore AI Compute Cluster', val: pCompute, col: 'var(--chart-5)' },
+        { lbl: 'Site Aux & Utilidor Rail', val: pAux, col: 'var(--muted-foreground)' },
+        { lbl: `Humanoid Fleet (${totalBots} bots)`, val: pBots, col: 'var(--success)' }
+      ];
+      const maxPow = Math.max(...powerRows.map(r => r.val), 1);
+      document.getElementById('chart-power').innerHTML = powerRows.map(r => `
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span class="text-[var(--foreground)]">${r.lbl}</span>
+            <span class="font-mono font-bold tabular-nums text-[var(--foreground)]">${r.val} MW</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-200" style="width:${Math.max(2, Math.round(r.val / maxPow * 100))}%; background:${r.col}"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    ['sl-launches', 'sl-pads', 'sl-mtbm', 'sl-tiles'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCalculator);
+    });
+
+    // =========================================================================
+    // TAB 4: TURNAROUND PLAYBOOKS
+    // =========================================================================
+    function fmtTime(min) {
+      const h = Math.floor(min / 60);
+      const m = min % 60;
+      return `T+${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function renderPlaybooks() {
+      const sel = document.getElementById('playbook-selector');
+      sel.innerHTML = Object.entries(PLAYBOOKS).map(([id, pb]) => {
+        const active = id === selectedPlaybookId;
+        return `
+          <button type="button" data-pb="${id}"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition-colors ${
+              active
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+                : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+            }">
+            ${pb.name}
+          </button>
+        `;
+      }).join('');
+
+      sel.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          selectedPlaybookId = b.dataset.pb;
+          selectedPhaseIdx = 0;
+          renderPlaybooks();
+        });
+      });
+
+      const pb = PLAYBOOKS[selectedPlaybookId];
+      if (selectedPhaseIdx >= pb.phases.length) selectedPhaseIdx = 0;
+
+      const gantt = document.getElementById('gantt-container');
+      gantt.innerHTML = `
+        <div class="text-xs text-[var(--muted-foreground)] pb-1">${pb.subtitle}</div>
+        <div class="min-w-[540px] space-y-2">
+          ${pb.phases.map((ph, idx) => {
+            const leftPct = (ph.start / pb.totalMin) * 100;
+            const widthPct = Math.max(8, (ph.dur / pb.totalMin) * 100);
+            const isSel = idx === selectedPhaseIdx;
+            return `
+              <button type="button" data-phase="${idx}"
+                class="w-full grid grid-cols-12 items-center gap-2 text-left p-1.5 rounded-lg border transition-colors cursor-pointer ${
+                  isSel ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-transparent hover:bg-[var(--content)]'
+                }">
+                <div class="col-span-4 pr-2">
+                  <div class="text-xs font-semibold text-[var(--foreground)] truncate">${ph.name}</div>
+                  <div class="text-xs font-mono text-[var(--muted-foreground)]">${ph.lane} • ${ph.dur}m</div>
+                </div>
+                <div class="col-span-8 relative h-7 rounded-md bg-[var(--background)] border border-[var(--card-border)] overflow-hidden">
+                  <div class="absolute top-1 bottom-1 rounded flex items-center px-2 text-xs font-mono font-bold truncate"
+                    style="left:${leftPct}%; width:${widthPct}%; background:${ph.color}; color: var(--background); opacity: ${isSel ? 1 : 0.82}">
+                    ${fmtTime(ph.start)}
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      gantt.querySelectorAll('button[data-phase]').forEach(b => {
+        b.addEventListener('click', () => {
+          selectedPhaseIdx = Number(b.dataset.phase);
+          renderPlaybooks();
+        });
+      });
+
+      const cur = pb.phases[selectedPhaseIdx];
+      document.getElementById('phase-detail').innerHTML = `
+        <div class="space-y-1.5">
+          <div class="font-mono text-[var(--primary)] font-bold">${fmtTime(cur.start)} → ${fmtTime(cur.start + cur.dur)} (${cur.dur} min)</div>
+          <div class="text-sm font-bold text-[var(--foreground)]">${cur.name}</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${cur.detail}</p>
+        </div>
+        <div class="space-y-2">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-[var(--muted-foreground)] font-semibold">Orchestrating AI Agents</div>
+            <div class="font-mono text-[var(--foreground)] mt-0.5">${cur.agents}</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-[var(--muted-foreground)] font-semibold">Physical Fleet &amp; Assets</div>
+            <div class="text-[var(--foreground)] mt-0.5">${cur.bots}</div>
+          </div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-1.5">
+          <div class="font-semibold text-[var(--warning)]">Active SIL-4 &amp; SimGate Preconditions</div>
+          <div class="font-mono text-[var(--foreground)] leading-relaxed">${cur.ilk}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INIT & LIVE THEME CHANGE SUPPORT
+    // =========================================================================
+    selectZone(selectedZoneId);
+    renderTierStack();
+    renderFaultSimulator();
+    updateCalculator();
+    renderPlaybooks();
+    requestAnimationFrame(drawMasterplan);
+    window.addEventListener('themechange', () => {
+      // Canvas reads computed styles each frame; re-triggering ensures instant paint
+    });
+  </script>
+</body>
+</html>

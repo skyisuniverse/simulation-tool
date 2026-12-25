@@ -1,0 +1,179 @@
+# Starbase Autonomous (Project STAR-OS) — Machine-Readable Facility Topology
+schema_version: "1.0.0"
+complex_name: "Starbase Autonomous (Boca Chica Next-Gen Reference)"
+coordinate_origin:
+  description: "Midpoint between OLM-A and OLM-B at coastline"
+  latitude_deg: 25.9972
+  longitude_deg: -97.1561
+  datum: "WGS84 / Local ENU meters"
+
+design_envelope:
+  target_launches_per_year: 1000
+  peak_launches_per_day: 6
+  booster_turnaround_target_hours: 4.0
+  ship_turnaround_target_hours: 12.0
+  routine_onsite_humans: 0
+  remote_oversight_engineers: 24
+  hurricane_design_wind_kph: 250
+
+zones:
+  - id: Z1
+    name: Starfactory
+    center_m: [-2400, 150]
+    area_m2: 140000
+    blast_rating_psi: 0.5
+    orchestrator_agent: FactoryAgent
+    swap_towers: 5
+    key_assets:
+      - "304L stainless ring roll-formers & orbital laser welders"
+      - "Hydroformed dome & bulkhead rotary weld cells"
+      - "Raptor 3 ISO-6 automated CNC & assembly lines"
+      - "Ceramic TPS hexagonal tile sintering & CAD-kitting factory"
+    assigned_fleet:
+      OPT-FAB: 260
+      OPT-INT: 140
+      OPT-QAI: 45
+      OPT-MNT: 25
+
+  - id: Z2
+    name: Mega Bays 1-4
+    center_m: [-1800, 100]
+    area_m2: 48000
+    blast_rating_psi: 0.8
+    orchestrator_agent: MegaBayAgent
+    swap_towers: 4
+    key_assets:
+      - "4x 115m vertical integration & refurbishment bays"
+      - "8x 300-ton autonomous overhead bridge cranes"
+      - "12-level retractable 360-degree servo work platforms"
+      - "64x precision laser trackers & structured-light metrology rigs"
+    assigned_fleet:
+      OPT-FAB: 160
+      OPT-INT: 170
+      OPT-QAI: 55
+      OPT-MNT: 25
+
+  - id: Z3
+    name: Autonomous Logistics Spine
+    center_m: [-900, 0]
+    length_m: 1800
+    width_m: 45
+    blast_rating_psi: 3.0
+    orchestrator_agent: FleetDispatchAgent
+    swap_towers: 0
+    key_assets:
+      - "Dual-lane 450-ton autonomous electric SPMT heavy corridor"
+      - "4m x 4m subterranean blast-hardened service utilidor"
+      - "Underground automated parts & humanoid transit rail"
+      - "Redundant 400 Gbps dark-fiber ring & 35 kV feeders"
+    assigned_fleet:
+      OPT-MNT: 10
+
+  - id: Z4
+    name: Cryo Propellant & ASU Tank Farm
+    center_m: [-650, -350]
+    area_m2: 85000
+    blast_rating_psi: 3.0
+    orchestrator_agent: PropellantAgent
+    swap_towers: 1
+    propellant_capacity:
+      lox_storage_tonnes: 31500
+      lch4_storage_tonnes: 10500
+      lox_production_tpd: 11700
+      lch4_production_tpd: 3300
+      subcool_lox_k: 66
+      subcool_lch4_k: 92
+    key_assets:
+      - "16x vacuum-jacketed vertical cryogenic storage spheres"
+      - "4x Air Separation Unit (ASU) oxygen trains"
+      - "Natural gas purification, liquefaction & LN2 subcoolers"
+      - "12m reinforced earthen blast containment berms"
+    assigned_fleet:
+      OPT-PAD: 60
+      OPT-QAI: 15
+      OPT-MNT: 10
+
+  - id: Z5
+    name: Orbital Launch Complex (OLM-A & OLM-B)
+    center_m: [0, 0]
+    pad_a_m: [0, 280]
+    pad_b_m: [0, -280]
+    area_m2: 110000
+    blast_rating_psi: 15.0
+    orchestrator_agent: PadLaunchAgent
+    swap_towers: 2
+    subterranean_pad_vaults:
+      count: 4
+      depth_m: 18
+      blast_door_rating_psi: 30.0
+      capacity_robots_each: 40
+      evac_deadline_before_t0_min: 20
+      reentry_after_catch_min: 3
+    key_assets:
+      - "Dual 146m Mechazilla launch & catch towers with chopsticks"
+      - "Water-cooled steel flame deflectors & high-pressure deluge"
+      - "Automated Booster & Ship Quick-Disconnect (QD) swing arms"
+      - "16x autonomous pad inspection hexacopters (in Pad Vaults)"
+    assigned_fleet:
+      OPT-PAD: 160
+      OPT-QAI: 25
+
+  - id: Z6
+    name: Robotics Hive, Microgrid & StarCore Compute
+    center_m: [-3200, -200]
+    area_m2: 320000
+    blast_rating_psi: 0.2
+    orchestrator_agent: EnergyGridAgent
+    swap_towers: 2
+    energy_specs:
+      solar_pv_mw: 120
+      megapack_bess_mwh: 1400
+      peaking_turbines_mw: 100
+      grid_intertie_kv: 345
+      site_avg_load_mw: 178
+      site_peak_load_mw: 240
+    compute_specs:
+      cluster_name: "StarCore Edge AI"
+      accelerators: 4096
+      it_load_mw: 6.2
+      air_gapped_ops_lan: true
+    assigned_fleet:
+      OPT-QAI: 10
+      OPT-MNT: 70
+
+humanoid_fleet:
+  platform: "Astro-Optimus Gen-X Aerospace"
+  total_units: 1240
+  stature_m: 1.78
+  base_mass_kg: 68
+  body_dof: 42
+  hands_dof: 22
+  battery_kwh: 3.2
+  hot_swap_seconds: 90
+  supercap_bridge_seconds: 120
+  target_mtbm_hours: 450
+  duty_cycle_split:
+    active_work_pct: 82
+    transit_and_swap_pct: 8
+    maintenance_and_reserve_pct: 10
+  classes:
+    OPT-FAB:
+      count: 420
+      avg_power_w: 1100
+      role: "Welding assist, TPS hexagonal tile pinning, airframe fabrication"
+    OPT-INT:
+      count: 310
+      avg_power_w: 750
+      role: "Raptor 3 engine integration, torque verification, ISO-6 avionics"
+    OPT-PAD:
+      count: 220
+      avg_power_w: 1150
+      role: "Cryo-hardened pad turnaround, QD seal servicing, tank farm rigging"
+    OPT-QAI:
+      count: 150
+      avg_power_w: 680
+      role: "3D laser metrology, ultrasonic NDT, thermal/borescope sign-off"
+    OPT-MNT:
+      count: 140
+      avg_power_w: 920
+      role: "Robot self-repair, actuator swaps, CNC/crane/microgrid maintenance"

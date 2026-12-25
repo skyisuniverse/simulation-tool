@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0.0",
+  "system_name": "STAR-OS",
+  "description": "5-Tier Hierarchical Multi-Agent Control Plane & SIL-4 Safety Envelope for Starbase Autonomous",
+  "bus": {
+    "transport": "Deterministic DDS / NATS JetStream over Air-Gapped 400G Fiber Ring",
+    "message_signing": "Ed25519 Hardware Security Module (HSM)",
+    "external_network_policy": "Unidirectional data diode for telemetry egress; signed-manifest staging gateway only; zero runtime cloud dependency"
+  },
+  "tiers": [
+    {
+      "tier": 4,
+      "name": "Strategic Governance & Manifest",
+      "loop_interval_ms": [3600000, 86400000],
+      "direct_actuation": false,
+      "agents": [
+        {
+          "id": "MissionDirectorAgent",
+          "paradigm": "Multimodal Reasoning LLM + MILP/CP-SAT Scheduler",
+          "owns_zones": ["ALL"],
+          "subscribes": ["manifest.orders", "qa.vehicle_status", "energy.forecast", "supply.inventory"],
+          "publishes": ["plan.daily_schedule", "supply.purchase_intents", "manifest.launch_slots"],
+          "authority_boundary": "Advisory & strategic scheduling only; cannot issue physical robot or valve commands."
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "name": "Digital Twin & Sim-Before-Act Gate",
+      "loop_interval_ms": [100, 10000],
+      "direct_actuation": false,
+      "agents": [
+        {
+          "id": "SimGateEngine",
+          "paradigm": "Real-Time USD Scene Graph + GPU MuJoCo/PhysX + Cryo Hydraulic Solver",
+          "owns_zones": ["ALL"],
+          "subscribes": ["twin.telemetry.*", "plan.proposals.*"],
+          "publishes": ["simgate.execution_tokens", "simgate.rejections"],
+          "verification_checks": [
+            "kinematic_collision_clearance",
+            "structural_crane_and_wind_margin",
+            "cryogenic_thermal_and_pressure_envelope",
+            "emergency_vault_retreat_reachability"
+          ],
+          "token_ttl_seconds": 30
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "name": "Domain Zone Orchestrators",
+      "loop_interval_ms": [50, 60000],
+      "direct_actuation": false,
+      "agents": [
+        {
+          "id": "FactoryAgent",
+          "owns_zones": ["Z1"],
+          "subscribes": ["plan.daily_schedule", "qa.tile_damage_map", "z1.cell_telemetry"],
+          "publishes": ["plan.proposals.z1", "lease.z1.cells", "fleet.task_requests.z1"],
+          "authority_boundary": "Controls Starfactory work orders via SimGate-verified leases."
+        },
+        {
+          "id": "MegaBayAgent",
+          "owns_zones": ["Z2"],
+          "subscribes": ["plan.daily_schedule", "qa.ndt_reports", "z2.crane_telemetry"],
+          "publishes": ["plan.proposals.z2", "lease.z2.bays", "fleet.task_requests.z2"],
+          "authority_boundary": "Coordinates Mega Bays 1-4 scaffolds, cranes, and multi-humanoid integration."
+        },
+        {
+          "id": "PropellantAgent",
+          "owns_zones": ["Z4"],
+          "subscribes": ["pad.countdown_state", "energy.load_budget", "z4.cryo_telemetry"],
+          "publishes": ["plan.proposals.z4", "lease.z4.cryo_ramps"],
+          "authority_boundary": "Proposes subcooling and transfer setpoints; strictly gated by Tier 0 SIL-4 valve interlocks."
+        },
+        {
+          "id": "PadLaunchAgent",
+          "owns_zones": ["Z5"],
+          "subscribes": ["qa.flight_certificates", "z4.propellant_ready", "z5.pad_telemetry", "range.weather_clearance"],
+          "publishes": ["plan.proposals.z5", "pad.countdown_state", "lease.z5.mechazilla", "fleet.vault_evac"],
+          "state_machine": [
+            "PAD_IDLE",
+            "STACKING",
+            "VAULT_EVAC",
+            "CRYO_CHILL",
+            "PROPELLANT_LOAD",
+            "TERMINAL_COUNT",
+            "LAUNCH",
+            "CATCH",
+            "SAFEING",
+            "TURNAROUND"
+          ],
+          "authority_boundary": "Executes launch/catch sequence only when SimGate token, MetrologyQAAgent cert, and Tier 0 interlocks are all green."
+        },
+        {
+          "id": "FleetDispatchAgent",
+          "owns_zones": ["Z3", "Z6", "ALL"],
+          "subscribes": ["fleet.task_requests.*", "fleet.robot_health", "fleet.battery_soc", "fleet.vault_evac"],
+          "publishes": ["lease.robots.assignments", "lease.robots.battery_swap", "lease.z3.spmt_routes"],
+          "authority_boundary": "Dispatches 1,240 humanoids, 14 swap towers, SPMTs, and Zone 6 self-repair queue."
+        },
+        {
+          "id": "MetrologyQAAgent",
+          "owns_zones": ["ALL"],
+          "subscribes": ["qai.laser_scans", "qai.ultrasonic_ndt", "z2.torque_logs"],
+          "publishes": ["qa.flight_certificates", "qa.tile_damage_map", "qa.defect_quarantine"],
+          "authority_boundary": "Independent quality gate; mandatory cryptographic sign-off for FLIGHT_READY."
+        },
+        {
+          "id": "EnergyGridAgent",
+          "owns_zones": ["Z6"],
+          "subscribes": ["z6.solar_bess_telemetry", "z4.cryo_demand", "weather.hurricane_alerts"],
+          "publishes": ["energy.load_budget", "lease.z6.megapack_dispatch", "energy.forecast"],
+          "authority_boundary": "Balances 120 MW solar, 1.4 GWh BESS, gas peaking, and islanding."
+        },
+        {
+          "id": "SafetyAuditorAgent",
+          "owns_zones": ["ALL"],
+          "independent_hardware": true,
+          "subscribes": ["*"],
+          "publishes": ["safety.facility_freeze", "safety.agent_quarantine", "remote.escalation_alert"],
+          "authority_boundary": "Read-only observer with unilateral Facility Freeze and container quarantine authority."
+        }
+      ]
+    },
+    {
+      "tier": 1,
+      "name": "Embodied Local Control",
+      "loop_interval_ms": [1, 10],
+      "direct_actuation": true,
+      "requires_simgate_token": true,
+      "controllers": [
+        {
+          "id": "AstroOptimusVLA",
+          "count": 1240,
+          "policy_hz": 20,
+          "mpc_hz": 1000,
+          "local_reflex_stop_ms": 2
+        },
+        {
+          "id": "HeavyIndustrialActuators",
+          "assets": ["Mechazilla-A", "Mechazilla-B", "SPMT-Fleet", "MegaBay-Cranes", "Laser-Welders"],
+          "control_hz": 500
+        }
+      ]
+    },
+    {
+      "tier": 0,
+      "name": "Deterministic Safety Envelope (SIL-4)",
+      "loop_interval_ms": [0.1, 1],
+      "neural_networks_allowed": false,
+      "overrideable_by_ai": false,
+      "interlocks": [
+        {
+          "id": "ILK-001",
+          "name": "Blast Perimeter Humanoid Vault Seal",
+          "condition": "any_robot_beacon_outside_sealed_vault_within_1200m == true",
+          "action": "HARDWARE_INHIBIT_PROPELLANT_AND_IGNITION"
+        },
+        {
+          "id": "ILK-002",
+          "name": "Explosive Atmosphere / Gas Detection",
+          "condition": "ch4_lel_pct > 10.0 OR o2_pct > 23.5",
+          "action": "N2_INERT_DELUGE_AND_DEENERGIZE_NON_EX_BUS"
+        },
+        {
+          "id": "ILK-003",
+          "name": "Cryogenic Overpressure / Rupture Protection",
+          "condition": "tank_pressure_pct_mawp > 105.0 OR abnormal_dp_dt == true",
+          "action": "OPEN_RELIEF_VALVES_AND_CLOSE_TANKFARM_ISOLATION"
+        },
+        {
+          "id": "ILK-004",
+          "name": "Mechazilla Heavy Lift Symmetry & Brake Lock",
+          "condition": "chopstick_load_asymmetry_pct > 15.0 OR hydraulic_loss == true",
+          "action": "ENGAGE_MECHANICAL_CALIPER_BRAKES_AND_FREEZE_PAD"
+        },
+        {
+          "id": "ILK-005",
+          "name": "Autonomous Flight Termination Isolation",
+          "condition": "flight_corridor_violation == true",
+          "action": "VEHICLE_INTERNAL_AFSS_ONLY_NO_GROUND_AI_PATH"
+        },
+        {
+          "id": "ILK-006",
+          "name": "StarCore Heartbeat / Signing Integrity Watchdog",
+          "condition": "starcore_heartbeat_ms > 500 OR invalid_hsm_signature == true",
+          "action": "ROBOTS_SAFE_PARK_AND_PAD_HARDWARE_SAFE_HOLD"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Rockets
 
+## Starbase
+
+- [Starbase (entirely automated with humanoid robots & AI agents) - CAD Model](../ideas/production/production-methodology/bases/starbase/starbase.md)
+
+  ![](../CAD-models/starbase-entirely-automated-with-robots-&-ai-agents/assets/starbase-aerial-masterplan.jpg)
+
 ## Rockets
 
 - [Starship CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/starship.md)
