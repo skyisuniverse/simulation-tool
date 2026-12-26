@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.22.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.21.0..v0.22.0) - 2026-12-26
+
+### 🚀 Features
+
+- **(megapack-CAD-model)**: Add a 3D CAD-model of a megapack (& megablock) - ([5f49570](https://github.com/skyisuniverse/simulation-tool/commit/5f49570dad136de6979fe3f833515cca6cc2995f))
+
+### ⚙️  Chore
+
+- **(release)**: V0.21.0 - ([5e1cf69](https://github.com/skyisuniverse/simulation-tool/commit/5e1cf691c680e613648919be4b235bc576c764f6))
+
 ## [0.21.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.20.0..v0.21.0) - 2026-12-25
 
 ### 🚀 Features
