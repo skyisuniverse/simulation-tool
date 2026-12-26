@@ -2,7 +2,9 @@
 
 ## 3D CAD Models
 
-![](img/github-readme-cover.jpg)
+![](img/ko-fi-cover.png)
+<!--![](img/github-readme-cover.webp)-->
+<!--![](img/github-readme-cover.jpg)-->
 
 - [Devices](readme/devices.md)
 - [Space](readme/space.md)
