@@ -24,6 +24,6 @@
 
   ![](../CAD-models/battery-pack-for-a-humanoid-robot/tmp/pack_front_preview.png)
 
-- [Battery Cell for a humanoid robot - CAD Model](ideas/production/production-methodology/integrated-products/robots/components/categories/power-and-thermal-management/power-management/batteries/battery-cell.md)
+- [Battery Cell for a humanoid robot - CAD Model](../ideas/production/production-methodology/integrated-products/robots/components/categories/power-and-thermal-management/power-management/batteries/battery-cell.md)
 
   ![](../CAD-models/battery-cell-for-a-humanoid-robot/tmp/cell_preview_v2.png)
