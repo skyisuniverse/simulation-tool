@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.22.1](https://github.com/skyisuniverse/simulation-tool/compare/v0.22.0..v0.22.1) - 2026-12-27
+
+### 📚 Documentation
+
+- **(cnc-machine)**: Add docs on cost estimates of a CNC Plasma cutting machine - ([7a285a6](https://github.com/skyisuniverse/simulation-tool/commit/7a285a637696fbf4466be90bc3694d4f679457c4))
+- **(cnc-machine)**: Add docs on cost components and software for CNC Plasma cutting machine - ([f95d92a](https://github.com/skyisuniverse/simulation-tool/commit/f95d92aeddb94d84947ddaa25ec190b5a7b0fec1))
+- **(cnc-machine)**: Add docs on cutting and air equipment for cnc machines (compatible plasma cutters, air compressors & air supply) - ([041ec4a](https://github.com/skyisuniverse/simulation-tool/commit/041ec4a1bc7738bae490d9ca72fe0f09f6c117c3))
+- **(readme)**: Update README.md (add new cover image) - ([348d8b4](https://github.com/skyisuniverse/simulation-tool/commit/348d8b4b04e33ff3be1941f818191e65ee29ec47))
+- **(readme)**: Move satellites section fromreadme to space.md - ([36b1753](https://github.com/skyisuniverse/simulation-tool/commit/36b17537a96e06bdab3805fe9332e4ae76a222dd))
+- **(robots)**: Add docs on weight lifting capabilities of a humanoid robot - ([b99bec5](https://github.com/skyisuniverse/simulation-tool/commit/b99bec536fb79bfe22d2ee271f523dc44f93532c))
+- **(starship)**: Add docs on possibility of production of Starship with a CNC Plasma Cutting Machine - ([265884c](https://github.com/skyisuniverse/simulation-tool/commit/265884cf76a6b8ad0cbb60db066e019825662891))
+- **(starship)**: Add docs on cost of production of Mechazilla with a CNC Plasma cutting machine - ([52be0cf](https://github.com/skyisuniverse/simulation-tool/commit/52be0cf29ac1aac38db2ddc55d55e4cf0ed5977f))
+
+### ⚙️  Chore
+
+- **(release)**: V0.22.0 - ([d05d5a4](https://github.com/skyisuniverse/simulation-tool/commit/d05d5a403d61422ad7ba773aa2e43acdbf00cfe9))
+
 ## [0.22.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.21.0..v0.22.0) - 2026-12-26
 
 ### 🚀 Features
