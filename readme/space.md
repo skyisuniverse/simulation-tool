@@ -1,14 +1,18 @@
 # Space
 
-- [Human habitat for Space - CAD Model](../ideas/production/production-methodology/bases/space/space-human-habitat/space-human-habitat.md) ([Engineering specifications](../CAD-models/space-human-habitat/README.md))
+## Rockets
 
-  ![](../CAD-models/space-human-habitat/tmp/1.jpg)
+- [Starship CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/starship.md)
 
-## Mars
+  ![](../CAD-models/test-text-to-cad-starship/tmp/final_leeward.png)
 
-- [Human Habitat for Mars - CAD Model](../ideas/production/production-methodology/bases/mars/mars-human-habitat/mars-human-habitat.md)
+- [Starship Propellant Tanks - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/propellant-tanks/propellant-tanks.md)
 
-  ![](../CAD-models/mars-human-habitat/tmp/10.jpg)
+  ![](../CAD-models/starship-propellant-tanks/outputs/snapshots/starship_v3_full_stack_cutaway.png)
+
+- [Personal Spacecraft for LEO - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/personal-spacecraft/personal-spacecraft-for-LEO/personal-spacecraft-for-LEO.md)
+
+  ![](../CAD-models/personal-spacecraft-for-LEO/tmp/01_launch_pad.png)
 
 ## Starbase
 
@@ -23,16 +27,6 @@
 - [Air Separation Unit (entirely automated with humanoid robots and AI agents) - CAD Model](../ideas/production/production-methodology/bases/starbase/air-separation-unit/air-separation-unit.md)
 
   ![](../CAD-models/air-separation-unit-automated-with-robots-ai-agents/tmp/asu-preview-front.jpg)
-
-## Rockets
-
-- [Starship CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/starship.md)
-
-  ![](../CAD-models/test-text-to-cad-starship/tmp/final_leeward.png)
-
-- [Personal Spacecraft for LEO - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/personal-spacecraft/personal-spacecraft-for-LEO/personal-spacecraft-for-LEO.md)
-
-  ![](../CAD-models/personal-spacecraft-for-LEO/tmp/01_launch_pad.png)
 
 ## Launch / Catch Towers
 
@@ -75,3 +69,15 @@
 
 - [Battery Pack (for Starlink Sattelite) - CAD Model](../ideas/production/production-methodology/integrated-products/satellites/starlink/components/categories/power-and-thermal-management/batteries/battery-pack/battery-pack.md)
   ![](../CAD-models/battery-packs-for-starlink-v3/renders/exploded_cycles.png)
+
+## Space
+
+- [Human habitat for Space - CAD Model](../ideas/production/production-methodology/bases/space/space-human-habitat/space-human-habitat.md) ([Engineering specifications](../CAD-models/space-human-habitat/README.md))
+
+  ![](../CAD-models/space-human-habitat/tmp/1.jpg)
+
+## Mars
+
+- [Human Habitat for Mars - CAD Model](../ideas/production/production-methodology/bases/mars/mars-human-habitat/mars-human-habitat.md)
+
+  ![](../CAD-models/mars-human-habitat/tmp/10.jpg)

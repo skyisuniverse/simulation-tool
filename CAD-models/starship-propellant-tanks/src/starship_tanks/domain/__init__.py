@@ -1,0 +1,71 @@
+"""Pure domain layer: immutable specs, materials, propellants, and physics validation."""
+
+from starship_tanks.domain.materials import (
+    ALLOY_30X_STAINLESS,
+    CERAMIC_FIBER_BLANKET,
+    MLI_CRYO_BLANKET,
+    TPS_TUFROC_TILE,
+    IsotropicMaterialState,
+    TemperatureDependentMaterial,
+    ThermalInsulationLayer,
+)
+from starship_tanks.domain.propellants import (
+    SUBCOOLED_LCH4,
+    SUBCOOLED_LOX,
+    PropellantSpec,
+    PropellantType,
+)
+from starship_tanks.domain.specs import (
+    ALL_TANKS,
+    BOOSTER_TANKS,
+    FLIGHT_LOAD_CASES,
+    SHIP_TANKS,
+    STARSHIP_V3_STACK,
+    DomeProfile,
+    FlightLoadCase,
+    StageType,
+    TankCategory,
+    TankGeometrySpec,
+    VehicleStackSpec,
+    get_tank_spec,
+)
+from starship_tanks.domain.validation import (
+    StackMassBudget,
+    TankVolumeMetrics,
+    compute_stack_budget,
+    compute_tank_volume_metrics,
+    nosecone_ogive_radius_m,
+    validate_all_specs,
+)
+
+__all__ = [
+    "ALLOY_30X_STAINLESS",
+    "CERAMIC_FIBER_BLANKET",
+    "MLI_CRYO_BLANKET",
+    "TPS_TUFROC_TILE",
+    "IsotropicMaterialState",
+    "TemperatureDependentMaterial",
+    "ThermalInsulationLayer",
+    "SUBCOOLED_LCH4",
+    "SUBCOOLED_LOX",
+    "PropellantSpec",
+    "PropellantType",
+    "ALL_TANKS",
+    "BOOSTER_TANKS",
+    "FLIGHT_LOAD_CASES",
+    "SHIP_TANKS",
+    "STARSHIP_V3_STACK",
+    "DomeProfile",
+    "FlightLoadCase",
+    "StageType",
+    "TankCategory",
+    "TankGeometrySpec",
+    "VehicleStackSpec",
+    "get_tank_spec",
+    "StackMassBudget",
+    "TankVolumeMetrics",
+    "compute_stack_budget",
+    "compute_tank_volume_metrics",
+    "nosecone_ogive_radius_m",
+    "validate_all_specs",
+]

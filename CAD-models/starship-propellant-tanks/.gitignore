@@ -1,0 +1,14 @@
+# __pycache__/
+# *.py[cod]
+# *.egg-info/
+# .pytest_cache/
+# .venv/
+# tmp/
+# /STEP/
+# /STL/
+# /GLB/
+# /3MF/
+# /DXF/
+# *.cvg
+# *.sta
+# *.12d

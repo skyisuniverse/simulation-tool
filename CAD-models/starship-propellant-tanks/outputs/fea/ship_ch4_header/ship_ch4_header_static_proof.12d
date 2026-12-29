@@ -1,0 +1,576 @@
+ ELEMENT            1 with label "CAX8R   " and with nodes:
+          1          3         13         11          2          8         12          6
+  is expanded into a "C3D20RA " element with topology:
+        486        492        516        510        488        494        518        512        489        504
+        513        501        491        506        515        503        487        493        517        511
+
+ ELEMENT            2 with label "CAX8R   " and with nodes:
+          3          5         15         13          4         10         14          8
+  is expanded into a "C3D20RA " element with topology:
+        492        498        522        516        494        500        524        518        495        507
+        519        504        497        509        521        506        493        499        523        517
+
+ ELEMENT            3 with label "CAX8R   " and with nodes:
+         11         13         23         21         12         18         22         16
+  is expanded into a "C3D20RA " element with topology:
+        510        516        540        534        512        518        542        536        513        528
+        537        525        515        530        539        527        511        517        541        535
+
+ ELEMENT            4 with label "CAX8R   " and with nodes:
+         13         15         25         23         14         20         24         18
+  is expanded into a "C3D20RA " element with topology:
+        516        522        546        540        518        524        548        542        519        531
+        543        528        521        533        545        530        517        523        547        541
+
+ ELEMENT            5 with label "CAX8R   " and with nodes:
+         21         23         33         31         22         28         32         26
+  is expanded into a "C3D20RA " element with topology:
+        534        540        564        558        536        542        566        560        537        552
+        561        549        539        554        563        551        535        541        565        559
+
+ ELEMENT            6 with label "CAX8R   " and with nodes:
+         23         25         35         33         24         30         34         28
+  is expanded into a "C3D20RA " element with topology:
+        540        546        570        564        542        548        572        566        543        555
+        567        552        545        557        569        554        541        547        571        565
+
+ ELEMENT            7 with label "CAX8R   " and with nodes:
+         31         33         43         41         32         38         42         36
+  is expanded into a "C3D20RA " element with topology:
+        558        564        588        582        560        566        590        584        561        576
+        585        573        563        578        587        575        559        565        589        583
+
+ ELEMENT            8 with label "CAX8R   " and with nodes:
+         33         35         45         43         34         40         44         38
+  is expanded into a "C3D20RA " element with topology:
+        564        570        594        588        566        572        596        590        567        579
+        591        576        569        581        593        578        565        571        595        589
+
+ ELEMENT            9 with label "CAX8R   " and with nodes:
+         41         43         53         51         42         48         52         46
+  is expanded into a "C3D20RA " element with topology:
+        582        588        612        606        584        590        614        608        585        600
+        609        597        587        602        611        599        583        589        613        607
+
+ ELEMENT           10 with label "CAX8R   " and with nodes:
+         43         45         55         53         44         50         54         48
+  is expanded into a "C3D20RA " element with topology:
+        588        594        618        612        590        596        620        614        591        603
+        615        600        593        605        617        602        589        595        619        613
+
+ ELEMENT           11 with label "CAX8R   " and with nodes:
+         51         53         63         61         52         58         62         56
+  is expanded into a "C3D20RA " element with topology:
+        606        612        636        630        608        614        638        632        609        624
+        633        621        611        626        635        623        607        613        637        631
+
+ ELEMENT           12 with label "CAX8R   " and with nodes:
+         53         55         65         63         54         60         64         58
+  is expanded into a "C3D20RA " element with topology:
+        612        618        642        636        614        620        644        638        615        627
+        639        624        617        629        641        626        613        619        643        637
+
+ ELEMENT           13 with label "CAX8R   " and with nodes:
+         61         63         73         71         62         68         72         66
+  is expanded into a "C3D20RA " element with topology:
+        630        636        660        654        632        638        662        656        633        648
+        657        645        635        650        659        647        631        637        661        655
+
+ ELEMENT           14 with label "CAX8R   " and with nodes:
+         63         65         75         73         64         70         74         68
+  is expanded into a "C3D20RA " element with topology:
+        636        642        666        660        638        644        668        662        639        651
+        663        648        641        653        665        650        637        643        667        661
+
+ ELEMENT           15 with label "CAX8R   " and with nodes:
+         71         73         83         81         72         78         82         76
+  is expanded into a "C3D20RA " element with topology:
+        654        660        684        678        656        662        686        680        657        672
+        681        669        659        674        683        671        655        661        685        679
+
+ ELEMENT           16 with label "CAX8R   " and with nodes:
+         73         75         85         83         74         80         84         78
+  is expanded into a "C3D20RA " element with topology:
+        660        666        690        684        662        668        692        686        663        675
+        687        672        665        677        689        674        661        667        691        685
+
+ ELEMENT           17 with label "CAX8R   " and with nodes:
+         81         83         93         91         82         88         92         86
+  is expanded into a "C3D20RA " element with topology:
+        678        684        708        702        680        686        710        704        681        696
+        705        693        683        698        707        695        679        685        709        703
+
+ ELEMENT           18 with label "CAX8R   " and with nodes:
+         83         85         95         93         84         90         94         88
+  is expanded into a "C3D20RA " element with topology:
+        684        690        714        708        686        692        716        710        687        699
+        711        696        689        701        713        698        685        691        715        709
+
+ ELEMENT           19 with label "CAX8R   " and with nodes:
+         91         93        103        101         92         98        102         96
+  is expanded into a "C3D20RA " element with topology:
+        702        708        732        726        704        710        734        728        705        720
+        729        717        707        722        731        719        703        709        733        727
+
+ ELEMENT           20 with label "CAX8R   " and with nodes:
+         93         95        105        103         94        100        104         98
+  is expanded into a "C3D20RA " element with topology:
+        708        714        738        732        710        716        740        734        711        723
+        735        720        713        725        737        722        709        715        739        733
+
+ ELEMENT           21 with label "CAX8R   " and with nodes:
+        101        103        113        111        102        108        112        106
+  is expanded into a "C3D20RA " element with topology:
+        726        732        756        750        728        734        758        752        729        744
+        753        741        731        746        755        743        727        733        757        751
+
+ ELEMENT           22 with label "CAX8R   " and with nodes:
+        103        105        115        113        104        110        114        108
+  is expanded into a "C3D20RA " element with topology:
+        732        738        762        756        734        740        764        758        735        747
+        759        744        737        749        761        746        733        739        763        757
+
+ ELEMENT           23 with label "CAX8R   " and with nodes:
+        111        113        123        121        112        118        122        116
+  is expanded into a "C3D20RA " element with topology:
+        750        756        780        774        752        758        782        776        753        768
+        777        765        755        770        779        767        751        757        781        775
+
+ ELEMENT           24 with label "CAX8R   " and with nodes:
+        113        115        125        123        114        120        124        118
+  is expanded into a "C3D20RA " element with topology:
+        756        762        786        780        758        764        788        782        759        771
+        783        768        761        773        785        770        757        763        787        781
+
+ ELEMENT           25 with label "CAX8R   " and with nodes:
+        121        123        133        131        122        128        132        126
+  is expanded into a "C3D20RA " element with topology:
+        774        780        804        798        776        782        806        800        777        792
+        801        789        779        794        803        791        775        781        805        799
+
+ ELEMENT           26 with label "CAX8R   " and with nodes:
+        123        125        135        133        124        130        134        128
+  is expanded into a "C3D20RA " element with topology:
+        780        786        810        804        782        788        812        806        783        795
+        807        792        785        797        809        794        781        787        811        805
+
+ ELEMENT           27 with label "CAX8R   " and with nodes:
+        131        133        143        141        132        138        142        136
+  is expanded into a "C3D20RA " element with topology:
+        798        804        828        822        800        806        830        824        801        816
+        825        813        803        818        827        815        799        805        829        823
+
+ ELEMENT           28 with label "CAX8R   " and with nodes:
+        133        135        145        143        134        140        144        138
+  is expanded into a "C3D20RA " element with topology:
+        804        810        834        828        806        812        836        830        807        819
+        831        816        809        821        833        818        805        811        835        829
+
+ ELEMENT           29 with label "CAX8R   " and with nodes:
+        141        143        153        151        142        148        152        146
+  is expanded into a "C3D20RA " element with topology:
+        822        828        852        846        824        830        854        848        825        840
+        849        837        827        842        851        839        823        829        853        847
+
+ ELEMENT           30 with label "CAX8R   " and with nodes:
+        143        145        155        153        144        150        154        148
+  is expanded into a "C3D20RA " element with topology:
+        828        834        858        852        830        836        860        854        831        843
+        855        840        833        845        857        842        829        835        859        853
+
+ ELEMENT           31 with label "CAX8R   " and with nodes:
+        151        153        163        161        152        158        162        156
+  is expanded into a "C3D20RA " element with topology:
+        846        852        876        870        848        854        878        872        849        864
+        873        861        851        866        875        863        847        853        877        871
+
+ ELEMENT           32 with label "CAX8R   " and with nodes:
+        153        155        165        163        154        160        164        158
+  is expanded into a "C3D20RA " element with topology:
+        852        858        882        876        854        860        884        878        855        867
+        879        864        857        869        881        866        853        859        883        877
+
+ ELEMENT           33 with label "CAX8R   " and with nodes:
+        161        163        173        171        162        168        172        166
+  is expanded into a "C3D20RA " element with topology:
+        870        876        900        894        872        878        902        896        873        888
+        897        885        875        890        899        887        871        877        901        895
+
+ ELEMENT           34 with label "CAX8R   " and with nodes:
+        163        165        175        173        164        170        174        168
+  is expanded into a "C3D20RA " element with topology:
+        876        882        906        900        878        884        908        902        879        891
+        903        888        881        893        905        890        877        883        907        901
+
+ ELEMENT           35 with label "CAX8R   " and with nodes:
+        171        173        183        181        172        178        182        176
+  is expanded into a "C3D20RA " element with topology:
+        894        900        924        918        896        902        926        920        897        912
+        921        909        899        914        923        911        895        901        925        919
+
+ ELEMENT           36 with label "CAX8R   " and with nodes:
+        173        175        185        183        174        180        184        178
+  is expanded into a "C3D20RA " element with topology:
+        900        906        930        924        902        908        932        926        903        915
+        927        912        905        917        929        914        901        907        931        925
+
+ ELEMENT           37 with label "CAX8R   " and with nodes:
+        181        183        193        191        182        188        192        186
+  is expanded into a "C3D20RA " element with topology:
+        918        924        948        942        920        926        950        944        921        936
+        945        933        923        938        947        935        919        925        949        943
+
+ ELEMENT           38 with label "CAX8R   " and with nodes:
+        183        185        195        193        184        190        194        188
+  is expanded into a "C3D20RA " element with topology:
+        924        930        954        948        926        932        956        950        927        939
+        951        936        929        941        953        938        925        931        955        949
+
+ ELEMENT           39 with label "CAX8R   " and with nodes:
+        191        193        203        201        192        198        202        196
+  is expanded into a "C3D20RA " element with topology:
+        942        948        972        966        944        950        974        968        945        960
+        969        957        947        962        971        959        943        949        973        967
+
+ ELEMENT           40 with label "CAX8R   " and with nodes:
+        193        195        205        203        194        200        204        198
+  is expanded into a "C3D20RA " element with topology:
+        948        954        978        972        950        956        980        974        951        963
+        975        960        953        965        977        962        949        955        979        973
+
+ ELEMENT           41 with label "CAX8R   " and with nodes:
+        201        203        213        211        202        208        212        206
+  is expanded into a "C3D20RA " element with topology:
+        966        972        996        990        968        974        998        992        969        984
+        993        981        971        986        995        983        967        973        997        991
+
+ ELEMENT           42 with label "CAX8R   " and with nodes:
+        203        205        215        213        204        210        214        208
+  is expanded into a "C3D20RA " element with topology:
+        972        978       1002        996        974        980       1004        998        975        987
+        999        984        977        989       1001        986        973        979       1003        997
+
+ ELEMENT           43 with label "CAX8R   " and with nodes:
+        211        213        223        221        212        218        222        216
+  is expanded into a "C3D20RA " element with topology:
+        990        996       1020       1014        992        998       1022       1016        993       1008
+       1017       1005        995       1010       1019       1007        991        997       1021       1015
+
+ ELEMENT           44 with label "CAX8R   " and with nodes:
+        213        215        225        223        214        220        224        218
+  is expanded into a "C3D20RA " element with topology:
+        996       1002       1026       1020        998       1004       1028       1022        999       1011
+       1023       1008       1001       1013       1025       1010        997       1003       1027       1021
+
+ ELEMENT           45 with label "CAX8R   " and with nodes:
+        221        223        233        231        222        228        232        226
+  is expanded into a "C3D20RA " element with topology:
+       1014       1020       1044       1038       1016       1022       1046       1040       1017       1032
+       1041       1029       1019       1034       1043       1031       1015       1021       1045       1039
+
+ ELEMENT           46 with label "CAX8R   " and with nodes:
+        223        225        235        233        224        230        234        228
+  is expanded into a "C3D20RA " element with topology:
+       1020       1026       1050       1044       1022       1028       1052       1046       1023       1035
+       1047       1032       1025       1037       1049       1034       1021       1027       1051       1045
+
+ ELEMENT           47 with label "CAX8R   " and with nodes:
+        231        233        243        241        232        238        242        236
+  is expanded into a "C3D20RA " element with topology:
+       1038       1044       1068       1062       1040       1046       1070       1064       1041       1056
+       1065       1053       1043       1058       1067       1055       1039       1045       1069       1063
+
+ ELEMENT           48 with label "CAX8R   " and with nodes:
+        233        235        245        243        234        240        244        238
+  is expanded into a "C3D20RA " element with topology:
+       1044       1050       1074       1068       1046       1052       1076       1070       1047       1059
+       1071       1056       1049       1061       1073       1058       1045       1051       1075       1069
+
+ ELEMENT           49 with label "CAX8R   " and with nodes:
+        241        243        253        251        242        248        252        246
+  is expanded into a "C3D20RA " element with topology:
+       1062       1068       1092       1086       1064       1070       1094       1088       1065       1080
+       1089       1077       1067       1082       1091       1079       1063       1069       1093       1087
+
+ ELEMENT           50 with label "CAX8R   " and with nodes:
+        243        245        255        253        244        250        254        248
+  is expanded into a "C3D20RA " element with topology:
+       1068       1074       1098       1092       1070       1076       1100       1094       1071       1083
+       1095       1080       1073       1085       1097       1082       1069       1075       1099       1093
+
+ ELEMENT           51 with label "CAX8R   " and with nodes:
+        251        253        263        261        252        258        262        256
+  is expanded into a "C3D20RA " element with topology:
+       1086       1092       1116       1110       1088       1094       1118       1112       1089       1104
+       1113       1101       1091       1106       1115       1103       1087       1093       1117       1111
+
+ ELEMENT           52 with label "CAX8R   " and with nodes:
+        253        255        265        263        254        260        264        258
+  is expanded into a "C3D20RA " element with topology:
+       1092       1098       1122       1116       1094       1100       1124       1118       1095       1107
+       1119       1104       1097       1109       1121       1106       1093       1099       1123       1117
+
+ ELEMENT           53 with label "CAX8R   " and with nodes:
+        261        263        273        271        262        268        272        266
+  is expanded into a "C3D20RA " element with topology:
+       1110       1116       1140       1134       1112       1118       1142       1136       1113       1128
+       1137       1125       1115       1130       1139       1127       1111       1117       1141       1135
+
+ ELEMENT           54 with label "CAX8R   " and with nodes:
+        263        265        275        273        264        270        274        268
+  is expanded into a "C3D20RA " element with topology:
+       1116       1122       1146       1140       1118       1124       1148       1142       1119       1131
+       1143       1128       1121       1133       1145       1130       1117       1123       1147       1141
+
+ ELEMENT           55 with label "CAX8R   " and with nodes:
+        271        273        283        281        272        278        282        276
+  is expanded into a "C3D20RA " element with topology:
+       1134       1140       1164       1158       1136       1142       1166       1160       1137       1152
+       1161       1149       1139       1154       1163       1151       1135       1141       1165       1159
+
+ ELEMENT           56 with label "CAX8R   " and with nodes:
+        273        275        285        283        274        280        284        278
+  is expanded into a "C3D20RA " element with topology:
+       1140       1146       1170       1164       1142       1148       1172       1166       1143       1155
+       1167       1152       1145       1157       1169       1154       1141       1147       1171       1165
+
+ ELEMENT           57 with label "CAX8R   " and with nodes:
+        281        283        293        291        282        288        292        286
+  is expanded into a "C3D20RA " element with topology:
+       1158       1164       1188       1182       1160       1166       1190       1184       1161       1176
+       1185       1173       1163       1178       1187       1175       1159       1165       1189       1183
+
+ ELEMENT           58 with label "CAX8R   " and with nodes:
+        283        285        295        293        284        290        294        288
+  is expanded into a "C3D20RA " element with topology:
+       1164       1170       1194       1188       1166       1172       1196       1190       1167       1179
+       1191       1176       1169       1181       1193       1178       1165       1171       1195       1189
+
+ ELEMENT           59 with label "CAX8R   " and with nodes:
+        291        293        303        301        292        298        302        296
+  is expanded into a "C3D20RA " element with topology:
+       1182       1188       1212       1206       1184       1190       1214       1208       1185       1200
+       1209       1197       1187       1202       1211       1199       1183       1189       1213       1207
+
+ ELEMENT           60 with label "CAX8R   " and with nodes:
+        293        295        305        303        294        300        304        298
+  is expanded into a "C3D20RA " element with topology:
+       1188       1194       1218       1212       1190       1196       1220       1214       1191       1203
+       1215       1200       1193       1205       1217       1202       1189       1195       1219       1213
+
+ ELEMENT           61 with label "CAX8R   " and with nodes:
+        301        303        313        311        302        308        312        306
+  is expanded into a "C3D20RA " element with topology:
+       1206       1212       1236       1230       1208       1214       1238       1232       1209       1224
+       1233       1221       1211       1226       1235       1223       1207       1213       1237       1231
+
+ ELEMENT           62 with label "CAX8R   " and with nodes:
+        303        305        315        313        304        310        314        308
+  is expanded into a "C3D20RA " element with topology:
+       1212       1218       1242       1236       1214       1220       1244       1238       1215       1227
+       1239       1224       1217       1229       1241       1226       1213       1219       1243       1237
+
+ ELEMENT           63 with label "CAX8R   " and with nodes:
+        311        313        323        321        312        318        322        316
+  is expanded into a "C3D20RA " element with topology:
+       1230       1236       1260       1254       1232       1238       1262       1256       1233       1248
+       1257       1245       1235       1250       1259       1247       1231       1237       1261       1255
+
+ ELEMENT           64 with label "CAX8R   " and with nodes:
+        313        315        325        323        314        320        324        318
+  is expanded into a "C3D20RA " element with topology:
+       1236       1242       1266       1260       1238       1244       1268       1262       1239       1251
+       1263       1248       1241       1253       1265       1250       1237       1243       1267       1261
+
+ ELEMENT           65 with label "CAX8R   " and with nodes:
+        321        323        333        331        322        328        332        326
+  is expanded into a "C3D20RA " element with topology:
+       1254       1260       1284       1278       1256       1262       1286       1280       1257       1272
+       1281       1269       1259       1274       1283       1271       1255       1261       1285       1279
+
+ ELEMENT           66 with label "CAX8R   " and with nodes:
+        323        325        335        333        324        330        334        328
+  is expanded into a "C3D20RA " element with topology:
+       1260       1266       1290       1284       1262       1268       1292       1286       1263       1275
+       1287       1272       1265       1277       1289       1274       1261       1267       1291       1285
+
+ ELEMENT           67 with label "CAX8R   " and with nodes:
+        331        333        343        341        332        338        342        336
+  is expanded into a "C3D20RA " element with topology:
+       1278       1284       1308       1302       1280       1286       1310       1304       1281       1296
+       1305       1293       1283       1298       1307       1295       1279       1285       1309       1303
+
+ ELEMENT           68 with label "CAX8R   " and with nodes:
+        333        335        345        343        334        340        344        338
+  is expanded into a "C3D20RA " element with topology:
+       1284       1290       1314       1308       1286       1292       1316       1310       1287       1299
+       1311       1296       1289       1301       1313       1298       1285       1291       1315       1309
+
+ ELEMENT           69 with label "CAX8R   " and with nodes:
+        341        343        353        351        342        348        352        346
+  is expanded into a "C3D20RA " element with topology:
+       1302       1308       1332       1326       1304       1310       1334       1328       1305       1320
+       1329       1317       1307       1322       1331       1319       1303       1309       1333       1327
+
+ ELEMENT           70 with label "CAX8R   " and with nodes:
+        343        345        355        353        344        350        354        348
+  is expanded into a "C3D20RA " element with topology:
+       1308       1314       1338       1332       1310       1316       1340       1334       1311       1323
+       1335       1320       1313       1325       1337       1322       1309       1315       1339       1333
+
+ ELEMENT           71 with label "CAX8R   " and with nodes:
+        351        353        363        361        352        358        362        356
+  is expanded into a "C3D20RA " element with topology:
+       1326       1332       1356       1350       1328       1334       1358       1352       1329       1344
+       1353       1341       1331       1346       1355       1343       1327       1333       1357       1351
+
+ ELEMENT           72 with label "CAX8R   " and with nodes:
+        353        355        365        363        354        360        364        358
+  is expanded into a "C3D20RA " element with topology:
+       1332       1338       1362       1356       1334       1340       1364       1358       1335       1347
+       1359       1344       1337       1349       1361       1346       1333       1339       1363       1357
+
+ ELEMENT           73 with label "CAX8R   " and with nodes:
+        361        363        373        371        362        368        372        366
+  is expanded into a "C3D20RA " element with topology:
+       1350       1356       1380       1374       1352       1358       1382       1376       1353       1368
+       1377       1365       1355       1370       1379       1367       1351       1357       1381       1375
+
+ ELEMENT           74 with label "CAX8R   " and with nodes:
+        363        365        375        373        364        370        374        368
+  is expanded into a "C3D20RA " element with topology:
+       1356       1362       1386       1380       1358       1364       1388       1382       1359       1371
+       1383       1368       1361       1373       1385       1370       1357       1363       1387       1381
+
+ ELEMENT           75 with label "CAX8R   " and with nodes:
+        371        373        383        381        372        378        382        376
+  is expanded into a "C3D20RA " element with topology:
+       1374       1380       1404       1398       1376       1382       1406       1400       1377       1392
+       1401       1389       1379       1394       1403       1391       1375       1381       1405       1399
+
+ ELEMENT           76 with label "CAX8R   " and with nodes:
+        373        375        385        383        374        380        384        378
+  is expanded into a "C3D20RA " element with topology:
+       1380       1386       1410       1404       1382       1388       1412       1406       1383       1395
+       1407       1392       1385       1397       1409       1394       1381       1387       1411       1405
+
+ ELEMENT           77 with label "CAX8R   " and with nodes:
+        381        383        393        391        382        388        392        386
+  is expanded into a "C3D20RA " element with topology:
+       1398       1404       1428       1422       1400       1406       1430       1424       1401       1416
+       1425       1413       1403       1418       1427       1415       1399       1405       1429       1423
+
+ ELEMENT           78 with label "CAX8R   " and with nodes:
+        383        385        395        393        384        390        394        388
+  is expanded into a "C3D20RA " element with topology:
+       1404       1410       1434       1428       1406       1412       1436       1430       1407       1419
+       1431       1416       1409       1421       1433       1418       1405       1411       1435       1429
+
+ ELEMENT           79 with label "CAX8R   " and with nodes:
+        391        393        403        401        392        398        402        396
+  is expanded into a "C3D20RA " element with topology:
+       1422       1428       1452       1446       1424       1430       1454       1448       1425       1440
+       1449       1437       1427       1442       1451       1439       1423       1429       1453       1447
+
+ ELEMENT           80 with label "CAX8R   " and with nodes:
+        393        395        405        403        394        400        404        398
+  is expanded into a "C3D20RA " element with topology:
+       1428       1434       1458       1452       1430       1436       1460       1454       1431       1443
+       1455       1440       1433       1445       1457       1442       1429       1435       1459       1453
+
+ ELEMENT           81 with label "CAX8R   " and with nodes:
+        401        403        413        411        402        408        412        406
+  is expanded into a "C3D20RA " element with topology:
+       1446       1452       1476       1470       1448       1454       1478       1472       1449       1464
+       1473       1461       1451       1466       1475       1463       1447       1453       1477       1471
+
+ ELEMENT           82 with label "CAX8R   " and with nodes:
+        403        405        415        413        404        410        414        408
+  is expanded into a "C3D20RA " element with topology:
+       1452       1458       1482       1476       1454       1460       1484       1478       1455       1467
+       1479       1464       1457       1469       1481       1466       1453       1459       1483       1477
+
+ ELEMENT           83 with label "CAX8R   " and with nodes:
+        411        413        423        421        412        418        422        416
+  is expanded into a "C3D20RA " element with topology:
+       1470       1476       1500       1494       1472       1478       1502       1496       1473       1488
+       1497       1485       1475       1490       1499       1487       1471       1477       1501       1495
+
+ ELEMENT           84 with label "CAX8R   " and with nodes:
+        413        415        425        423        414        420        424        418
+  is expanded into a "C3D20RA " element with topology:
+       1476       1482       1506       1500       1478       1484       1508       1502       1479       1491
+       1503       1488       1481       1493       1505       1490       1477       1483       1507       1501
+
+ ELEMENT           85 with label "CAX8R   " and with nodes:
+        421        423        433        431        422        428        432        426
+  is expanded into a "C3D20RA " element with topology:
+       1494       1500       1524       1518       1496       1502       1526       1520       1497       1512
+       1521       1509       1499       1514       1523       1511       1495       1501       1525       1519
+
+ ELEMENT           86 with label "CAX8R   " and with nodes:
+        423        425        435        433        424        430        434        428
+  is expanded into a "C3D20RA " element with topology:
+       1500       1506       1530       1524       1502       1508       1532       1526       1503       1515
+       1527       1512       1505       1517       1529       1514       1501       1507       1531       1525
+
+ ELEMENT           87 with label "CAX8R   " and with nodes:
+        431        433        443        441        432        438        442        436
+  is expanded into a "C3D20RA " element with topology:
+       1518       1524       1548       1542       1520       1526       1550       1544       1521       1536
+       1545       1533       1523       1538       1547       1535       1519       1525       1549       1543
+
+ ELEMENT           88 with label "CAX8R   " and with nodes:
+        433        435        445        443        434        440        444        438
+  is expanded into a "C3D20RA " element with topology:
+       1524       1530       1554       1548       1526       1532       1556       1550       1527       1539
+       1551       1536       1529       1541       1553       1538       1525       1531       1555       1549
+
+ ELEMENT           89 with label "CAX8R   " and with nodes:
+        441        443        453        451        442        448        452        446
+  is expanded into a "C3D20RA " element with topology:
+       1542       1548       1572       1566       1544       1550       1574       1568       1545       1560
+       1569       1557       1547       1562       1571       1559       1543       1549       1573       1567
+
+ ELEMENT           90 with label "CAX8R   " and with nodes:
+        443        445        455        453        444        450        454        448
+  is expanded into a "C3D20RA " element with topology:
+       1548       1554       1578       1572       1550       1556       1580       1574       1551       1563
+       1575       1560       1553       1565       1577       1562       1549       1555       1579       1573
+
+ ELEMENT           91 with label "CAX8R   " and with nodes:
+        451        453        463        461        452        458        462        456
+  is expanded into a "C3D20RA " element with topology:
+       1566       1572       1596       1590       1568       1574       1598       1592       1569       1584
+       1593       1581       1571       1586       1595       1583       1567       1573       1597       1591
+
+ ELEMENT           92 with label "CAX8R   " and with nodes:
+        453        455        465        463        454        460        464        458
+  is expanded into a "C3D20RA " element with topology:
+       1572       1578       1602       1596       1574       1580       1604       1598       1575       1587
+       1599       1584       1577       1589       1601       1586       1573       1579       1603       1597
+
+ ELEMENT           93 with label "CAX8R   " and with nodes:
+        461        463        473        471        462        468        472        466
+  is expanded into a "C3D20RA " element with topology:
+       1590       1596       1620       1614       1592       1598       1622       1616       1593       1608
+       1617       1605       1595       1610       1619       1607       1591       1597       1621       1615
+
+ ELEMENT           94 with label "CAX8R   " and with nodes:
+        463        465        475        473        464        470        474        468
+  is expanded into a "C3D20RA " element with topology:
+       1596       1602       1626       1620       1598       1604       1628       1622       1599       1611
+       1623       1608       1601       1613       1625       1610       1597       1603       1627       1621
+
+ ELEMENT           95 with label "CAX8R   " and with nodes:
+        471        473        483        481        472        478        482        476
+  is expanded into a "C3D20RA " element with topology:
+       1614       1620       1644       1638       1616       1622       1646       1640       1617       1632
+       1641       1629       1619       1634       1643       1631       1615       1621       1645       1639
+
+ ELEMENT           96 with label "CAX8R   " and with nodes:
+        473        475        485        483        474        480        484        478
+  is expanded into a "C3D20RA " element with topology:
+       1620       1626       1650       1644       1622       1628       1652       1646       1623       1635
+       1647       1632       1625       1637       1649       1634       1621       1627       1651       1645
+
