@@ -14,8 +14,8 @@ Instead of commissioning bespoke aerospace tooling, SpaceX adapted heavy-duty ta
 
 Before bending, the raw 304L stainless steel coil (approx. 1.83 meters wide and ~4 mm thick) passes through an integrated coil-processing line:
 
-- **[Motorized Decoiler / Mandrel](./decoiler.md)**: Holds the multi-ton steel roll and feeds it into the line.
-- **[Multi-Roll Straightener / Leveler](./leveler.md)**: Flattens the steel strip to remove "coil set" (the natural curvature from being wound into a roll) so it feeds accurately.
+- **[Motorized Decoiler / Mandrel](./Motorized-Decoiler-(Mandrel).md)**: Holds the multi-ton steel roll and feeds it into the line.
+- **[Multi-Roll Straightener / Leveler](./Multi-Roll-Straightener-(Leveler).md)**: Flattens the steel strip to remove "coil set" (the natural curvature from being wound into a roll) so it feeds accurately.
 - **[Industrial Guillotine Shear](./Industrial-Guillotine-Shear.md)**: Cuts the flattened sheet cleanly to the exact ~28.3-meter circumference length needed for a 9-meter ring.
 
 ## 2. Plate Rolling Machine (The Bender)
