@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.23.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.22.1..v0.23.0) - 2026-12-29
+
+### 🚀 Features
+
+- **(starship-propellant-tanks-CAD-model)**: Add a 3D CAD-model of Starship Propellant Tanks (with FEA, CFD, Thermal, Multiphysics simulations & reports, unit tests) - ([870fecf](https://github.com/skyisuniverse/simulation-tool/commit/870fecf5c6334b20f85caea00952976011d1788c))
+
+### 📚 Documentation
+
+- **(starship)**: Add docs & basic file structure for articles on Production Methodology of metal rings for Starship body - ([bb6b87b](https://github.com/skyisuniverse/simulation-tool/commit/bb6b87b0ac86924b6f281920677e29c2836c4404))
+- **(starship)**: Add article on Equipment for production of Starship Metal Rings - ([c3ab548](https://github.com/skyisuniverse/simulation-tool/commit/c3ab54885d448b747ff00737b35c1a668c2b8781))
+- **(techstack)**: Add docs on swarm and swarm workflow in antigravity - ([45bf5bf](https://github.com/skyisuniverse/simulation-tool/commit/45bf5bf3ef984e82139d5a2dfcddd950ab4c4d56))
+
+### ⚙️  Chore
+
+- **(release)**: V0.22.1 - ([763173a](https://github.com/skyisuniverse/simulation-tool/commit/763173af441a04e69cec0f2ae27aedab5269200c))
+
 ## [0.22.1](https://github.com/skyisuniverse/simulation-tool/compare/v0.22.0..v0.22.1) - 2026-12-27
 
 ### 📚 Documentation
