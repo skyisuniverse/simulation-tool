@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Starship Avionics System Architecture Explorer — Super Heavy &amp; Ship</title>
+<style>
+  :root {
+    --bg: #080c14;
+    --panel: #0f1623;
+    --panel-2: #151e2e;
+    --border: #24324a;
+    --text: #e6edf7;
+    --muted: #8ea0bc;
+    --cyan: #38bdf8;
+    --amber: #f59e0b;
+    --orange: #f97316;
+    --emerald: #10b981;
+    --violet: #a78bfa;
+    --red: #ef4444;
+    --sky: #60a5fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(90deg, #0d1524 0%, #101b30 55%, #0c1320 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 { font-size: 18px; letter-spacing: 0.4px; font-weight: 700; }
+  .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi-strip { display: flex; flex-wrap: wrap; gap: 10px; }
+  .kpi {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    min-width: 118px;
+  }
+  .kpi .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+  .kpi .val { font-size: 14px; font-weight: 700; color: var(--cyan); font-variant-numeric: tabular-nums; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 10px 22px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--cyan); }
+  .tab-btn.active { background: #142844; color: var(--cyan); border-color: var(--cyan); }
+
+  .view { display: none; padding: 16px 22px 28px; }
+  .view.active { display: block; }
+
+  .arch-grid {
+    display: grid;
+    grid-template-columns: 1fr 390px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1120px) {
+    .arch-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .card h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .chip {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .chip.active { color: var(--text); border-color: currentColor; background: #1c2940; }
+
+  .phase-bar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 900px) { .phase-bar { grid-template-columns: repeat(2, 1fr); } }
+  .phase-btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 11px;
+    transition: all 0.15s;
+  }
+  .phase-btn strong { display: block; color: var(--text); font-size: 11.5px; margin-bottom: 2px; }
+  .phase-btn.active { border-color: var(--cyan); background: #13253e; }
+
+  .telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 900px) { .telemetry-strip { grid-template-columns: repeat(3, 1fr); } }
+  .t-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+  }
+  .t-box .t-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+  .t-box .t-val { font-size: 15px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .t-box .t-sub { font-size: 10.5px; color: var(--muted); }
+
+  .svg-wrap {
+    background: #070b12;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  svg#archSvg { width: 100%; height: auto; display: block; }
+  .lru-node { cursor: pointer; transition: opacity 0.2s, filter 0.15s; }
+  .lru-node:hover rect { stroke-width: 2.4; filter: drop-shadow(0 0 6px rgba(56,189,248,0.55)); }
+  .lru-node.selected rect { stroke: #ffffff !important; stroke-width: 2.6; }
+  .lru-node.dimmed { opacity: 0.18; }
+  .bus-line { transition: opacity 0.2s, stroke-width 0.2s; fill: none; }
+  .bus-line.dimmed { opacity: 0.08; }
+
+  .inspector-empty { color: var(--muted); font-size: 13px; padding: 14px 0; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .spec-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+  .spec-table td { padding: 6px 4px; border-bottom: 1px solid #1c273b; vertical-align: top; }
+  .spec-table td:first-child { color: var(--muted); width: 42%; }
+  .spec-table td:last-child { font-weight: 600; text-align: right; }
+
+  .notes-box {
+    margin-top: 12px;
+    background: var(--panel-2);
+    border-left: 3px solid var(--cyan);
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px;
+    color: #cdd8ea;
+  }
+
+  .sim-grid { display: grid; grid-template-columns: 320px 1fr; gap: 16px; }
+  @media (max-width: 960px) { .sim-grid { grid-template-columns: 1fr; } }
+  .btn-stack { display: flex; flex-direction: column; gap: 8px; }
+  .action-btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .action-btn:hover { border-color: var(--cyan); background: #1a2740; }
+  .action-btn.danger:hover { border-color: var(--red); background: #2c151c; }
+  .action-btn small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+  .lane-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .lane-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .lane-card.healthy { border-color: var(--emerald); }
+  .lane-card.fault { border-color: var(--red); background: #241319; }
+  .lane-card.warning { border-color: var(--amber); background: #241d11; }
+
+  canvas#tmrCanvas {
+    width: 100%;
+    height: 290px;
+    background: #060a11;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: block;
+  }
+  .event-log {
+    margin-top: 10px;
+    max-height: 155px;
+    overflow-y: auto;
+    background: #070b12;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+  }
+  .event-log div { padding: 2px 0; border-bottom: 1px solid #121a29; }
+
+  .budget-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 960px) { .budget-grid { grid-template-columns: 1fr; } }
+  .bar-row { margin-bottom: 10px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+  .bar-track { background: #1a2438; height: 10px; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  table.data-table th {
+    text-align: left; padding: 7px 8px; background: var(--panel-2); color: var(--muted);
+    border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase;
+  }
+  table.data-table td { padding: 7px 8px; border-bottom: 1px solid #182234; font-variant-numeric: tabular-nums; }
+  .pass-pill { background: rgba(16,185,129,0.16); color: var(--emerald); padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>STARSHIP AVIONICS SYSTEM ARCHITECTURE EXPLORER</h1>
+    <p>Super Heavy Booster (33 Raptors · 4 Grid Fins) + Upper Stage Ship (6 Raptors · 4 Aero Flaps) · Reusable Cargo/Tanker Baseline</p>
+  </div>
+  <div class="kpi-strip">
+    <div class="kpi"><div class="lbl">Stack Avionics Mass</div><div class="val">2,313.8 kg</div></div>
+    <div class="kpi"><div class="lbl">Installed Energy</div><div class="val">228.0 kWh</div></div>
+    <div class="kpi"><div class="lbl">TTEthernet Crit BW</div><div class="val">4.23%</div></div>
+    <div class="kpi"><div class="lbl">P(Loss Compute)</div><div class="val">3.38e-13</div></div>
+    <div class="kpi"><div class="lbl">Reentry Starlink</div><div class="val">+7.99 dB</div></div>
+    <div class="kpi"><div class="lbl">Peak Cold Plate</div><div class="val">44.01 °C</div></div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="switchTab('arch', this)">1. Stacked Vehicle Topology &amp; Flight Phases</button>
+  <button class="tab-btn" onclick="switchTab('tmr', this)">2. Live TMR / PolarFire Voter Fault-Injection Sandbox</button>
+  <button class="tab-btn" onclick="switchTab('budgets', this)">3. Verified Mass, Power, Bus, RF &amp; Thermal Budgets</button>
+</nav>
+
+<!-- ==================== TAB 1: ARCHITECTURE EXPLORER ==================== -->
+<section id="tab-arch" class="view active">
+  <div class="phase-bar" id="phaseBar"></div>
+  <div class="telemetry-strip" id="telemetryStrip"></div>
+
+  <div class="arch-grid">
+    <div class="card">
+      <h2>
+        <span>Stacked Starship Avionics Schematic (Click any LRU for Specs &amp; ICDs)</span>
+        <span id="bsiStateBadge" class="badge" style="background:#14362a;color:#34d399;">BSI UMBILICAL: MATED</span>
+      </h2>
+      <div class="toolbar" id="layerBar"></div>
+      <div class="svg-wrap">
+        <svg id="archSvg" viewBox="0 0 980 760" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrCyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+            <marker id="arrOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316" />
+            </marker>
+            <marker id="arrEmerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+            </marker>
+          </defs>
+
+          <!-- Stage Containers -->
+          <rect x="14" y="14" width="952" height="330" rx="12" fill="#0c1322" stroke="#223554" stroke-width="1.5" />
+          <text x="28" y="36" fill="#7dd3fc" font-size="13" font-weight="700" letter-spacing="1">UPPER STAGE SHIP (S-STAGE · 52 m · 6 RAPTORS · 4 AERO FLAPS · 1,159.5 kg AVIONICS · 128 kWh)</text>
+
+          <!-- Hot-Staging Umbilical Bar -->
+          <rect id="bsiBox" x="120" y="356" width="740" height="40" rx="8" fill="#1e1b2e" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="6 3" />
+          <text x="490" y="374" text-anchor="middle" fill="#e9d5ff" font-size="11.5" font-weight="700">HOT-STAGE RING (HSR) 4-QUADRANT BLIND-MATE UMBILICAL (BSI)</text>
+          <text id="bsiSubText" x="490" y="389" text-anchor="middle" fill="#c4b5fd" font-size="10">Dual 1000BASE-T1 · 3-of-3 Voted Separation Interlock · 48V Solid-State Trickle Bus · 3.2 ms Handover</text>
+
+          <rect x="14" y="408" width="952" height="338" rx="12" fill="#0c1322" stroke="#223554" stroke-width="1.5" />
+          <text x="28" y="430" fill="#fdba74" font-size="13" font-weight="700" letter-spacing="1">SUPER HEAVY BOOSTER (B-STAGE · 71 m · 33 RAPTORS · 4 GRID FINS · 1,154.3 kg AVIONICS · 100 kWh)</text>
+
+          <!-- BUS CONNECTIONS (DATA / POWER / RF / AFTS) -->
+          <g id="busLayer">
+            <!-- Ship TTEthernet Backbone (Cyan) -->
+            <path class="bus-line" data-layer="tteth" d="M 220 96 L 260 96" stroke="#38bdf8" stroke-width="2.6" />
+            <path class="bus-line" data-layer="tteth" d="M 410 96 L 450 96" stroke="#38bdf8" stroke-width="2.4" />
+            <path class="bus-line" data-layer="tteth" d="M 335 128 L 335 174 L 220 174 L 220 202" stroke="#38bdf8" stroke-width="2.4" />
+            <path class="bus-line" data-layer="tteth" d="M 335 174 L 545 174 L 545 202" stroke="#38bdf8" stroke-width="2.4" />
+            <path class="bus-line" data-layer="tteth" d="M 335 174 L 745 174 L 745 128" stroke="#38bdf8" stroke-width="2.4" />
+
+            <!-- Ship CCDL LVDS Voter Mesh (Violet) -->
+            <path class="bus-line" data-layer="compute" d="M 46 132 L 196 132" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 3" />
+
+            <!-- Ship 48V LV Power (Amber) -->
+            <path class="bus-line" data-layer="lv48" d="M 105 202 L 105 128" stroke="#f59e0b" stroke-width="2.4" />
+            <path class="bus-line" data-layer="lv48" d="M 105 156 L 315 156 L 315 128" stroke="#f59e0b" stroke-width="2" />
+            <path class="bus-line" data-layer="lv48" d="M 105 256 L 105 274" stroke="#f59e0b" stroke-width="2.4" />
+
+            <!-- Ship 400V HV Power (Orange) -->
+            <path class="bus-line" data-layer="hv400" d="M 370 296 L 440 296" stroke="#f97316" stroke-width="3.2" marker-end="url(#arrOrange)" />
+            <path class="bus-line" data-layer="hv400" d="M 370 280 L 660 280" stroke="#f97316" stroke-width="3.2" marker-end="url(#arrOrange)" />
+
+            <!-- Ship CAN-FD Raptor & Flap Control (Emerald) -->
+            <path class="bus-line" data-layer="canfd" d="M 545 254 L 545 270" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrEmerald)" />
+            <path class="bus-line" data-layer="canfd" d="M 605 228 L 745 228 L 745 270" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrEmerald)" />
+
+            <!-- BSI Cross-Stage Umbilical Links -->
+            <path id="bsiLink1" class="bus-line" data-layer="tteth" d="M 335 344 L 335 454" stroke="#38bdf8" stroke-width="2.8" stroke-dasharray="6 4" />
+            <path id="bsiLink2" class="bus-line" data-layer="compute" d="M 490 344 L 490 454" stroke="#a78bfa" stroke-width="2.8" stroke-dasharray="6 4" />
+            <path id="bsiLink3" class="bus-line" data-layer="lv48" d="M 190 344 L 190 454" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 4" />
+
+            <!-- Booster TTEthernet Backbone (Cyan) -->
+            <path class="bus-line" data-layer="tteth" d="M 220 492 L 260 492" stroke="#38bdf8" stroke-width="2.6" />
+            <path class="bus-line" data-layer="tteth" d="M 410 492 L 450 492" stroke="#38bdf8" stroke-width="2.4" />
+            <path class="bus-line" data-layer="tteth" d="M 335 524 L 335 570 L 220 570 L 220 598" stroke="#38bdf8" stroke-width="2.4" />
+            <path class="bus-line" data-layer="tteth" d="M 335 570 L 545 570 L 545 598" stroke="#38bdf8" stroke-width="2.4" />
+            <path class="bus-line" data-layer="tteth" d="M 335 570 L 745 570 L 745 524" stroke="#38bdf8" stroke-width="2.4" />
+
+            <!-- Booster CCDL LVDS -->
+            <path class="bus-line" data-layer="compute" d="M 46 528 L 196 528" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 3" />
+
+            <!-- Booster 48V LV -->
+            <path class="bus-line" data-layer="lv48" d="M 105 598 L 105 524" stroke="#f59e0b" stroke-width="2.4" />
+            <path class="bus-line" data-layer="lv48" d="M 105 552 L 315 552 L 315 524" stroke="#f59e0b" stroke-width="2" />
+            <path class="bus-line" data-layer="lv48" d="M 105 652 L 105 670" stroke="#f59e0b" stroke-width="2.4" />
+
+            <!-- Booster 400V HV -->
+            <path class="bus-line" data-layer="hv400" d="M 370 698 L 440 698" stroke="#f97316" stroke-width="3.2" marker-end="url(#arrOrange)" />
+            <path class="bus-line" data-layer="hv400" d="M 370 682 L 660 682" stroke="#f97316" stroke-width="3.2" marker-end="url(#arrOrange)" />
+
+            <!-- Booster CAN-FD 6-Zone Raptor + Grid Fins -->
+            <path class="bus-line" data-layer="canfd" d="M 545 650 L 545 670" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrEmerald)" />
+            <path class="bus-line" data-layer="canfd" d="M 605 624 L 745 624 L 745 670" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrEmerald)" />
+
+            <!-- Segregated AFTS Opto-Isolated 1-Way Telemetry Tap (Red Dotted) -->
+            <path class="bus-line" data-layer="afts" d="M 855 128 L 855 174 L 745 174" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="3 4" />
+            <path class="bus-line" data-layer="afts" d="M 855 524 L 855 570 L 745 570" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="3 4" />
+          </g>
+
+          <!-- CLICKABLE LRU NODES (Generated cleanly by JS) -->
+          <g id="nodeLayer"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- RIGHT INSPECTOR PANEL -->
+    <div class="card" id="inspectorCard">
+      <h2><span>LRU &amp; Interface Inspector</span><span id="inspStage" class="badge" style="background:#16253d;color:#7dd3fc;">SELECT NODE</span></h2>
+      <div id="inspectorBody">
+        <p class="inspector-empty">Click any subsystem block on the stacked Starship diagram to inspect its verified mass, power rails, redundancy topology, bus ICDs, and corresponding KiCad/CAD artifacts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 2: LIVE TMR/FDIR SANDBOX ==================== -->
+<section id="tab-tmr" class="view">
+  <div class="sim-grid">
+    <div class="card">
+      <h2><span>Fault Injection Controls</span><span id="tmrModeBadge" class="badge" style="background:#14362a;color:#34d399;">TMR-3 NOMINAL</span></h2>
+      <div class="btn-stack">
+        <button class="action-btn" onclick="injectFault('seu_b')">
+          1. Inject SEU Bit-Flip on FCU-B (+14.8°)
+          <small>1-frame radiation corruption -> PolarFire MVS rejects instantaneously (0 glitch)</small>
+        </button>
+        <button class="action-btn danger" onclick="injectFault('byz_c')">
+          2. Inject Persistent Byzantine Drift on FCU-C
+          <small>Continuous runaway bias -> 3-strike (15 ms) lane isolation -> Duplex-2 failover</small>
+        </button>
+        <button class="action-btn danger" onclick="injectFault('lockstep_a')">
+          3. Inject Duplex Lockstep Fault on FCU-A
+          <small>Hardware lockstep mismatch -> Fail-silent relay opens (&lt;50 µs), surviving lane holds simplex</small>
+        </button>
+        <button class="action-btn" onclick="injectFault('hotstage')">
+          4. Trigger 3-of-3 Hot-Staging Handover
+          <small>Requires 3/3 healthy lanes -> deterministic 3.2 ms Booster-to-Ship GNC authority transfer</small>
+        </button>
+        <button class="action-btn" onclick="injectFault('resync')">
+          5. Reboot &amp; Re-Sync Isolated Lanes
+          <small>Memory scrub + CCDL checkpoint restore back to full TMR-3</small>
+        </button>
+      </div>
+      <div class="notes-box" style="margin-top:14px;">
+        <strong>PolarFire Hardware Voter Physics:</strong><br/>
+        • Frame rate: <strong>200 Hz (5 ms)</strong><br/>
+        • Algorithm: <strong>Mid-Value Select (MVS)</strong><br/>
+        • Divergence gate: <strong>&gt; 0.15° for 3 frames (15 ms)</strong><br/>
+        • Lockstep coverage: <strong>99.2%</strong> -> Booster P<sub>loss</sub> = <strong>3.38×10⁻¹³</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>Real-Time 200 Hz Gimbal Command &amp; Voter Output Oscilloscope</span>
+        <span id="errReadout" style="color:var(--emerald);font-variant-numeric:tabular-nums;">Tracking Error: 0.002° (0 Glitches)</span>
+      </h2>
+      <div class="lane-cards" id="laneCards"></div>
+      <canvas id="tmrCanvas" width="900" height="290"></canvas>
+      <div class="event-log" id="eventLog"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 3: VERIFIED BUDGETS ==================== -->
+<section id="tab-budgets" class="view">
+  <div class="budget-grid">
+    <div class="card">
+      <h2><span>Verified Subsystem Mass Breakdown (CBE)</span><span class="pass-pill">2,313.8 kg STACK</span></h2>
+      <div id="massBars"></div>
+    </div>
+
+    <div class="card">
+      <h2><span>Energy Storage &amp; N-1 Pack Failure Margins</span><span class="pass-pill">228.0 kWh TOTAL</span></h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Battery Subsystem</th><th>Installed</th><th>Usable (85%)</th><th>Mission Load</th><th>Nom Margin</th><th>N-1 Margin</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Booster 48V LV (2×6 kWh)</td><td>12.0 kWh</td><td>10.2 kWh</td><td>2.20 kWh</td><td style="color:var(--emerald)">+78.4%</td><td style="color:var(--emerald)">+56.9%</td></tr>
+          <tr><td>Booster 400V HV (4 Packs)</td><td>88.0 kWh</td><td>74.8 kWh</td><td>28.63 kWh</td><td style="color:var(--emerald)">+61.7%</td><td style="color:var(--emerald)">+47.4%</td></tr>
+          <tr><td>Ship 48V LV (3×12 kWh)</td><td>36.0 kWh</td><td>30.6 kWh</td><td>10.98 kWh</td><td style="color:var(--emerald)">+64.1%</td><td style="color:var(--emerald)">+46.2%</td></tr>
+          <tr><td>Ship 400V HV (4 Packs)</td><td>92.0 kWh</td><td>78.2 kWh</td><td>39.04 kWh</td><td style="color:var(--emerald)">+50.1%</td><td style="color:var(--emerald)">+28.2%</td></tr>
+        </tbody>
+      </table>
+      <h2 style="margin-top:16px;"><span>Deterministic Data Bus Utilization</span><span class="pass-pill">ALL &lt; 30%</span></h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Bus Standard</th><th>Capacity</th><th>Critical (TT+RC)</th><th>Best-Effort</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TTEthernet 1000BASE-T1</td><td>1,000 Mbps</td><td>42.31 Mbps (4.23%)</td><td>100.3 Mbps (10.03%)</td><td><span class="pass-pill">PASS</span></td></tr>
+          <tr><td>CAN-FD Raptor Zone (6 Eng)</td><td>5.0 Mbps</td><td>1.33 Mbps (26.69%)</td><td>0.00 Mbps</td><td><span class="pass-pill">PASS</span></td></tr>
+          <tr><td>LVDS CCDL Inter-Voter Mesh</td><td>1,000 Mbps</td><td>10.75 Mbps (1.08%)</td><td>0.00 Mbps</td><td><span class="pass-pill">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span>RF Communications &amp; Landing Radar Link Budgets</span><span class="pass-pill">ALL MARGIN &gt; 7 dB</span></h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Link</th><th>Freq</th><th>Range</th><th>Rate / BW</th><th>Achieved</th><th>Margin</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Starlink Ku Plasma-Wake ACM</td><td>14.25 GHz</td><td>950 km</td><td>20 Mbps (150 nom)</td><td>12.19 dB Eb/N0</td><td style="color:var(--emerald)">+7.99 dB</td></tr>
+          <tr><td>S-Band Ground Backup (Null)</td><td>2.25 GHz</td><td>1,500 km</td><td>4.0 Mbps</td><td>13.03 dB Eb/N0</td><td style="color:var(--emerald)">+9.53 dB</td></tr>
+          <tr><td>W-Band FMCW Landing Radar</td><td>77.0 GHz</td><td>1.5 km</td><td>100 Hz chirp</td><td>33.75 dB SNR</td><td style="color:var(--emerald)">+20.25 dB</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span>Reentry Transient Thermal Performance (1,800 s Window)</span><span class="pass-pill">ALL PASS</span></h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Thermal Node</th><th>Init Temp</th><th>Peak Verified</th><th>Limit</th><th>Margin / Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Nosecone Cold Plate (5.5 kg PCM)</td><td>22.0 °C</td><td>44.01 °C</td><td>65.0 °C</td><td style="color:var(--emerald)">+21.0 °C (35.6% PCM melt)</td></tr>
+          <tr><td>FCU Peak Silicon Junction</td><td>38.0 °C</td><td>60.01 °C</td><td>85.0 °C</td><td style="color:var(--emerald)">+25.0 °C margin</td></tr>
+          <tr><td>Aft 400V HV Battery (345 kW Flip)</td><td>24.0 °C</td><td>37.19 °C</td><td>60.0 °C</td><td style="color:var(--emerald)">+22.8 °C margin</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+// ==================== VERIFIED DATA MODEL (Matches models/reports/summary_verified.json) ====================
+const LAYERS = [
+  { id: "all",     label: "All Subsystems",   color: "#e6edf7" },
+  { id: "compute", label: "TMR Compute/CCDL", color: "#a78bfa" },
+  { id: "tteth",   label: "TTEthernet 1G",    color: "#38bdf8" },
+  { id: "lv48",    label: "48V LV Power",     color: "#f59e0b" },
+  { id: "hv400",   label: "400V HV Power",    color: "#f97316" },
+  { id: "canfd",   label: "CAN-FD Raptor",    color: "#10b981" },
+  { id: "gnc",     label: "GNC / Radar",      color: "#60a5fa" },
+  { id: "rf",      label: "RF / Starlink",    color: "#38bdf8" },
+  { id: "afts",    label: "Segregated AFTS",  color: "#ef4444" },
+];
+
+const NODES = [
+  // SHIP (Upper half, y = 48..330)
+  { id:"S-FCU", stage:"Ship", x:30, y:56, w:190, h:72, layer:"compute", color:"#a78bfa", title:"3× S-FCU (TMR Compute)", sub:"Lockstep + PolarFire Voter · 20.4 kg",
+    qty:"3 Chassis", mass:"20.4 kg (6.8 kg ea)", bus:"Dual 48V (264 W nom)", red:"TMR 3-of-3 + 99.2% Lockstep", loc:"Nosecone Cold Plate",
+    icd:"1 Gbps LVDS CCDL mesh, Dual 1000BASE-T1, Dual CAN-FD 5 Mbps, 3-of-3 Hot-Stage Interlock",
+    artifact:"KiCad: hardware/fcu_tmr_node/starship_fcu_voter.kicad_pcb | CAD: cad/fcu_chassis.py" },
+  { id:"S-SW", stage:"Ship", x:260, y:56, w:150, h:72, layer:"tteth", color:"#38bdf8", title:"2× S-SW Core Switch", sub:"TTEthernet 1000BASE-T1 A/B",
+    qty:"2 Units", mass:"6.4 kg (3.2 kg ea)", bus:"Dual 48V (76 W nom)", red:"Dual Active-Active (Port/Stbd)", loc:"Nosecone Cold Plate",
+    icd:"IEEE 1588v2 PTP (<1 µs sync), AS6802 TT/RC/BE traffic shaping; <4.0% critical utilization",
+    artifact:"CAD: cad/avionics_rack.py (ttethernet_switch_a/b)" },
+  { id:"S-IMU", stage:"Ship", x:450, y:56, w:190, h:72, layer:"gnc", color:"#60a5fa", title:"Quad IMU + Star Trackers", sub:"3× FOG + MEMS + 2× Star Trk",
+    qty:"5 Units", mass:"12.2 kg", bus:"Dual 48V (92 W nom)", red:"TMR FOG + Dissimilar MEMS", loc:"Nosecone Optical Bench",
+    icd:"1000 Hz raw delta-V/delta-theta over TTEthernet TT slots; 0.05 °/hr bias, 5 arcsec Star Tracker",
+    artifact:"CAD: cad/avionics_rack.py (quad_imu_optical_bench)" },
+  { id:"S-RF", stage:"Ship", x:668, y:56, w:150, h:72, layer:"rf", color:"#38bdf8", title:"Leeward Starlink + S-Band", sub:"2× Ku Phased Array + 2× S-Band",
+    qty:"4 + 10 Cams", mass:"23.7 kg", bus:"Dual 48V (480 W nom)", red:"Dual Spatial Diversity", loc:"Upper Leeward Skin",
+    icd:"150 Mbps nominal orbital -> 20 Mbps peak-plasma ACM (+7.99 dB margin through Mach 25 wake); 4 Mbps S-band backup",
+    artifact:"Python: models/link_budget.py | CAD: starlink_rf_modem" },
+  { id:"S-AFTS", stage:"Ship", x:834, y:56, w:118, h:72, layer:"afts", color:"#ef4444", title:"2× S-AFTS Vaults", sub:"Isolated 28V · EBW",
+    qty:"2 Vaults", mass:"19.2 kg (9.6 kg ea)", bus:"Independent 28V Internal Bat", red:"Dual Independent (1-of-2)", loc:"Opposite Hull Quadrants",
+    icd:"ZERO shared primary power/command bus; dedicated GNSS+IMU+CDU -> LOX/CH4 LSC; 1-way opto health tap only",
+    artifact:"CAD: cad/avionics_rack.py (afts_vault_a/b, >=50 mm segregated)" },
+
+  { id:"S-PDU", stage:"Ship", x:30, y:202, w:150, h:54, layer:"lv48", color:"#f59e0b", title:"2× S-PDU-LV (48V)", sub:"Ideal-Diode OR + eFuses",
+    qty:"2 PDUs", mass:"10.8 kg", bus:"48V Bus A/B (2.11 kW nom)", red:"Dual A/B Cross-Tied", loc:"Nosecone Cold Plate",
+    icd:"Back-to-back MOSFET OR-ing, 4-ch TPS1663 eFuses (<10 µs SEL trip), INA240 shunts, dual CAN-FD",
+    artifact:"KiCad: hardware/pdu_rio_node/starship_pdu_rio.kicad_pcb | CAD: cad/pdu_enclosure.py" },
+  { id:"S-BAT-LV", stage:"Ship", x:30, y:274, w:150, h:54, layer:"lv48", color:"#f59e0b", title:"3× 48V LV Packs", sub:"36.0 kWh (N-1: +46.2%)",
+    qty:"3 × 12 kWh", mass:"192.0 kg", bus:"48 Vdc (42–56 V)", red:"N-1 Pack Fault Tolerant", loc:"Nosecone Bay",
+    icd:"30.6 kWh usable (85% DoD) vs 10.98 kWh 4-orbit mission; expandable with 8 kW solar array for depot ops",
+    artifact:"Python: models/budgets.py" },
+  { id:"S-HV", stage:"Ship", x:205, y:274, w:165, h:54, layer:"hv400", color:"#f97316", title:"4× 400V HV Packs + JBs", sub:"92 kWh · 207.7 kW Peak",
+    qty:"2×18 + 2×28 kWh", mass:"509.0 kg", bus:"400 Vdc Floating IT + IMD", red:"Segregated Fwd & Aft HV", loc:"Fwd & Aft HV Bays",
+    icd:"78.2 kWh usable vs 39.04 kWh reentry/catch energy (+50.1% nom / +28.2% N-1 margin); 1500 A pyro-fuse protection",
+    artifact:"Python: models/budgets.py & thermal_power_sim.py" },
+  { id:"S-RIO", stage:"Ship", x:450, y:202, w:190, h:52, layer:"tteth", color:"#38bdf8", title:"5× Ship RIO Concentrators", sub:"Nose ×2 · Mid ×1 · Aft ×2",
+    qty:"5 RIOs", mass:"13.4 kg", bus:"Dual 48V (164 W nom)", red:"Dual A/B", loc:"Distributed Spine",
+    icd:"Aggregates 120× TPS thermocouples, cryo PT/RTD (24-bit ADC), header valves, hot-gas ullage & 3-zone CAN-FD",
+    artifact:"Docs: docs/05_gnc_sensors_and_propulsion.md" },
+  { id:"S-FLAP", stage:"Ship", x:440, y:272, w:200, h:56, layer:"hv400", color:"#f97316", title:"4× Flap SiC Inverters", sub:"2×65 kW Fwd · 2×110 kW Aft",
+    qty:"4 Dual-Stator", mass:"53.2 kg", bus:"400 Vdc (Peak 208 kW)", red:"Dual-Motor / Dual-Inverter", loc:"Flap Hinge Roots",
+    icd:"Can hold hypersonic trim on 1 surviving motor per flap; peak 85 °/s slew during subsonic flip maneuver",
+    artifact:"Docs: docs/03_power_and_actuation.md" },
+  { id:"S-RECU", stage:"Ship", x:660, y:272, w:165, h:56, layer:"canfd", color:"#10b981", title:"6× Ship Raptor ECUs", sub:"3 SL e-TVC + 3 RVac · 3 Zones",
+    qty:"6 ECUs + 3 TVC", mass:"27.6 kg", bus:"48V ECU + 400V e-TVC", red:"Dual-Ch Lockstep / 3 Zones", loc:"Aft Engine Bay",
+    icd:"1 kHz local FFSC chamber/turbopump control; electric spark igniters; 3-zone dual CAN-FD 5 Mbps",
+    artifact:"Docs: docs/04_data_buses_and_icds.md & 05" },
+  { id:"S-TERM", stage:"Ship", x:838, y:202, w:114, h:126, layer:"gnc", color:"#60a5fa", title:"Terminal Catch", sub:"2× 77GHz Radar + 2× LiDAR",
+    qty:"2 Radar + 2 LiDAR", mass:"11.2 kg", bus:"Dual 48V (166 W nom)", red:"Dual Redundant", loc:"Leeward Skirt & Pins",
+    icd:"77 GHz W-band FMCW penetrates methalox plume (+20.25 dB SNR @ 1.5 km); 1550 nm LiDAR <1.5 cm chopstick pose",
+    artifact:"Python: models/link_budget.py" },
+
+  // BOOSTER (Lower half, y = 445..735)
+  { id:"B-FCU", stage:"Booster", x:30, y:452, w:190, h:72, layer:"compute", color:"#a78bfa", title:"3× B-FCU (TMR Compute)", sub:"Lockstep + PolarFire Voter · 20.4 kg",
+    qty:"3 Chassis", mass:"20.4 kg (6.8 kg ea)", bus:"Dual 48V (255 W nom)", red:"TMR 3-of-3 + 99.2% Lockstep", loc:"Fwd Avionics Bay",
+    icd:"Master ascent compute; 33-engine thrust allocation; flex-filter bending damping; 3.2 ms hot-stage handover",
+    artifact:"KiCad: hardware/fcu_tmr_node/starship_fcu_voter.kicad_pcb | CAD: cad/fcu_chassis.py" },
+  { id:"B-SW", stage:"Booster", x:260, y:452, w:150, h:72, layer:"tteth", color:"#38bdf8", title:"2× B-SW Core Switch", sub:"TTEthernet 1000BASE-T1 A/B",
+    qty:"2 Units", mass:"6.4 kg (3.2 kg ea)", bus:"Dual 48V (76 W nom)", red:"Dual Active-Active", loc:"Fwd Avionics Bay",
+    icd:"4.23% critical utilization (14.26% incl. 8× 4K video); port/starboard 9 m circumferentially separated raceways",
+    artifact:"Python: models/budgets.py" },
+  { id:"B-IMU", stage:"Booster", x:450, y:452, w:190, h:72, layer:"gnc", color:"#60a5fa", title:"Quad IMU + Flex Gyros", sub:"3× FOG + MEMS + 2× Aft + RTK",
+    qty:"8 Units", mass:"13.9 kg", bus:"Dual 48V (112 W nom)", red:"TMR FOG + Dissimilar MEMS", loc:"Fwd Bench + Aft Skirt",
+    icd:"Aft structural rate gyros damp 1.8 Hz / 4.9 Hz bending modes; RTK GNSS provides 2 cm tower approach accuracy",
+    artifact:"CAD: cad/avionics_rack.py (quad_imu_optical_bench)" },
+  { id:"B-RF", stage:"Booster", x:668, y:452, w:150, h:72, layer:"rf", color:"#38bdf8", title:"Starlink + S-Band + Cams", sub:"2× Starlink · 2× S-Band · 8× 4K",
+    qty:"4 + 8 Cams", mass:"21.0 kg", bus:"Dual 48V (396 W nom)", red:"Dual A/B", loc:"Interstage Fairing",
+    icd:"High-rate 100+ Mbps telemetry + live catch video; S-band backup (+9.53 dB horizon margin @ 4 Mbps)",
+    artifact:"Python: models/link_budget.py" },
+  { id:"B-AFTS", stage:"Booster", x:834, y:452, w:118, h:72, layer:"afts", color:"#ef4444", title:"2× B-AFTS Vaults", sub:"Isolated 28V · EBW",
+    qty:"2 Vaults", mass:"19.2 kg (9.6 kg ea)", bus:"Independent 28V Internal Bat", red:"Dual Independent (1-of-2)", loc:"Opposite Hull Quadrants",
+    icd:"Autonomous corridor & tumble-rate destruct; auto-safes immediately upon verified Mechazilla catch-pin load",
+    artifact:"Docs: docs/06_rf_comms_telemetry_afts.md" },
+
+  { id:"B-PDU", stage:"Booster", x:30, y:598, w:150, h:54, layer:"lv48", color:"#f59e0b", title:"2× B-PDU-LV (48V)", sub:"Ideal-Diode OR + eFuses",
+    qty:"2 PDUs", mass:"10.8 kg", bus:"48V Bus A/B (3.41 kW nom)", red:"Dual A/B Cross-Tied", loc:"Fwd Avionics Bay",
+    icd:"Feeds 33 Raptor ECUs via segregated zone eFuses, FCUs, Switches, RIOs, Radars, LiDARs, and BSI trickle bus",
+    artifact:"KiCad: hardware/pdu_rio_node/starship_pdu_rio.kicad_pcb" },
+  { id:"B-BAT-LV", stage:"Booster", x:30, y:670, w:150, h:56, layer:"lv48", color:"#f59e0b", title:"2× 48V LV Packs", sub:"12.0 kWh (N-1: +56.9%)",
+    qty:"2 × 6 kWh", mass:"68.0 kg", bus:"48 Vdc (42–56 V)", red:"N-1 Single Pack Capable", loc:"Fwd Avionics Bay",
+    icd:"10.2 kWh usable vs 2.20 kWh full ascent+catch+safeing mission (+78.4% nominal / +56.9% N-1 margin)",
+    artifact:"Python: models/budgets.py" },
+  { id:"B-HV", stage:"Booster", x:205, y:670, w:165, h:56, layer:"hv400", color:"#f97316", title:"4× 400V HV Packs + JBs", sub:"88 kWh · 352.5 kW Peak",
+    qty:"2×20 + 2×24 kWh", mass:"495.0 kg", bus:"400 Vdc Floating IT + IMD", red:"Segregated Fwd & Aft HV", loc:"Interstage & Aft Skirt",
+    icd:"74.8 kWh usable vs 28.63 kWh mission energy (+61.7% nom / +47.4% N-1 margin); 352.5 kW peak landing burn",
+    artifact:"Python: models/budgets.py" },
+  { id:"B-RIO", stage:"Booster", x:450, y:598, w:190, h:52, layer:"tteth", color:"#38bdf8", title:"6× Booster RIOs", sub:"Fwd ×2 · Mid ×2 · Aft ×2",
+    qty:"6 RIOs", mass:"16.2 kg", bus:"Dual 48V (200 W nom)", red:"Dual A/B", loc:"Interstage / Mid / Aft",
+    icd:"Drives 6 isolated dual CAN-FD 5 Mbps Raptor zones, cryo tank PTs/RTDs, and autogenous pressurization valves",
+    artifact:"Docs: docs/04_data_buses_and_icds.md" },
+  { id:"B-GF", stage:"Booster", x:440, y:670, w:200, h:56, layer:"hv400", color:"#f97316", title:"4× Grid-Fin SiC Drives", sub:"4 × 75 kW Electric Actuators",
+    qty:"4 Inverters", mass:"38.0 kg", bus:"400 Vdc (300 kW Max)", red:"4 Independent Fin Drives", loc:"Grid-Fin Roots",
+    icd:"Dual-stator PMSM + 650 V / 300 A SiC FOC inverters + regenerative braking resistor bank; ±20° hypersonic steer",
+    artifact:"Docs: docs/03_power_and_actuation.md" },
+  { id:"B-RECU", stage:"Booster", x:660, y:670, w:165, h:56, layer:"canfd", color:"#10b981", title:"33× Raptor ECUs + TVC", sub:"13 e-TVC + 20 Fixed · 6 Zones",
+    qty:"33 ECUs + 13 TVC", mass:"135.0 kg", bus:"48V ECU + 400V e-TVC", red:"6 Symmetric CAN-FD Zones", loc:"Aft Thrust Dome",
+    icd:"26.69% worst-zone CAN-FD load (6 engines); modulo-3 outer interleaving ensures zero asymmetric moment on zone loss",
+    artifact:"Docs: docs/04_data_buses_and_icds.md & 05" },
+  { id:"B-TERM", stage:"Booster", x:838, y:598, w:114, h:128, layer:"gnc", color:"#60a5fa", title:"Tower Catch", sub:"2× 77GHz Radar + 2× LiDAR",
+    qty:"2 Radar + 2 LiDAR", mass:"11.0 kg", bus:"Dual 48V (160 W nom)", red:"Dual Redundant", loc:"Aft Chines & Catch Pins",
+    icd:"Plume-penetrating 77 GHz lock @ 1.5 km; 1550 nm LiDAR guides pins onto Mechazilla chopsticks to <10 cm error",
+    artifact:"Python: models/link_budget.py" },
+];
+
+const PHASES = [
+  { name:"T-30m Pre-Launch", short:"Internal Power", bsi:"MATED", bLv:"1.88 kW", bHv:"10.7 kW", sLv:"1.05 kW", sHv:"4.5 kW", link:"Starlink 150M", temp:"22.0 °C", gnc:"FOG Align + RTK", auth:"Booster Master" },
+  { name:"T+01m Max-Q", short:"33-Raptor Ascent", bsi:"MATED", bLv:"3.58 kW", bHv:"170.2 kW", sLv:"1.05 kW", sHv:"4.5 kW", link:"Starlink 150M", temp:"24.5 °C", gnc:"4×IMU + Flex + RTK", auth:"Booster Master" },
+  { name:"T+02m45 Hot-Stage", short:"3.2 ms Handover", bsi:"SEPARATING", bLv:"3.92 kW", bHv:"215.6 kW", sLv:"2.32 kW", sHv:"36.6 kW", link:"Dual Starlink", temp:"26.0 °C", gnc:"3/3 Voted Sep", auth:"Dual Autonomous" },
+  { name:"T+03m30 Boostback", short:"Booster 13-Eng Flip", bsi:"SEPARATED", bLv:"3.75 kW", bHv:"282.0 kW", sLv:"2.32 kW", sHv:"36.6 kW", link:"Dual Starlink", temp:"27.2 °C", gnc:"13× e-TVC + IMU", auth:"Independent Stages" },
+  { name:"T+06m45 B-Catch", short:"Mechazilla Capture", bsi:"SEPARATED", bLv:"4.09 kW", bHv:"352.5 kW", sLv:"1.43 kW", sHv:"0.2 kW", link:"Radar + LiDAR", temp:"28.5 °C", gnc:"77GHz + 1550nm", auth:"Booster Catch Lock" },
+  { name:"T+06h25 Reentry", short:"Mach 25 Plasma", bsi:"SEPARATED", bLv:"0.00 kW", bHv:"0.0 kW", sLv:"2.43 kW", sHv:"49.2 kW", link:"20M ACM (+7.99dB)", temp:"44.01 °C (PCM)", gnc:"4×Flap + FOG IMU", auth:"Ship Entry Mode" },
+  { name:"T+06h38 S-Catch", short:"Flip & Catch", bsi:"SEPARATED", bLv:"0.00 kW", bHv:"0.0 kW", sLv:"2.64 kW", sHv:"207.7 kW", link:"Radar + LiDAR", temp:"44.01 °C (35.6%)", gnc:"3-SL e-TVC + LiDAR", auth:"Ship Catch Lock" },
+];
+
+let activeLayer = "all";
+let selectedNodeId = "B-FCU";
+let activePhaseIdx = 0;
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+
+function renderArchUI() {
+  // Phase bar
+  const pb = document.getElementById("phaseBar");
+  pb.innerHTML = PHASES.map((p, idx) =>
+    `<button class="phase-btn ${idx === activePhaseIdx ? 'active' : ''}" onclick="setPhase(${idx})"><strong>${p.name}</strong>${p.short}</button>`
+  ).join("");
+
+  // Layer chips
+  const lb = document.getElementById("layerBar");
+  lb.innerHTML = LAYERS.map(l =>
+    `<button class="chip ${l.id === activeLayer ? 'active' : ''}" style="color:${l.id === activeLayer ? l.color : ''}" onclick="setLayer('${l.id}')"><span class="dot" style="background:${l.color}"></span>${l.label}</button>`
+  ).join("");
+
+  // Nodes inside SVG
+  const nl = document.getElementById("nodeLayer");
+  nl.innerHTML = NODES.map(n => {
+    const dim = (activeLayer !== "all" && n.layer !== activeLayer) ? "dimmed" : "";
+    const sel = (n.id === selectedNodeId) ? "selected" : "";
+    return `
+      <g class="lru-node ${dim} ${sel}" onclick="selectNode('${n.id}')">
+        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="7" fill="#131d30" stroke="${n.color}" stroke-width="1.6" />
+        <rect x="${n.x}" y="${n.y}" width="5" height="${n.h}" rx="2" fill="${n.color}" />
+        <text x="${n.x + 12}" y="${n.y + 22}" fill="#f1f5f9" font-size="11.5" font-weight="700">${n.title}</text>
+        <text x="${n.x + 12}" y="${n.y + 39}" fill="#94a3b8" font-size="9.8">${n.sub}</text>
+        <text x="${n.x + 12}" y="${n.y + n.h - 10}" fill="${n.color}" font-size="9.2" font-weight="600">${n.id} · ${n.mass}</text>
+      </g>
+    `;
+  }).join("");
+
+  // Dim bus lines
+  document.querySelectorAll(".bus-line").forEach(el => {
+    const ly = el.getAttribute("data-layer");
+    el.classList.toggle("dimmed", activeLayer !== "all" && ly !== activeLayer);
+  });
+
+  updatePhaseDisplay();
+  renderInspector();
+}
+
+function setLayer(id) { activeLayer = id; renderArchUI(); }
+function selectNode(id) { selectedNodeId = id; renderArchUI(); }
+function setPhase(idx) { activePhaseIdx = idx; renderArchUI(); }
+
+function updatePhaseDisplay() {
+  const p = PHASES[activePhaseIdx];
+  document.getElementById("telemetryStrip").innerHTML = `
+    <div class="t-box"><div class="t-lbl">Booster Power (48V / 400V)</div><div class="t-val" style="color:var(--orange)">${p.bLv} / ${p.bHv}</div><div class="t-sub">33-Raptor + 4 Grid Fins</div></div>
+    <div class="t-box"><div class="t-lbl">Ship Power (48V / 400V)</div><div class="t-val" style="color:var(--amber)">${p.sLv} / ${p.sHv}</div><div class="t-sub">6-Raptor + 4 Aero Flaps</div></div>
+    <div class="t-box"><div class="t-lbl">Primary RF / Catch Link</div><div class="t-val" style="color:var(--cyan)">${p.link}</div><div class="t-sub">S-Band 4M Hot Backup</div></div>
+    <div class="t-box"><div class="t-lbl">Avionics Cold Plate</div><div class="t-val" style="color:var(--emerald)">${p.temp}</div><div class="t-sub">Limit 65.0 °C (85 °C Tj)</div></div>
+    <div class="t-box"><div class="t-lbl">Active GNC Sensor Fusion</div><div class="t-val" style="font-size:13px;color:var(--sky)">${p.gnc}</div><div class="t-sub">200 Hz ES-EKF / 1 kHz Inner</div></div>
+    <div class="t-box"><div class="t-lbl">Control Authority</div><div class="t-val" style="font-size:13px;color:var(--violet)">${p.auth}</div><div class="t-sub">TMR PolarFire Voter Active</div></div>
+  `;
+
+  const badge = document.getElementById("bsiStateBadge");
+  const bsiBox = document.getElementById("bsiBox");
+  const links = [document.getElementById("bsiLink1"), document.getElementById("bsiLink2"), document.getElementById("bsiLink3")];
+  if (p.bsi === "MATED") {
+    badge.textContent = "BSI UMBILICAL: MATED (48V + 1G ACTIVE)";
+    badge.style.background = "#14362a"; badge.style.color = "#34d399";
+    bsiBox.setAttribute("stroke", "#a78bfa"); bsiBox.setAttribute("opacity", "1");
+    links.forEach(l => l.style.opacity = "1");
+  } else if (p.bsi === "SEPARATING") {
+    badge.textContent = "HOT-STAGE HANDOVER: 3.2 ms CUTOVER!";
+    badge.style.background = "#3d2608"; badge.style.color = "#fbbf24";
+    bsiBox.setAttribute("stroke", "#f59e0b"); bsiBox.setAttribute("opacity", "1");
+    links.forEach(l => l.style.opacity = "0.85");
+  } else {
+    badge.textContent = "BSI UMBILICAL: CLEANLY SEPARATED";
+    badge.style.background = "#1e293b"; badge.style.color = "#94a3b8";
+    bsiBox.setAttribute("stroke", "#475569"); bsiBox.setAttribute("opacity", "0.45");
+    links.forEach(l => l.style.opacity = "0.10");
+  }
+}
+
+function renderInspector() {
+  const n = NODES.find(x => x.id === selectedNodeId);
+  if (!n) return;
+  const st = document.getElementById("inspStage");
+  st.textContent = `${n.stage.toUpperCase()} · ${n.id}`;
+  st.style.color = n.color;
+  document.getElementById("inspectorBody").innerHTML = `
+    <h3 style="font-size:16px;margin-bottom:4px;">${n.title}</h3>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">${n.sub}</div>
+    <table class="spec-table">
+      <tr><td>LRU Code</td><td>${n.id}</td></tr>
+      <tr><td>Quantity</td><td>${n.qty}</td></tr>
+      <tr><td>Verified Mass (CBE)</td><td>${n.mass}</td></tr>
+      <tr><td>Power Bus &amp; Load</td><td>${n.bus}</td></tr>
+      <tr><td>Redundancy Class</td><td>${n.red}</td></tr>
+      <tr><td>Vehicle Location</td><td>${n.loc}</td></tr>
+    </table>
+    <div class="notes-box">
+      <strong>Interfaces &amp; ICD Summary:</strong><br/>${n.icd}
+    </div>
+    <div class="notes-box" style="border-left-color:${n.color};margin-top:8px;">
+      <strong>Repository Reference:</strong><br/>
+      <code style="font-size:11px;color:#e2e8f0;">${n.artifact}</code>
+    </div>
+  `;
+}
+
+// ==================== TAB 2: LIVE TMR / POLARFIRE VOTER SIMULATION ====================
+const tmr = {
+  t: 0,
+  dt: 0.05,
+  lanes: {
+    A: { name:"FCU-A", color:"#38bdf8", isolated:false, lockstep:true, fault:"none", strikes:0, lastVal:0 },
+    B: { name:"FCU-B", color:"#f59e0b", isolated:false, lockstep:true, fault:"none", strikes:0, lastVal:0 },
+    C: { name:"FCU-C", color:"#f472b6", isolated:false, lockstep:true, fault:"none", strikes:0, lastVal:0 },
+  },
+  history: [],
+  glitches: 0,
+  maxErr: 0.002,
+  authority: "BOOSTER MASTER",
+};
+
+function logTmr(msg, col = "#94a3b8") {
+  const el = document.getElementById("eventLog");
+  const row = document.createElement("div");
+  row.style.color = col;
+  row.textContent = `[t=${tmr.t.toFixed(2)}s] ${msg}`;
+  el.prepend(row);
+  while (el.children.length > 18) el.removeChild(el.lastChild);
+}
+
+function injectFault(kind) {
+  if (kind === "seu_b") {
+    tmr.lanes.B.fault = "seu";
+    logTmr("FAULT INJECTED: FCU-B single-frame SEU radiation spike (+14.8°)", "#fbbf24");
+  } else if (kind === "byz_c") {
+    tmr.lanes.C.fault = "byzantine";
+    logTmr("FAULT INJECTED: FCU-C persistent Byzantine ramp runaway", "#f87171");
+  } else if (kind === "lockstep_a") {
+    tmr.lanes.A.lockstep = false;
+    tmr.lanes.A.fault = "lockstep";
+    logTmr("FAULT INJECTED: FCU-A internal Cortex-R52 lockstep compare fault -> Fail-silent relay OPEN (<50 µs)", "#f87171");
+  } else if (kind === "hotstage") {
+    const okCount = Object.values(tmr.lanes).filter(l => !l.isolated && l.lockstep).length;
+    if (okCount === 3) {
+      tmr.authority = "SHIP AUTONOMOUS";
+      logTmr("HOT-STAGE HANDOVER: 3-of-3 unanimous vote PASSED -> Ship GNC Master active in 3.2 ms!", "#34d399");
+    } else {
+      logTmr(`HOT-STAGE HOLD: Only ${okCount}/3 lanes healthy (3-of-3 interlock required); re-sync lanes first!`, "#fbbf24");
+    }
+  } else if (kind === "resync") {
+    Object.values(tmr.lanes).forEach(l => { l.isolated = false; l.lockstep = true; l.fault = "none"; l.strikes = 0; });
+    logTmr("RECOVERY: All lanes watchdog-rebooted, ECC-scrubbed, and re-admitted to TMR-3 pool", "#34d399");
+  }
+}
+
+function stepTmr() {
+  tmr.t += tmr.dt;
+  const truth = 3.2 * Math.sin(0.85 * tmr.t) + 0.8 * Math.cos(1.9 * tmr.t);
+  const raw = {};
+  ["A", "B", "C"].forEach((k, idx) => {
+    const l = tmr.lanes[k];
+    let val = truth + (idx - 1) * 0.002;
+    if (l.fault === "seu") {
+      val += 14.8;
+      l.fault = "none"; // 1-frame transient
+    } else if (l.fault === "byzantine") {
+      val += 3.8 + 1.4 * Math.sin(3 * tmr.t);
+    } else if (l.fault === "lockstep") {
+      val -= 9.5;
+    }
+    l.lastVal = val;
+    raw[k] = val;
+  });
+
+  const active = ["A", "B", "C"].filter(k => !tmr.lanes[k].isolated && tmr.lanes[k].lockstep);
+  let voted = truth;
+  let mode = "TMR-3 NOMINAL";
+  if (active.length === 3) {
+    voted = [raw.A, raw.B, raw.C].sort((a, b) => a - b)[1];
+    mode = "TMR-3 NOMINAL";
+  } else if (active.length === 2) {
+    voted = 0.5 * (raw[active[0]] + raw[active[1]]);
+    mode = "DUPLEX-2 DEGRADED";
+  } else if (active.length === 1) {
+    voted = raw[active[0]];
+    mode = "SIMPLEX FAIL-SAFE";
+  } else {
+    mode = "AFTS INTERVENTION";
+  }
+
+  ["A", "B", "C"].forEach(k => {
+    const l = tmr.lanes[k];
+    if (l.isolated || !l.lockstep) return;
+    if (Math.abs(raw[k] - voted) > 0.15) {
+      l.strikes += 1;
+      if (l.strikes >= 3) {
+        l.isolated = true;
+        logTmr(`VOTER ISOLATION: ${l.name} isolated after 3 divergent frames (15 ms) -> fail-silent`, "#f87171");
+      }
+    } else {
+      l.strikes = 0;
+    }
+  });
+
+  const err = Math.abs(voted - truth);
+  if (err > 0.05) tmr.glitches += 1;
+  tmr.maxErr = Math.max(tmr.maxErr, err);
+
+  tmr.history.push({ truth, voted, A: raw.A, B: raw.B, C: raw.C });
+  if (tmr.history.length > 150) tmr.history.shift();
+
+  // Update badges & lane cards
+  const mb = document.getElementById("tmrModeBadge");
+  mb.textContent = mode;
+  mb.style.background = active.length === 3 ? "#14362a" : (active.length >= 1 ? "#3d2608" : "#3f1419");
+  mb.style.color = active.length === 3 ? "#34d399" : (active.length >= 1 ? "#fbbf24" : "#f87171");
+
+  document.getElementById("errReadout").textContent =
+    `Tracking Error: ${err.toFixed(4)}° (${tmr.glitches} Glitches) · ${tmr.authority}`;
+
+  document.getElementById("laneCards").innerHTML = ["A", "B", "C"].map(k => {
+    const l = tmr.lanes[k];
+    const cls = (l.isolated || !l.lockstep) ? "fault" : (l.strikes > 0 ? "warning" : "healthy");
+    const status = l.isolated ? "ISOLATED (FAIL-SILENT)" : (!l.lockstep ? "LOCKSTEP TRIPPED" : "LOCKED IN TMR");
+    return `
+      <div class="lane-card ${cls}">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:${l.color}">${l.name}</strong>
+          <span style="font-size:10px;font-weight:700;">${status}</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">
+          Cmd: <strong>${l.lastVal.toFixed(2)}°</strong> · Strikes: ${l.strikes}/3
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  drawTmrCanvas();
+}
+
+function drawTmrCanvas() {
+  const c = document.getElementById("tmrCanvas");
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = "#162033";
+  ctx.lineWidth = 1;
+  for (let y = 30; y < H; y += 45) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.strokeStyle = "#263754";
+  ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+
+  const mapY = v => Math.max(14, Math.min(H - 14, H / 2 - v * 16));
+  const series = [
+    { key:"A", color:"rgba(56,189,248,0.65)", width:1.5 },
+    { key:"B", color:"rgba(245,158,11,0.65)", width:1.5 },
+    { key:"C", color:"rgba(244,114,182,0.65)", width:1.5 },
+    { key:"voted", color:"#10b981", width:3.2 },
+  ];
+
+  series.forEach(s => {
+    ctx.beginPath();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.width;
+    tmr.history.forEach((pt, i) => {
+      const x = (i / 149) * (W - 20) + 10;
+      const y = mapY(pt[s.key]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  });
+
+  // Legend
+  ctx.font = "11px monospace";
+  ctx.fillStyle = "#10b981"; ctx.fillText("━ PolarFire Voted Output (MVS)", 16, 20);
+  ctx.fillStyle = "#38bdf8"; ctx.fillText("─ FCU-A", 250, 20);
+  ctx.fillStyle = "#f59e0b"; ctx.fillText("─ FCU-B", 325, 20);
+  ctx.fillStyle = "#f472b6"; ctx.fillText("─ FCU-C", 400, 20);
+}
+
+// ==================== TAB 3: MASS BREAKDOWN BARS ====================
+function renderBudgets() {
+  const rows = [
+    { label:"Booster Power (48V + 400V Packs & PDUs)", val:573.8, max:750, col:"#f97316" },
+    { label:"Ship Power (48V + 400V Packs & PDUs)", val:711.8, max:750, col:"#f59e0b" },
+    { label:"Booster Harness, Cold-Plate Rack & HSR Umbilical", val:263.0, max:750, col:"#64748b" },
+    { label:"Ship Harness, Cold-Plate + 5.5 kg PCM", val:221.0, max:750, col:"#94a3b8" },
+    { label:"Booster Actuation (4 Grid-Fin + 13 e-TVC SiC Inv)", val:100.4, max:750, col:"#38bdf8" },
+    { label:"Booster Propulsion (33 Raptor ECUs + Valve Drv)", val:81.0, max:750, col:"#10b981" },
+    { label:"Ship Actuation (4 Dual Flap + 3 e-TVC SiC Inv)", val:67.6, max:750, col:"#38bdf8" },
+    { label:"Ship GNC, Cryo & 120× TPS Sensor Suite", val:58.2, max:750, col:"#60a5fa" },
+    { label:"Booster GNC, Radar, LiDAR & Cryo Suite", val:52.9, max:750, col:"#60a5fa" },
+    { label:"Booster + Ship TMR Compute, Switches & RIOs", val:83.2, max:750, col:"#a78bfa" },
+    { label:"Booster + Ship Starlink, S-Band & 18× Cameras", val:44.7, max:750, col:"#22d3ee" },
+    { label:"Booster + Ship Segregated AFTS Vaults (4×9.6 kg)", val:38.4, max:750, col:"#ef4444" },
+  ];
+  document.getElementById("massBars").innerHTML = rows.map(r => `
+    <div class="bar-row">
+      <div class="bar-head"><span>${r.label}</span><strong>${r.val.toFixed(1)} kg</strong></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(r.val / r.max) * 100}%;background:${r.col}"></div></div>
+    </div>
+  `).join("");
+}
+
+// Init
+renderArchUI();
+renderBudgets();
+logTmr("PolarFire TMR Hardware Voter initialized (200 Hz, 3/3 lanes healthy, Booster Master)", "#34d399");
+setInterval(stepTmr, 120);
+</script>
+</body>
+</html>

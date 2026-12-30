@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "starship_avionics")(type "KiCad")(uri "${KIPRJMOD}/starship_avionics.pretty")(options "")(descr "Starship Avionics Local Footprints"))
+)

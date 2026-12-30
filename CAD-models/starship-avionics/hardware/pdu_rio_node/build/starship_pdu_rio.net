@@ -1,0 +1,5121 @@
+(export
+	(version "E")
+	(design
+		(source "/Users/cybyrynth/MyDocuments/apps/test/starship-avionics/hardware/pdu_rio_node/starship_pdu_rio.kicad_sch")
+		(date "2026-12-30T03:45:47")
+		(tool "Eeschema 10.99.0-6305-g5ac898839d")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Starship 48V Smart PDU & Remote I/O Concentrator")
+				(company "SpaceX Starship Avionics Systems Design")
+				(rev "1.0")
+				(date "2026-12-30")
+				(source "starship_pdu_rio.kicad_sch")
+				(comment
+					(number "1")
+					(value "4-Layer 2 oz Copper PCB | Ideal-Diode OR-ing | 4-Ch eFuse | Cryo 24-bit ADC | Dual CAN-FD")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "10uF_100V")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "34f42ddd-0017-4af4-a79a-8d0fa5132255")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "22uF_16V")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8ad9b4cf-7d16-4c92-b448-3c034df6163e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100nF")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "95360c0d-2fbb-45c2-9a76-17cc25fce2e0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "10nF")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "598a3c6e-25b8-4ec3-a72e-6d52bf9272a5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "10uF")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "52ed502d-901c-40d3-9292-b332c2d17fcb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "100nF")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "95af1810-b5d9-48fe-9bce-36da6fdd363c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "100nF")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "65fb98f9-2391-4608-9810-4efa1b795f44")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "100nF")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fa96f1e2-4c57-4ce6-8f6d-1a524481d837")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "100nF")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e25400be-bfd0-40e1-8b0a-df10df427895")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "100nF")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6b1a4660-6ed3-4c70-bf3d-e877ef17efd6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "100nF")
+			(footprint "starship_avionics:C_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2b6d4711-5f9f-4fe8-9082-4e6ea3ceface")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "SMBJ58CA_TVS")
+			(footprint "starship_avionics:D_SMA_TVS")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:D_SMA_TVS")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "D_TVS")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d2c30217-6e87-4b9b-abd2-9e8dd1dac532")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "SMBJ58CA_TVS")
+			(footprint "starship_avionics:D_SMA_TVS")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:D_SMA_TVS")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "D_TVS")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1afd6f2c-68c4-4f68-b97f-cee768c3f18b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "LED_GRN_OK")
+			(footprint "starship_avionics:LED_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:LED_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "LED")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e4b27100-880d-4682-b054-68fe2e27cdfb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "LED_RED_FLT")
+			(footprint "starship_avionics:LED_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:LED_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "LED")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9c6943cb-2c22-487d-b027-aaede579bc42")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H1")
+			(value "M3_GND_HOLE")
+			(footprint "starship_avionics:MountingHole_M3_Pad")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:MountingHole_M3_Pad")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "MOUNT_M3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e5f79836-ffcb-40c5-941a-b03218725532")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H2")
+			(value "M3_GND_HOLE")
+			(footprint "starship_avionics:MountingHole_M3_Pad")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:MountingHole_M3_Pad")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "MOUNT_M3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "10d3d4e2-ad6f-4bbf-b165-9f633e29f9ad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "M3_GND_HOLE")
+			(footprint "starship_avionics:MountingHole_M3_Pad")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:MountingHole_M3_Pad")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "MOUNT_M3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "138b6f6d-8f12-4aca-878f-72a2fba33ee1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "M3_GND_HOLE")
+			(footprint "starship_avionics:MountingHole_M3_Pad")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:MountingHole_M3_Pad")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "MOUNT_M3")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "da3ee1d3-adea-40a4-8d33-e06ef39e0bd2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "48V_BAT_AB_IN")
+			(footprint "starship_avionics:Conn_Power_1x04_P5.08")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:Conn_Power_1x04_P5.08")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "CONN_PWR_1x04")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1fe2282a-b85a-42c3-9061-a2831cde2f60")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "48V_EFUSE_OUT")
+			(footprint "starship_avionics:Conn_Power_1x04_P5.08")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:Conn_Power_1x04_P5.08")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "CONN_PWR_1x04")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b16e99cc-95a1-44e8-b8d0-04503b73051d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "CANFD_5M_AB")
+			(footprint "starship_avionics:Conn_1x06_P2.54")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:Conn_1x06_P2.54")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "CONN_1x06")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6d0cce64-88b7-4815-aae3-4cc34896253a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "CRYO_RTD_PT")
+			(footprint "starship_avionics:Conn_1x06_P2.54")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:Conn_1x06_P2.54")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "CONN_1x06")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "79fd431a-5800-4d37-bf8f-2f4891a9151a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "22uH_4A")
+			(footprint "starship_avionics:L_SMD_10x10")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:L_SMD_10x10")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "L_PWR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a729396e-9b3f-4cba-8f9e-7bc0d16c7566")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "5mR_3W_SHUNT")
+			(footprint "starship_avionics:R_2512_Shunt")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_2512_Shunt")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R_SHUNT")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6ff3782a-649e-48c7-9fcd-8026a3f1f152")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "5mR_3W_SHUNT")
+			(footprint "starship_avionics:R_2512_Shunt")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_2512_Shunt")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R_SHUNT")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "891dd348-6ff9-4ee6-84d5-cb6db8a5bd4f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "5mR_3W_SHUNT")
+			(footprint "starship_avionics:R_2512_Shunt")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_2512_Shunt")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R_SHUNT")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f1b33ad2-3c10-44db-b1d3-9595cc7c83bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "5mR_3W_SHUNT")
+			(footprint "starship_avionics:R_2512_Shunt")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_2512_Shunt")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R_SHUNT")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a29f7a1a-d4d9-41b8-aad5-5bac0197ef50")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "100k")
+			(footprint "starship_avionics:R_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "00e2d142-8c49-45da-9d60-c2a264c3265d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "100k")
+			(footprint "starship_avionics:R_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ba6aa469-edde-4b62-bee2-3bd0bf793589")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "31.6k")
+			(footprint "starship_avionics:R_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "385308b9-b8f0-4fce-96d2-08c52be713db")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "10k")
+			(footprint "starship_avionics:R_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "05b3cd9e-0f23-4874-9e3f-b8fd4f3a4a21")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "1k")
+			(footprint "starship_avionics:R_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "77014ab1-082e-4086-8582-443b95bd10f6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "1k")
+			(footprint "starship_avionics:R_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "84cc1aec-cd5a-4d9f-8468-dd6f0982279e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "120R")
+			(footprint "starship_avionics:R_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e21e63d5-9593-4dcc-9444-3f644d288c5e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "120R")
+			(footprint "starship_avionics:R_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6983aff7-5333-4017-b633-f24637de66b3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R13")
+			(value "10k")
+			(footprint "starship_avionics:R_0805")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3ad535f7-247e-46f1-98bb-a5416a3d8b5e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "LM74800-Q1_OR")
+			(footprint "starship_avionics:SOIC_8")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "IDEAL_DIODE_OR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "270346c9-4236-4906-8a54-0d7c3ab9127e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "TPS1663_CH1")
+			(footprint "starship_avionics:SOIC_8")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "EFUSE_48V")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d0bdf6b5-f21f-4499-8c49-61247432f40b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "TPS1663_CH2")
+			(footprint "starship_avionics:SOIC_8")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "EFUSE_48V")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0fe4167-41fb-4fc1-91db-2ded45b48d6b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "TPS1663_CH3")
+			(footprint "starship_avionics:SOIC_8")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "EFUSE_48V")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "55c76170-9815-4cf2-90fe-9c726741fbfb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "TPS1663_CH4")
+			(footprint "starship_avionics:SOIC_8")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "EFUSE_48V")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ee4b43fd-6905-46bd-85a4-11357653d6a5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "LM5164-Q1_5V")
+			(footprint "starship_avionics:SOIC_8")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "BUCK_48V_5V")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4d3700d1-f402-4b6e-b7b0-c3c36f923446")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "TPS7A47_3V3")
+			(footprint "starship_avionics:SOT23_6")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:SOT23_6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "LDO_REG")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c76a3d84-4216-4685-8f91-5ef4aaec478a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "CORTEX-R52_RIO")
+			(footprint "starship_avionics:QFP_32_7x7_P0.8")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:QFP_32_7x7_P0.8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "RIO_MCU_R52")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "206bf382-339b-4732-9394-2b6bdc31079b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "17")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U9")
+			(value "ADS124S08_24B")
+			(footprint "starship_avionics:TSSOP_10")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:TSSOP_10")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "ADC_CRYO_24B")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3e4c7084-6747-4846-87c9-2b22b4cb8e63")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U10")
+			(value "ISO1042_CAN_A")
+			(footprint "starship_avionics:SOIC_8W_ISO")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8W_ISO")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "CANFD_ISO_XCVR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fdc9ddb7-42c0-46d4-835e-b2e3a503e21b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U11")
+			(value "ISO1042_CAN_B")
+			(footprint "starship_avionics:SOIC_8W_ISO")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8W_ISO")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "CANFD_ISO_XCVR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "075aa415-b07f-48eb-b540-c561a9767b89")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U12")
+			(value "TPS3850_RST")
+			(footprint "starship_avionics:SOT23_6")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:SOT23_6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "WD_SUPERVISOR")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "394c23b0-1615-400d-b6dd-6ef5ad9e8b31")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Y1")
+			(value "25MHz_10ppm")
+			(footprint "starship_avionics:OSC_3225")
+			(fields
+				(field
+					(name "Footprint") "starship_avionics:OSC_3225")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "starship_avionics")
+				(part "OSC_25MHZ")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "starship_pdu_rio.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9f8c4a7c-1e46-406b-8f1b-4237e23b7803")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "starship_avionics")
+			(part "ADC_CRYO_24B")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ADC_CRYO_24B")
+				(field
+					(name "Footprint") "starship_avionics:TSSOP_10")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "AVDD")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "AIN0_P")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "AIN0_N")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "AIN1_P")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "SPI_CS_N")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "SPI_MISO")
+					(type "output")
+				)
+				(pin
+					(num "8")
+					(name "SPI_MOSI")
+					(type "input")
+				)
+				(pin
+					(num "9")
+					(name "SPI_SCK")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "AIN1_N")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "BUCK_48V_5V")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "BUCK_48V_5V")
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "FB")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "BOOT")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "PGOOD")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "VOUT_S")
+					(type "power_out")
+				)
+				(pin
+					(num "8")
+					(name "SW")
+					(type "output")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "C")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint") "starship_avionics:C_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "CANFD_ISO_XCVR")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "CANFD_ISO_XCVR")
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8W_ISO")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC1")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "RXD")
+					(type "output")
+				)
+				(pin
+					(num "3")
+					(name "TXD")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "GND1")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "GND2")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "CANL")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "CANH")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "VCC2")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "CONN_1x06")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "CONN_1x06")
+				(field
+					(name "Footprint") "starship_avionics:Conn_1x06_P2.54")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "P5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "P6")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "CONN_PWR_1x04")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "CONN_PWR_1x04")
+				(field
+					(name "Footprint") "starship_avionics:Conn_Power_1x04_P5.08")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P4")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "D_TVS")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_TVS")
+				(field
+					(name "Footprint") "starship_avionics:D_SMA_TVS")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "EFUSE_48V")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "EFUSE_48V")
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "ISNS_P")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "IMON")
+					(type "output")
+				)
+				(pin
+					(num "6")
+					(name "FLT_N")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "ISNS_N")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "VOUT")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "IDEAL_DIODE_OR")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "IDEAL_DIODE_OR")
+				(field
+					(name "Footprint") "starship_avionics:SOIC_8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IN_A")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "IN_B")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "MODE")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "FLT_N")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "VSNS")
+					(type "output")
+				)
+				(pin
+					(num "8")
+					(name "OUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "LDO_REG")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LDO_REG")
+				(field
+					(name "Footprint") "starship_avionics:SOT23_6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "BYP")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "PG")
+					(type "output")
+				)
+				(pin
+					(num "6")
+					(name "VOUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "LED")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint") "starship_avionics:LED_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "L_PWR")
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "L_PWR")
+				(field
+					(name "Footprint") "starship_avionics:L_SMD_10x10")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "MOUNT_M3")
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "MOUNT_M3")
+				(field
+					(name "Footprint") "starship_avionics:MountingHole_M3_Pad")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "OSC_25MHZ")
+			(fields
+				(field
+					(name "Reference") "Y")
+				(field
+					(name "Value") "OSC_25MHZ")
+				(field
+					(name "Footprint") "starship_avionics:OSC_3225")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "OUT")
+					(type "output")
+				)
+				(pin
+					(num "4")
+					(name "VDD")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint") "starship_avionics:R_0805")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "RIO_MCU_R52")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "RIO_MCU_R52")
+				(field
+					(name "Footprint") "starship_avionics:QFP_32_7x7_P0.8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD_A")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "VDD_B")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "CLK_25M")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "RST_N")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "EF1_EN")
+					(type "output")
+				)
+				(pin
+					(num "6")
+					(name "EF2_EN")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "EF3_EN")
+					(type "output")
+				)
+				(pin
+					(num "8")
+					(name "EF4_EN")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "EF1_FLT")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "EF2_FLT")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "EF3_FLT")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "EF4_FLT")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "EF1_IMON")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "EF2_IMON")
+					(type "input")
+				)
+				(pin
+					(num "15")
+					(name "GND_A")
+					(type "power_in")
+				)
+				(pin
+					(num "16")
+					(name "GND_B")
+					(type "power_in")
+				)
+				(pin
+					(num "17")
+					(name "GND_D")
+					(type "power_in")
+				)
+				(pin
+					(num "18")
+					(name "GND_C")
+					(type "power_in")
+				)
+				(pin
+					(num "19")
+					(name "PG_IN")
+					(type "input")
+				)
+				(pin
+					(num "20")
+					(name "LED_FLT")
+					(type "output")
+				)
+				(pin
+					(num "21")
+					(name "LED_OK")
+					(type "output")
+				)
+				(pin
+					(num "22")
+					(name "OR_FLT")
+					(type "input")
+				)
+				(pin
+					(num "23")
+					(name "CAN_B_RX")
+					(type "input")
+				)
+				(pin
+					(num "24")
+					(name "CAN_B_TX")
+					(type "output")
+				)
+				(pin
+					(num "25")
+					(name "CAN_A_RX")
+					(type "input")
+				)
+				(pin
+					(num "26")
+					(name "CAN_A_TX")
+					(type "output")
+				)
+				(pin
+					(num "27")
+					(name "SPI_CS_N")
+					(type "output")
+				)
+				(pin
+					(num "28")
+					(name "SPI_MISO")
+					(type "input")
+				)
+				(pin
+					(num "29")
+					(name "SPI_MOSI")
+					(type "output")
+				)
+				(pin
+					(num "30")
+					(name "SPI_SCK")
+					(type "output")
+				)
+				(pin
+					(num "31")
+					(name "EF4_IMON")
+					(type "input")
+				)
+				(pin
+					(num "32")
+					(name "EF3_IMON")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "R_SHUNT")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R_SHUNT")
+				(field
+					(name "Footprint") "starship_avionics:R_2512_Shunt")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "starship_avionics")
+			(part "WD_SUPERVISOR")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "WD_SUPERVISOR")
+				(field
+					(name "Footprint") "starship_avionics:SOT23_6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "WDI")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "MR_N")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "WDO_N")
+					(type "output")
+				)
+				(pin
+					(num "6")
+					(name "RST_N")
+					(type "output")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "starship_avionics")
+			(uri "${KIPRJMOD}/starship_avionics.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3")
+			(class "Power_LV")
+			(node
+				(ref "C5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "1")
+				(pinfunction "VCC1_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "1")
+				(pinfunction "VCC1_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "1")
+				(pinfunction "VDD_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "2")
+				(pinfunction "WDI_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "6")
+				(pinfunction "VOUT_6")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "VDD_A_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "VDD_B_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "1")
+				(pinfunction "AVDD_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "Y1")
+				(pin "1")
+				(pinfunction "EN_1")
+				(pintype "input")
+			)
+			(node
+				(ref "Y1")
+				(pin "4")
+				(pinfunction "VDD_4")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "+5V")
+			(class "Power_LV")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "8")
+				(pinfunction "VCC2_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "8")
+				(pinfunction "VCC2_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "7")
+				(pinfunction "VOUT_S_7")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U7")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "2")
+				(pinfunction "EN_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "3")
+			(name "+48V_A")
+			(class "Power_48V")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "IN_A_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "4")
+			(name "+48V_B")
+			(class "Power_48V")
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "IN_B_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "5")
+			(name "+48V_BUS")
+			(class "Power_48V")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "OUT_8")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "EN_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "6")
+			(name "/BUCK_FB")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "FB_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "7")
+			(name "/CAN_A_H")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "7")
+				(pinfunction "CANH_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "8")
+			(name "/CAN_A_L")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "6")
+				(pinfunction "CANL_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "9")
+			(name "/CAN_A_RX")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "2")
+				(pinfunction "RXD_2")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "25")
+				(pinfunction "CAN_A_RX_25")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "10")
+			(name "/CAN_A_TX")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "3")
+				(pinfunction "TXD_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "26")
+				(pinfunction "CAN_A_TX_26")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "11")
+			(name "/CAN_B_H")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "7")
+				(pinfunction "CANH_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "12")
+			(name "/CAN_B_L")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "5")
+				(pinfunction "P5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "6")
+				(pinfunction "CANL_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "13")
+			(name "/CAN_B_RX")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "2")
+				(pinfunction "RXD_2")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "23")
+				(pinfunction "CAN_B_RX_23")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "14")
+			(name "/CAN_B_TX")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "3")
+				(pinfunction "TXD_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "24")
+				(pinfunction "CAN_B_TX_24")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "15")
+			(name "/CH1_OUT")
+			(class "Power_48V")
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "ISNS_N_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/CH1_SHUNT_P")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "ISNS_P_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "VOUT_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/CH2_OUT")
+			(class "Power_48V")
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "ISNS_N_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/CH2_SHUNT_P")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "ISNS_P_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "VOUT_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/CH3_OUT")
+			(class "Power_48V")
+			(node
+				(ref "J3")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "ISNS_N_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/CH3_SHUNT_P")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "ISNS_P_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "VOUT_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/CH4_OUT")
+			(class "Power_48V")
+			(node
+				(ref "J3")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "7")
+				(pinfunction "ISNS_N_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/CH4_SHUNT_P")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "ISNS_P_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "8")
+				(pinfunction "VOUT_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/CLK_25M")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "CLK_25M_3")
+				(pintype "input")
+			)
+			(node
+				(ref "Y1")
+				(pin "3")
+				(pinfunction "OUT_3")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "24")
+			(name "/CRYO_PT_N")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "3")
+				(pinfunction "AIN0_N_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "25")
+			(name "/CRYO_PT_P")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "2")
+				(pinfunction "AIN0_P_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "26")
+			(name "/CRYO_RTD_N")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "5")
+				(pinfunction "P5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "10")
+				(pinfunction "AIN1_N_10")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "27")
+			(name "/CRYO_RTD_P")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "4")
+				(pinfunction "AIN1_P_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "28")
+			(name "/EF1_EN")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "EN_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "EF1_EN_5")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "29")
+			(name "/EF1_FLT")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "FLT_N_6")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "9")
+				(pinfunction "EF1_FLT_9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "30")
+			(name "/EF1_IMON")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "IMON_5")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "13")
+				(pinfunction "EF1_IMON_13")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "31")
+			(name "/EF2_EN")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "EN_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "6")
+				(pinfunction "EF2_EN_6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "32")
+			(name "/EF2_FLT")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "FLT_N_6")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "10")
+				(pinfunction "EF2_FLT_10")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "33")
+			(name "/EF2_IMON")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "IMON_5")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "14")
+				(pinfunction "EF2_IMON_14")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "34")
+			(name "/EF3_EN")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "EN_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "7")
+				(pinfunction "EF3_EN_7")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "35")
+			(name "/EF3_FLT")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "FLT_N_6")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "11")
+				(pinfunction "EF3_FLT_11")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "36")
+			(name "/EF3_IMON")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "IMON_5")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "32")
+				(pinfunction "EF3_IMON_32")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "37")
+			(name "/EF4_EN")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "EN_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "8")
+				(pinfunction "EF4_EN_8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "38")
+			(name "/EF4_FLT")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "FLT_N_6")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "12")
+				(pinfunction "EF4_FLT_12")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "39")
+			(name "/EF4_IMON")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "IMON_5")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "31")
+				(pinfunction "EF4_IMON_31")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "40")
+			(name "/LED_FLT")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "20")
+				(pinfunction "LED_FLT_20")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "41")
+			(name "/LED_OK")
+			(class "Default")
+			(node
+				(ref "R9")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "21")
+				(pinfunction "LED_OK_21")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "42")
+			(name "/OR_FLT")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "FLT_N_6")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "22")
+				(pinfunction "OR_FLT_22")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "43")
+			(name "/PG_IN")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "6")
+				(pinfunction "PGOOD_6")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "19")
+				(pinfunction "PG_IN_19")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "44")
+			(name "/RST_N")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "6")
+				(pinfunction "RST_N_6")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "4")
+				(pinfunction "RST_N_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "45")
+			(name "/SPI_CS_N")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "27")
+				(pinfunction "SPI_CS_N_27")
+				(pintype "output")
+			)
+			(node
+				(ref "U9")
+				(pin "6")
+				(pinfunction "SPI_CS_N_6")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "46")
+			(name "/SPI_MISO")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "28")
+				(pinfunction "SPI_MISO_28")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "7")
+				(pinfunction "SPI_MISO_7")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "47")
+			(name "/SPI_MOSI")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "29")
+				(pinfunction "SPI_MOSI_29")
+				(pintype "output")
+			)
+			(node
+				(ref "U9")
+				(pin "8")
+				(pinfunction "SPI_MOSI_8")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "48")
+			(name "/SPI_SCK")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "30")
+				(pinfunction "SPI_SCK_30")
+				(pintype "output")
+			)
+			(node
+				(ref "U9")
+				(pin "9")
+				(pinfunction "SPI_SCK_9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "49")
+			(name "GND")
+			(class "Power_LV")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C10")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "H1")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "H2")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "H3")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "H4")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "6")
+				(pinfunction "P6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "6")
+				(pinfunction "P6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "MODE_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U10")
+				(pin "4")
+				(pinfunction "GND1_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U10")
+				(pin "5")
+				(pinfunction "GND2_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "4")
+				(pinfunction "GND1_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "5")
+				(pinfunction "GND2_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "15")
+				(pinfunction "GND_A_15")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "16")
+				(pinfunction "GND_B_16")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "17")
+				(pinfunction "GND_D_17")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "18")
+				(pinfunction "GND_C_18")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "5")
+				(pinfunction "GND_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "Y1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "50")
+			(name "Net-(D3-Pad1)")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "Net-(D4-Pad1)")
+			(class "Default")
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "Net-(U6-BOOT)")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pinfunction "BOOT_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "Net-(U6-SW)")
+			(class "Default")
+			(node
+				(ref "L1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "8")
+				(pinfunction "SW_8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "54")
+			(name "Net-(U7-BYP)")
+			(class "Default")
+			(node
+				(ref "C4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "4")
+				(pinfunction "BYP_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "55")
+			(name "Net-(U12-MR_N)")
+			(class "Default")
+			(node
+				(ref "R13")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "4")
+				(pinfunction "MR_N_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "56")
+			(name "unconnected-(U1-VSNS-Pad7)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "VSNS_7")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "57")
+			(name "unconnected-(U7-PG-Pad5)")
+			(class "Default")
+			(node
+				(ref "U7")
+				(pin "5")
+				(pinfunction "PG_5")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "58")
+			(name "unconnected-(U12-WDO_N-Pad5)")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "5")
+				(pinfunction "WDO_N_5")
+				(pintype "output+no_connect")
+			)
+		)
+	)
+)

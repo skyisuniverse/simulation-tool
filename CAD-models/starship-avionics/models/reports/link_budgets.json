@@ -1,0 +1,46 @@
+{
+  "starlink_reentry": {
+    "link_name": "Ship Leeward Starlink Ku-Band Peak-Plasma Reentry ACM Uplink",
+    "frequency_ghz": 14.25,
+    "slant_range_km": 950.0,
+    "data_rate_mbps": 20.0,
+    "nominal_orbital_rate_mbps": 150.0,
+    "eirp_dbw": 39.98,
+    "fspl_db": 175.08,
+    "plasma_wake_attenuation_db": 11.5,
+    "rx_g_over_t_dbk": 5.6,
+    "received_c_n0_dbhz": 85.2,
+    "achieved_eb_n0_db": 12.19,
+    "required_eb_n0_db": 4.2,
+    "link_margin_db": 7.99,
+    "status": "PASS"
+  },
+  "sband_ground": {
+    "link_name": "Booster/Ship S-Band Ground Station Telemetry Downlink (Horizon Worst-Case)",
+    "frequency_ghz": 2.25,
+    "slant_range_km": 1500.0,
+    "data_rate_mbps": 4.0,
+    "eirp_dbw": 6.26,
+    "fspl_db": 163.01,
+    "atm_and_pol_loss_db": 6.5,
+    "rx_g_over_t_dbk": 13.7,
+    "received_c_n0_dbhz": 79.05,
+    "achieved_eb_n0_db": 13.03,
+    "required_eb_n0_db": 3.5,
+    "link_margin_db": 9.53,
+    "status": "PASS"
+  },
+  "wband_radar": {
+    "link_name": "77 GHz W-Band FMCW Landing Radar (Plume-Penetrating Lock @ 1.5 km)",
+    "frequency_ghz": 77.0,
+    "altitude_range_m": 1500.0,
+    "tx_power_w": 2.0,
+    "antenna_gain_dbi": 28.0,
+    "plume_two_way_loss_db": 8.0,
+    "update_rate_hz": 100.0,
+    "achieved_snr_db": 33.75,
+    "required_snr_db": 13.5,
+    "snr_margin_db": 20.25,
+    "status": "PASS"
+  }
+}

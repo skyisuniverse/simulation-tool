@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "starship_avionics")(type "KiCad")(uri "${KIPRJMOD}/starship_avionics.kicad_sym")(options "")(descr "Starship Avionics Local Symbols"))
+)

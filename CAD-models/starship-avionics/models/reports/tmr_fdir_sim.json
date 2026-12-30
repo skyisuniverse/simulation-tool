@@ -1,0 +1,482 @@
+{
+  "simulation_parameters": {
+    "frame_rate_hz": 200,
+    "frame_period_ms": 5.0,
+    "duration_s": 20.0,
+    "divergence_threshold_deg": 0.15,
+    "isolation_strikes": 3,
+    "isolation_latency_ms": 15.0
+  },
+  "results": {
+    "max_voted_tracking_error_deg": 0.002,
+    "command_glitches_above_0p05_deg": 0,
+    "zero_fault_propagation_verified": true,
+    "hot_stage_handover_latency_ms": 3.2,
+    "final_lane_states": {
+      "A": {
+        "lane_id": "FCU-A",
+        "healthy": true,
+        "lockstep_ok": true,
+        "strikes": 0,
+        "isolated": false,
+        "reboots": 0
+      },
+      "B": {
+        "lane_id": "FCU-B",
+        "healthy": true,
+        "lockstep_ok": true,
+        "strikes": 0,
+        "isolated": false,
+        "reboots": 0
+      },
+      "C": {
+        "lane_id": "FCU-C",
+        "healthy": true,
+        "lockstep_ok": true,
+        "strikes": 0,
+        "isolated": false,
+        "reboots": 1
+      }
+    }
+  },
+  "reliability_analysis": {
+    "lane_mtbf_hours": 66666.7,
+    "lockstep_fault_coverage": 0.992,
+    "booster_flight": {
+      "mission_hours": 0.25,
+      "single_lane_p_fail": "3.750e-06",
+      "pure_tmr_p_fail": "4.219e-11",
+      "tmr_plus_lockstep_p_fail": "3.376e-13",
+      "meets_1e_7_requirement": true
+    },
+    "ship_6p5hr_mission": {
+      "mission_hours": 6.5,
+      "single_lane_p_fail": "9.750e-05",
+      "pure_tmr_p_fail": "2.851e-08",
+      "tmr_plus_lockstep_p_fail": "2.290e-10",
+      "meets_1e_7_requirement": true
+    },
+    "ship_7day_tanker_mission": {
+      "mission_hours": 168.0,
+      "single_lane_p_fail": "2.517e-03",
+      "pure_tmr_p_fail": "1.897e-05",
+      "tmr_plus_lockstep_p_fail": "1.676e-07",
+      "meets_1e_7_requirement": false
+    }
+  },
+  "events": [
+    {
+      "step": 800,
+      "time_s": 4.0,
+      "event": "FAULT_INJECT_SEU",
+      "detail": "FCU-B transient +14.8 deg command corruption (1 frame)"
+    },
+    {
+      "step": 1600,
+      "time_s": 8.0,
+      "event": "FAULT_INJECT_BYZANTINE",
+      "detail": "FCU-C persistent runaway pitch bias injected"
+    },
+    {
+      "step": 1602,
+      "time_s": 8.01,
+      "event": "LANE_ISOLATED",
+      "detail": "FCU-C isolated after 3 divergent frames (15 ms)"
+    },
+    {
+      "step": 2100,
+      "time_s": 10.5,
+      "event": "FAULT_INJECT_DUPLEX_LOCKSTEP",
+      "detail": "FCU-A internal lockstep mismatch while FCU-C isolated; fail-silent relay selects FCU-B"
+    },
+    {
+      "step": 2102,
+      "time_s": 10.51,
+      "event": "LOCKSTEP_ROLLBACK_OK",
+      "detail": "FCU-A recovered via hardware checkpoint rollback in 10 ms"
+    },
+    {
+      "step": 2400,
+      "time_s": 12.0,
+      "event": "LANE_RESYNC",
+      "detail": "FCU-C rebooted, memory-scrubbed, and re-admitted to TMR pool"
+    },
+    {
+      "step": 3000,
+      "time_s": 15.0,
+      "event": "HOT_STAGE_HANDOVER",
+      "detail": "3-of-3 voted separation interlock asserted; Ship FCU assumes autonomous GNC in 3.2 ms"
+    }
+  ],
+  "trace_samples": [
+    {
+      "t_s": 0.0,
+      "true_cmd_deg": 0.0,
+      "voted_cmd_deg": 0.0,
+      "error_deg": 0.0,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 0.5,
+      "true_cmd_deg": 0.7388,
+      "voted_cmd_deg": 0.7392,
+      "error_deg": 0.00043,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 1.0,
+      "true_cmd_deg": 1.4116,
+      "voted_cmd_deg": 1.4122,
+      "error_deg": 0.00055,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 1.5,
+      "true_cmd_deg": 1.9583,
+      "voted_cmd_deg": 1.9584,
+      "error_deg": 6e-05,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 2.0,
+      "true_cmd_deg": 2.3301,
+      "voted_cmd_deg": 2.3316,
+      "error_deg": 0.00153,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 2.5,
+      "true_cmd_deg": 2.4937,
+      "voted_cmd_deg": 2.4946,
+      "error_deg": 0.00081,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 3.0,
+      "true_cmd_deg": 2.4346,
+      "voted_cmd_deg": 2.4345,
+      "error_deg": 0.00011,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 3.5,
+      "true_cmd_deg": 2.158,
+      "voted_cmd_deg": 2.16,
+      "error_deg": 0.00196,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 4.0,
+      "true_cmd_deg": 1.6887,
+      "voted_cmd_deg": 1.6906,
+      "error_deg": 0.00197,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 4.5,
+      "true_cmd_deg": 1.0684,
+      "voted_cmd_deg": 1.0686,
+      "error_deg": 0.00017,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 5.0,
+      "true_cmd_deg": 0.3528,
+      "voted_cmd_deg": 0.3545,
+      "error_deg": 0.00165,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 5.5,
+      "true_cmd_deg": -0.3944,
+      "voted_cmd_deg": -0.3936,
+      "error_deg": 0.00074,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 6.0,
+      "true_cmd_deg": -1.1063,
+      "voted_cmd_deg": -1.1065,
+      "error_deg": 0.0002,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 6.5,
+      "true_cmd_deg": -1.7194,
+      "voted_cmd_deg": -1.7188,
+      "error_deg": 0.00063,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 7.0,
+      "true_cmd_deg": -2.1789,
+      "voted_cmd_deg": -2.1796,
+      "error_deg": 0.0007,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 7.5,
+      "true_cmd_deg": -2.4438,
+      "voted_cmd_deg": -2.4435,
+      "error_deg": 0.00028,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 8.0,
+      "true_cmd_deg": -2.4904,
+      "voted_cmd_deg": -2.4892,
+      "error_deg": 0.00123,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 8.01,
+      "true_cmd_deg": -2.4891,
+      "voted_cmd_deg": -2.4881,
+      "error_deg": 0.00094,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 8.5,
+      "true_cmd_deg": -2.3145,
+      "voted_cmd_deg": -2.3161,
+      "error_deg": 0.00152,
+      "mode": "DUPLEX-2",
+      "active_lanes": 2,
+      "ship_authority": false
+    },
+    {
+      "t_s": 9.0,
+      "true_cmd_deg": -1.9319,
+      "voted_cmd_deg": -1.932,
+      "error_deg": 0.0001,
+      "mode": "DUPLEX-2",
+      "active_lanes": 2,
+      "ship_authority": false
+    },
+    {
+      "t_s": 9.5,
+      "true_cmd_deg": -1.3767,
+      "voted_cmd_deg": -1.3773,
+      "error_deg": 0.00054,
+      "mode": "DUPLEX-2",
+      "active_lanes": 2,
+      "ship_authority": false
+    },
+    {
+      "t_s": 10.0,
+      "true_cmd_deg": -0.6985,
+      "voted_cmd_deg": -0.7004,
+      "error_deg": 0.00187,
+      "mode": "DUPLEX-2",
+      "active_lanes": 2,
+      "ship_authority": false
+    },
+    {
+      "t_s": 10.5,
+      "true_cmd_deg": 0.042,
+      "voted_cmd_deg": 0.0437,
+      "error_deg": 0.00168,
+      "mode": "SIMPLEX-FAIL-SAFE",
+      "active_lanes": 1,
+      "ship_authority": false
+    },
+    {
+      "t_s": 11.0,
+      "true_cmd_deg": 0.7789,
+      "voted_cmd_deg": 0.7778,
+      "error_deg": 0.00107,
+      "mode": "DUPLEX-2",
+      "active_lanes": 2,
+      "ship_authority": false
+    },
+    {
+      "t_s": 11.5,
+      "true_cmd_deg": 1.4461,
+      "voted_cmd_deg": 1.4444,
+      "error_deg": 0.00171,
+      "mode": "DUPLEX-2",
+      "active_lanes": 2,
+      "ship_authority": false
+    },
+    {
+      "t_s": 12.0,
+      "true_cmd_deg": 1.9842,
+      "voted_cmd_deg": 1.9837,
+      "error_deg": 0.00044,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 12.5,
+      "true_cmd_deg": 2.345,
+      "voted_cmd_deg": 2.344,
+      "error_deg": 0.001,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 13.0,
+      "true_cmd_deg": 2.4964,
+      "voted_cmd_deg": 2.4954,
+      "error_deg": 0.00093,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 13.5,
+      "true_cmd_deg": 2.4247,
+      "voted_cmd_deg": 2.4252,
+      "error_deg": 0.00049,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 14.0,
+      "true_cmd_deg": 2.1365,
+      "voted_cmd_deg": 2.1361,
+      "error_deg": 0.00042,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 14.5,
+      "true_cmd_deg": 1.6574,
+      "voted_cmd_deg": 1.6574,
+      "error_deg": 1e-05,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": false
+    },
+    {
+      "t_s": 15.0,
+      "true_cmd_deg": 2.2303,
+      "voted_cmd_deg": 2.2307,
+      "error_deg": 0.00044,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": true
+    },
+    {
+      "t_s": 15.5,
+      "true_cmd_deg": 0.7526,
+      "voted_cmd_deg": 0.7516,
+      "error_deg": 0.001,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": true
+    },
+    {
+      "t_s": 16.0,
+      "true_cmd_deg": -0.2734,
+      "voted_cmd_deg": -0.2729,
+      "error_deg": 0.0005,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": true
+    },
+    {
+      "t_s": 16.5,
+      "true_cmd_deg": -1.0841,
+      "voted_cmd_deg": -1.0828,
+      "error_deg": 0.00125,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": true
+    },
+    {
+      "t_s": 17.0,
+      "true_cmd_deg": -1.7277,
+      "voted_cmd_deg": -1.7267,
+      "error_deg": 0.00099,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": true
+    },
+    {
+      "t_s": 17.5,
+      "true_cmd_deg": -2.1912,
+      "voted_cmd_deg": -2.19,
+      "error_deg": 0.00116,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": true
+    },
+    {
+      "t_s": 18.0,
+      "true_cmd_deg": -2.4494,
+      "voted_cmd_deg": -2.4488,
+      "error_deg": 0.0006,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": true
+    },
+    {
+      "t_s": 18.5,
+      "true_cmd_deg": -2.4853,
+      "voted_cmd_deg": -2.4863,
+      "error_deg": 0.00098,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": true
+    },
+    {
+      "t_s": 19.0,
+      "true_cmd_deg": -2.2979,
+      "voted_cmd_deg": -2.2963,
+      "error_deg": 0.00167,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": true
+    },
+    {
+      "t_s": 19.5,
+      "true_cmd_deg": -1.9048,
+      "voted_cmd_deg": -1.9041,
+      "error_deg": 0.00068,
+      "mode": "TMR-3",
+      "active_lanes": 3,
+      "ship_authority": true
+    }
+  ]
+}

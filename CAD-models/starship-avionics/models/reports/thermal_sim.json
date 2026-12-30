@@ -1,0 +1,173 @@
+{
+  "parameters": {
+    "cold_plate_thermal_mass_kg": 65.0,
+    "pcm_mass_kg": 5.5,
+    "pcm_melt_temp_c": 44.0,
+    "pcm_latent_capacity_mj": 1.16,
+    "hv_battery_mass_kg": 292.0
+  },
+  "summary": {
+    "peak_cold_plate_c": 44.01,
+    "cold_plate_limit_c": 65.0,
+    "peak_fcu_junction_c": 60.01,
+    "fcu_junction_limit_c": 85.0,
+    "pcm_utilization_pct": 35.6,
+    "peak_hv_battery_c": 37.19,
+    "hv_battery_limit_c": 60.0,
+    "thermal_pass": true
+  },
+  "timeline": [
+    {
+      "t_s": 0,
+      "phase": "Deorbit & Entry Prep",
+      "cold_plate_c": 22.0,
+      "fcu_junction_est_c": 38.0,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 24.0
+    },
+    {
+      "t_s": 120,
+      "phase": "Deorbit & Entry Prep",
+      "cold_plate_c": 22.58,
+      "fcu_junction_est_c": 38.58,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 24.08
+    },
+    {
+      "t_s": 240,
+      "phase": "Deorbit & Entry Prep",
+      "cold_plate_c": 23.16,
+      "fcu_junction_est_c": 39.16,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 24.17
+    },
+    {
+      "t_s": 360,
+      "phase": "Deorbit & Entry Prep",
+      "cold_plate_c": 23.74,
+      "fcu_junction_est_c": 39.74,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 24.25
+    },
+    {
+      "t_s": 480,
+      "phase": "Deorbit & Entry Prep",
+      "cold_plate_c": 24.31,
+      "fcu_junction_est_c": 40.31,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 24.33
+    },
+    {
+      "t_s": 600,
+      "phase": "Deorbit & Entry Prep",
+      "cold_plate_c": 24.89,
+      "fcu_junction_est_c": 40.89,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 24.41
+    },
+    {
+      "t_s": 720,
+      "phase": "Deorbit & Entry Prep",
+      "cold_plate_c": 25.47,
+      "fcu_junction_est_c": 41.47,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 24.49
+    },
+    {
+      "t_s": 840,
+      "phase": "Deorbit & Entry Prep",
+      "cold_plate_c": 26.04,
+      "fcu_junction_est_c": 42.04,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 24.58
+    },
+    {
+      "t_s": 900,
+      "phase": "Hypersonic Reentry (Plasma)",
+      "cold_plate_c": 26.36,
+      "fcu_junction_est_c": 42.36,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 24.63
+    },
+    {
+      "t_s": 960,
+      "phase": "Hypersonic Reentry (Plasma)",
+      "cold_plate_c": 28.06,
+      "fcu_junction_est_c": 44.06,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 25.08
+    },
+    {
+      "t_s": 1080,
+      "phase": "Hypersonic Reentry (Plasma)",
+      "cold_plate_c": 31.45,
+      "fcu_junction_est_c": 47.45,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 25.84
+    },
+    {
+      "t_s": 1200,
+      "phase": "Hypersonic Reentry (Plasma)",
+      "cold_plate_c": 34.85,
+      "fcu_junction_est_c": 50.85,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 26.6
+    },
+    {
+      "t_s": 1320,
+      "phase": "Hypersonic Reentry (Plasma)",
+      "cold_plate_c": 38.25,
+      "fcu_junction_est_c": 54.25,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 27.36
+    },
+    {
+      "t_s": 1440,
+      "phase": "Hypersonic Reentry (Plasma)",
+      "cold_plate_c": 41.65,
+      "fcu_junction_est_c": 57.65,
+      "pcm_melt_pct": 0.0,
+      "hv_battery_c": 28.12
+    },
+    {
+      "t_s": 1560,
+      "phase": "Hypersonic Reentry (Plasma)",
+      "cold_plate_c": 44.01,
+      "fcu_junction_est_c": 60.01,
+      "pcm_melt_pct": 5.3,
+      "hv_battery_c": 28.89
+    },
+    {
+      "t_s": 1620,
+      "phase": "Belly-Flop, Flip & Catch",
+      "cold_plate_c": 44.01,
+      "fcu_junction_est_c": 60.01,
+      "pcm_melt_pct": 13.8,
+      "hv_battery_c": 29.31
+    },
+    {
+      "t_s": 1680,
+      "phase": "Belly-Flop, Flip & Catch",
+      "cold_plate_c": 44.01,
+      "fcu_junction_est_c": 60.01,
+      "pcm_melt_pct": 21.8,
+      "hv_battery_c": 32.28
+    },
+    {
+      "t_s": 1780,
+      "phase": "Post-Catch Safeing",
+      "cold_plate_c": 44.01,
+      "fcu_junction_est_c": 60.01,
+      "pcm_melt_pct": 35.1,
+      "hv_battery_c": 37.19
+    },
+    {
+      "t_s": 1800,
+      "phase": "Post-Catch Safeing",
+      "cold_plate_c": 44.01,
+      "fcu_junction_est_c": 60.01,
+      "pcm_melt_pct": 35.6,
+      "hv_battery_c": 37.16
+    }
+  ]
+}

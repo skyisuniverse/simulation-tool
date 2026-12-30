@@ -6,6 +6,10 @@
 
   ![](../CAD-models/test-text-to-cad-starship/tmp/final_leeward.png)
 
+- [Starship Avionics System - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/avionics-system/avionics-system.md)
+
+  ![](../CAD-models/starship-avionics/avionics-system-img/avionics-rack-img/avionics-rack-right-view-2.jpg)
+
 - [Starship Propellant Tanks - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/propellant-tanks/propellant-tanks.md)
 
   ![](../CAD-models/starship-propellant-tanks/outputs/snapshots/starship_v3_full_stack_cutaway.png)
