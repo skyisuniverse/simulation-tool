@@ -1,8 +1,8 @@
 # Propellant Tank Farm
 
-[Propellant Tank Farm - CAD Model](../../../../../) (generated with [text-to-cad](ideas/techstack/text-to-cad/text-to-cad.md))
+[Propellant Tank Farm - CAD Model](../../../../../../CAD-models/starship-propellant-tank-farm-with-ai-&-robots) (generated with [text-to-cad](ideas/techstack/text-to-cad/text-to-cad.md))
 
-[Propellant Tank Farm - CAD Model - Screenshots](../../../../../)
+[Propellant Tank Farm - CAD Model - Screenshots](../../../../../../CAD-models/starship-propellant-tank-farm-with-ai-&-robots/tmp)
 
 Project CRYO-AUTON, a complete Autonomous Starbase Starship Propellant Tank Farm operated end-to-end by cryo-hardened humanoid robots, collaborative overhead gantry automation, and a hierarchical 6-Agent AI swarm bounded by a hard-wired IEC 61511 SIL-3 safety barrier.
 

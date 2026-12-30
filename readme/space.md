@@ -37,6 +37,10 @@
 
   ![](../CAD-models/starbase-entirely-automated-with-robots-&-ai-agents/assets/starbase-aerial-masterplan.jpg)
 
+- [Static Fire Test Pad - CAD Model](../ideas/production/production-methodology/bases/starbase/static-fire-test-pad/static-fire-test-pad.md)
+
+  ![](../CAD-models/static-fire-test-pad/tmp/snaps/pad_starship_ship.png)
+
 - [Propellant tank farm (entirely automated with humanoid robots & AI agents) - CAD Model](../ideas/production/production-methodology/bases/starbase/propellant-tank-farm/propellant-tank-farm.md)
 
   ![](../CAD-models/starship-propellant-tank-farm-with-ai-&-robots/tmp/farm_iso_south.png)
