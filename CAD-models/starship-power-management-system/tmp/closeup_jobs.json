@@ -1,0 +1,45 @@
+[
+  {
+    "input": "24a75f5f-af91-532b-ab52-ff104ec5c53a",
+    "camera": {"position": [5200, -13500, 6200], "target": [0, 700, 3400], "up": [0, 0, 1], "orthographicHalfHeight": 4500},
+    "display": {"mode": "solid"},
+    "output": {"tightFrame": false},
+    "outputs": [{"path": "tmp/closeup_booster_aft.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "24a75f5f-af91-532b-ab52-ff104ec5c53a",
+    "camera": {"position": [6200, -16000, 69500], "target": [0, 700, 66500], "up": [0, 0, 1], "orthographicHalfHeight": 6200},
+    "display": {"mode": "solid"},
+    "output": {"tightFrame": false},
+    "outputs": [{"path": "tmp/closeup_booster_fwd_hotstage.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "24a75f5f-af91-532b-ab52-ff104ec5c53a",
+    "camera": {"position": [5800, -15000, 77000], "target": [0, 600, 74500], "up": [0, 0, 1], "orthographicHalfHeight": 5800},
+    "display": {"mode": "solid"},
+    "output": {"tightFrame": false},
+    "outputs": [{"path": "tmp/closeup_ship_aft.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "24a75f5f-af91-532b-ab52-ff104ec5c53a",
+    "camera": {"position": [5600, -15000, 108500], "target": [0, 700, 106200], "up": [0, 0, 1], "orthographicHalfHeight": 5600},
+    "display": {"mode": "solid"},
+    "output": {"tightFrame": false},
+    "outputs": [{"path": "tmp/closeup_ship_payload_deck.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "24a75f5f-af91-532b-ab52-ff104ec5c53a",
+    "camera": {"position": [5200, -14000, 118500], "target": [0, 400, 116400], "up": [0, 0, 1], "orthographicHalfHeight": 5600},
+    "display": {"mode": "solid"},
+    "output": {"tightFrame": false},
+    "outputs": [{"path": "tmp/closeup_ship_nosecone.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "24a75f5f-af91-532b-ab52-ff104ec5c53a",
+    "camera": {"position": [7500, -19000, 75000], "target": [0, 500, 72000], "up": [0, 0, 1], "orthographicHalfHeight": 9500},
+    "display": {"mode": "solid"},
+    "jointValues": "hot_staging",
+    "output": {"tightFrame": false},
+    "outputs": [{"path": "tmp/closeup_hot_staging_sep.png", "width": 1600, "height": 1200}]
+  }
+]

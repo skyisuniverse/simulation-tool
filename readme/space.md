@@ -6,6 +6,11 @@
 
   ![](../CAD-models/test-text-to-cad-starship/tmp/final_leeward.png)
 
+- [Starship Power Management System - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/power-and-thermal-management/power-management/starship-power-management-system.md)
+
+  ![](../CAD-models/starship-power-management-system/tmp/starship_preview_stacked.png)
+
+
 - [Starship Avionics System - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/avionics-system/avionics-system.md)
 
   ![](../CAD-models/starship-avionics/avionics-system-img/avionics-rack-img/avionics-rack-right-view-2.jpg)
