@@ -1,0 +1,55 @@
+[
+  {
+    "input": "2287c236-7842-5260-b665-c0e8b84b67dc",
+    "camera": "35:22",
+    "preview": true,
+    "outputs": [{"path": "tmp/booster_hero_front.png", "width": 1800, "height": 1200}]
+  },
+  {
+    "input": "2287c236-7842-5260-b665-c0e8b84b67dc",
+    "camera": "215:24",
+    "outputs": [{"path": "tmp/booster_rear_iso.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "2287c236-7842-5260-b665-c0e8b84b67dc",
+    "camera": "230:-18",
+    "outputs": [{"path": "tmp/booster_underside.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "2287c236-7842-5260-b665-c0e8b84b67dc",
+    "camera": "35:22",
+    "jointValues": "clamps_open_loading",
+    "outputs": [{"path": "tmp/booster_clamps_open.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "2287c236-7842-5260-b665-c0e8b84b67dc",
+    "camera": "35:15",
+    "jointValues": "carousel_spin",
+    "outputs": [{"path": "tmp/booster_carousel.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "2287c236-7842-5260-b665-c0e8b84b67dc",
+    "camera": "0:6",
+    "jointValues": "high_lift_clearance",
+    "outputs": [{"path": "tmp/booster_high_lift.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "2287c236-7842-5260-b665-c0e8b84b67dc",
+    "camera": "0:6",
+    "jointValues": "lowered_deck_disengage",
+    "outputs": [{"path": "tmp/booster_lowered.png", "width": 1600, "height": 1200}]
+  },
+  {
+    "input": "b73b5759-b826-5620-a769-c1815f08d0d5",
+    "camera": "35:24",
+    "preview": true,
+    "outputs": [{"path": "tmp/ship_hero_front.png", "width": 1800, "height": 1200}]
+  },
+  {
+    "input": "2e01abbd-bfe7-59f5-80bf-03de2bcd0ba9",
+    "camera": "35:26",
+    "jointValues": "crab_diagonal_45",
+    "preview": true,
+    "outputs": [{"path": "tmp/bare_spmt_crab45.png", "width": 1800, "height": 1200}]
+  }
+]

@@ -37,6 +37,10 @@
 
   ![](../CAD-models/starbase-entirely-automated-with-robots-&-ai-agents/assets/starbase-aerial-masterplan.jpg)
 
+- [Self-Propelled Modular Transporter (for Starships) - CAD Model](../ideas/production/production-methodology/bases/starbase/self-propelled-modular-transporter/self-propelled-modular-transporter.md)
+
+  ![](../CAD-models/self-propelled-modular-transporter/tmp/booster_hero_final.png)
+
 - [Static Fire Test Pad - CAD Model](../ideas/production/production-methodology/bases/starbase/static-fire-test-pad/static-fire-test-pad.md)
 
   ![](../CAD-models/static-fire-test-pad/tmp/snaps/pad_starship_ship.png)
