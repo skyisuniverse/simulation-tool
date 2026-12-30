@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.24.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.23.0..v0.24.0) - 2026-12-30
+
+### 🚀 Features
+
+- **(starship-avionics-CAD-model)**: Add a 3D CAD-model of a Starship avionics system - ([e080dd5](https://github.com/skyisuniverse/simulation-tool/commit/e080dd592b3e2af2dbb635025f89089c5f352d0e))
+
+### 📚 Documentation
+
+- **(starship)**: Add docs on decoiler for Starship metal works - ([4cd134e](https://github.com/skyisuniverse/simulation-tool/commit/4cd134ebf077c24c8859643f017e1184035a0e7f))
+- **(starship)**: Add docs on multi-roll straightener (leveler) for metal works for Starship (rings) - ([2c9754a](https://github.com/skyisuniverse/simulation-tool/commit/2c9754ae58ad432ea56480bdf3a8a91baea08b06))
+- **(starship)**: Add docs on industrial guillotine shear for Starship metal works - ([346a1b7](https://github.com/skyisuniverse/simulation-tool/commit/346a1b71345bf3a858dd2a5d3a56eab61ee84e1d))
+- **(starship)**: Add docs on plate rolling machines for production of metal rings for Starship - ([449078d](https://github.com/skyisuniverse/simulation-tool/commit/449078d95e0f862aa21e27fe40d8c83a89e06bf9))
+- **(starship)**: Add docs to welding machines and propellant tanks manufacturing equipment for Starship - ([f46b9fa](https://github.com/skyisuniverse/simulation-tool/commit/f46b9fa57eb34d2c0bfbec14710fd46a4a3ce15d))
+
+### ⚙️  Chore
+
+- **(release)**: V0.23.0 - ([619a822](https://github.com/skyisuniverse/simulation-tool/commit/619a822fccd4b21d775323e671b20cf0b38513cd))
+
 ## [0.23.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.22.1..v0.23.0) - 2026-12-29
 
 ### 🚀 Features
