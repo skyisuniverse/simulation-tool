@@ -39,3 +39,7 @@ See how a 4-roll setup handles clamping, rolling passes, and cone mode in practi
 [HARSLE Four-Roll Plate Rolling Machine | Complete Operation Guide](https://www.youtube.com/watch?v=1tq1zMisZzo)
 
 If you share your **target sheet/plate thickness**, **material alloy**, **maximum width**, and **required radius or cone geometry**, I can narrow down the roll configuration and rough machine class you actually need.
+
+---
+
+[imcar: Vertical plate bending machines](https://imcar.it/en/vertical-plate-bending-machines/)
