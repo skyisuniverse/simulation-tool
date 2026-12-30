@@ -6,6 +6,10 @@
 
   ![](../CAD-models/test-text-to-cad-starship/tmp/final_leeward.png)
 
+- [Starship Heatshield - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/heatshield/starship-heatshield.md)
+
+  ![](../CAD-models/starship-heatshield/tmp/heatshield_hero.png)
+
 - [Starship Software System](../ideas/production/production-methodology/integrated-products/rockets/starship/components/software-system/starship-software-system.md)
 
   ![](../CAD-models/starship-software-system/starship-software-system.png)
