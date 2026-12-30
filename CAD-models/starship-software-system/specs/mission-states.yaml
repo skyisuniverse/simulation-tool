@@ -1,0 +1,381 @@
+# Starship Flight Software (StarFSW) — Formal Mission State Machines & Gate Criteria
+# Compiled by Mission DSL into immutable C++20 state transition tables (zero runtime parsing)
+schema_version: "1.0"
+
+global_invariants:
+  state_voting: "2-of-3 TMR synchronous transition on 10 Hz slow-loop tick (or 200 Hz urgent abort tick)"
+  afss_override_boundary: "AFSS operates independently; FSW never commands or inhibits AFSS"
+  default_recovery_target: "SAFE_OFFSHORE_DIVERT (tower catch requires active 4-domain quorum)"
+
+# ============================================================================
+# 1. COUPLED STACK & SUPER HEAVY BOOSTER (STAGE 1)
+# ============================================================================
+super_heavy_booster_fsm:
+  initial_state: "PAD_IDLE"
+  states:
+    PAD_IDLE:
+      control_regime: "CONTROL_REGIME_PAD_SAFE"
+      transitions:
+        - target: "PROPELLANT_LOAD"
+          guard: "mcc_tpi_load_cmd AND stage0_olm_ready AND afss_ch_ab_healthy"
+
+    PROPELLANT_LOAD:
+      control_regime: "CONTROL_REGIME_PAD_SAFE"
+      transitions:
+        - target: "TERMINAL_COUNT"
+          guard: "booster_tanks_100pct AND ship_tanks_100pct AND iload_wind_verified AND t_minus_s <= 600"
+        - target: "PAD_ABORT_SAFING"
+          guard: "mcc_pad_hold OR tank_overpressure_redline OR olm_fault"
+
+    TERMINAL_COUNT:
+      control_regime: "CONTROL_REGIME_PAD_SAFE"
+      entry_actions:
+        - "handover_autosequence_to_booster_fsw_at_T_minus_10s"
+        - "command_stage0_deluge_ramp_at_T_minus_10s"
+        - "start_33_raptor_chill_bleed"
+      transitions:
+        - target: "IGNITION_SEQUENCE"
+          guard: "t_minus_s <= 3.0 AND deluge_pressure_nominal AND ship_passenger_ready AND all_3_fc_strings_ok"
+        - target: "PAD_ABORT_SAFING"
+          guard: "any_auto_hold_condition OR mcc_pad_hold"
+
+    IGNITION_SEQUENCE:
+      control_regime: "CONTROL_REGIME_COUPLED_ASCENT"
+      entry_actions:
+        - "execute_staggered_4_wave_ignition(center_3, mid_10, outer_odd_10, outer_even_10)"
+      max_duration_s: 3.5
+      transitions:
+        - target: "LIFTOFF_ASCENT"
+          guard: "healthy_engines_count >= 31 AND healthy_inner_tvc >= 11 AND net_torque_margin_pct >= 60 AND hdc_released_confirmed"
+        - target: "PAD_ABORT_SAFING"
+          guard: "t_minus_s <= 0.0 AND (healthy_engines_count < 31 OR engine_catastrophic_redline OR olm_clamp_fault)"
+
+    LIFTOFF_ASCENT:
+      control_regime: "CONTROL_REGIME_COUPLED_ASCENT"
+      entry_actions:
+        - "activate_q_alpha_load_relief_gravity_turn"
+        - "enable_dynamic_engine_out_tvc_reallocation"
+      transitions:
+        - target: "HOT_STAGE_PREP"
+          guard: "booster_propellant_mass_kg <= rtls_reserve_floor_kg OR mission_stage_energy_met"
+
+    HOT_STAGE_PREP:
+      control_regime: "CONTROL_REGIME_HOT_STAGING"
+      entry_actions:
+        - "shutdown_outer_20_and_mid_10_engines"
+        - "throttle_center_3_to_50pct_ullage_hold"
+        - "assert_booster_hotstage_ready_digital_and_discrete"
+      max_duration_s: 4.5
+      transitions:
+        - target: "HOT_STAGE_SEP"
+          guard: "ship_ignition_commit_digital_and_discrete AND ship_healthy_engines >= 5"
+        - target: "COUPLED_ABORT"
+          guard: "state_elapsed_s > 4.0 OR ship_hotstage_abort_flag"
+
+    HOT_STAGE_SEP:
+      control_regime: "CONTROL_REGIME_HOT_STAGING"
+      entry_actions:
+        - "command_dual_authorized_clamp_release"
+        - "arm_150ms_backup_pyro_clamp_release"
+        - "engage_high_disturbance_tvc_plume_rejection"
+      max_duration_s: 2.0
+      transitions:
+        - target: "BOOSTBACK_FLIP"
+          guard: "umbilical_breakaway_confirmed AND clamp_released_confirmed"
+
+    BOOSTBACK_FLIP:
+      control_regime: "CONTROL_REGIME_BOOSTER_BOOSTBACK"
+      entry_actions:
+        - "command_preselected_single_direction_flip_away_from_ship_plume"
+        - "lock_guidance_target_to_SAFE_OFFSHORE_DIVERT"
+      transitions:
+        - target: "BOOSTBACK_BURN"
+          guard: "retrograde_pitch_error_deg <= 25.0 AND mid_10_engines_chilled"
+
+    BOOSTBACK_BURN:
+      control_regime: "CONTROL_REGIME_BOOSTER_BOOSTBACK"
+      entry_actions:
+        - "ignite_mid_10_engines_total_13"
+        - "steer_impact_point_to_SAFE_OFFSHORE_DIVERT"
+      transitions:
+        - target: "EXO_COAST"
+          guard: "divert_energy_target_met OR propellant_mass_kg <= landing_reserve_floor_kg"
+
+    EXO_COAST:
+      control_regime: "CONTROL_REGIME_BOOSTER_AERO_DESCENT"
+      entry_actions:
+        - "shutdown_all_13_engines"
+        - "hold_entry_attitude_via_ullage_rcs"
+      transitions:
+        - target: "AERO_DESCENT"
+          guard: "dynamic_pressure_pa >= 50.0"
+
+    AERO_DESCENT:
+      control_regime: "CONTROL_REGIME_BOOSTER_AERO_DESCENT"
+      entry_actions:
+        - "enable_grid_fin_allocator_and_transonic_gain_schedule"
+        - "enable_online_wind_shear_estimator"
+      transitions:
+        - target: "CATCH_COMMIT_EVAL"
+          guard: "altitude_agl_m <= 18000.0"
+
+    CATCH_COMMIT_EVAL:
+      control_regime: "CONTROL_REGIME_BOOSTER_AERO_DESCENT"
+      entry_actions:
+        - "evaluate_4_domain_catch_quorum_at_10hz"
+        - "prechill_13_inner_landing_engines"
+      commit_deadline_t_go_s: 18.0
+      hysteresis_no_rearm_t_go_s: 25.0
+      transitions:
+        - target: "LANDING_BURN_CATCH"
+          guard: "t_go_to_burn_s <= 0.0 AND catch_quorum_latched_GO_for_2s"
+        - target: "LANDING_BURN_DIVERT"
+          guard: "t_go_to_burn_s <= 0.0 AND NOT catch_quorum_latched_GO_for_2s"
+
+    LANDING_BURN_CATCH:
+      control_regime: "CONTROL_REGIME_TERMINAL_CATCH"
+      entry_actions:
+        - "shift_scp_target_to_MECHAZILLA_CATCH_CORRIDOR"
+        - "ignite_13_inner_engines_then_step_to_center_3"
+        - "fuse_100hz_tower_optical_rf_relative_pose"
+      transitions:
+        - target: "TOWER_CAPTURE"
+          guard: "rel_alt_to_rails_m <= 2.0 AND lateral_err_m <= 0.15 AND abs(rel_roll_deg) <= 0.5 AND tower_arms_closing"
+        - target: "LANDING_BURN_DIVERT"
+          guard: "t_go_to_catch_s > 10.0 AND critical_catch_fault"
+        - target: "PAD_CLEAR_ESCAPE"
+          guard: "t_go_to_catch_s <= 10.0 AND unrecoverable_propulsion_or_tower_fault"
+
+    TOWER_CAPTURE:
+      control_regime: "CONTROL_REGIME_TERMINAL_CATCH"
+      entry_actions:
+        - "damp_vertical_velocity_to_minus_0_3_mps"
+        - "inhibit_soft_engine_redlines"
+      transitions:
+        - target: "POST_CATCH_SAFING"
+          guard: "tower_contact_load_verified OR (pin_proximity_sense AND vertical_decel_contact_spike)"
+
+    POST_CATCH_SAFING:
+      control_regime: "CONTROL_REGIME_POST_FLIGHT_SAFE"
+      entry_actions:
+        - "command_immediate_3_center_engine_cutoff"
+        - "inert_purge_engine_manifolds"
+        - "schedule_controlled_tank_boiloff_venting"
+        - "disarm_hv_tvc_and_grid_fin_inverters"
+        - "handover_thermal_and_power_to_stage0"
+
+    LANDING_BURN_DIVERT:
+      control_regime: "CONTROL_REGIME_TERMINAL_DIVERT_WATER"
+      entry_actions:
+        - "lock_scp_target_to_SAFE_OFFSHORE_DIVERT"
+        - "execute_13_to_3_engine_soft_water_hover"
+      transitions:
+        - target: "POST_FLIGHT_SAFE"
+          guard: "altitude_msl_m <= 1.0 AND vertical_speed_abs_mps <= 2.0"
+
+    PAD_CLEAR_ESCAPE:
+      control_regime: "CONTROL_REGIME_TERMINAL_DIVERT_WATER"
+      entry_actions:
+        - "command_precomputed_unobstructed_azimuth_escape_away_from_olm_and_tank_farm"
+
+    COUPLED_ABORT:
+      control_regime: "CONTROL_REGIME_TERMINAL_DIVERT_WATER"
+      entry_actions:
+        - "evaluate_delayed_retry_or_safe_ocean_disposal_within_range_corridor"
+
+    PAD_ABORT_SAFING:
+      control_regime: "CONTROL_REGIME_PAD_SAFE"
+      entry_actions:
+        - "sequenced_outer_to_center_shutdown_800ms"
+        - "inhibit_hdc_release_and_hold_deluge"
+        - "vent_tanks_to_safe_pad_pressure"
+
+    POST_FLIGHT_SAFE:
+      control_regime: "CONTROL_REGIME_POST_FLIGHT_SAFE"
+      entry_actions:
+        - "cutoff_all_engines_and_safe_tanks_batteries"
+
+# ============================================================================
+# 2. STARSHIP UPPER STAGE (SHIP / STAGE 2)
+# ============================================================================
+starship_upper_stage_fsm:
+  initial_state: "STACK_PASSENGER"
+  states:
+    STACK_PASSENGER:
+      control_regime: "CONTROL_REGIME_COUPLED_ASCENT"
+      entry_actions:
+        - "verify_inertial_nav_agreement_with_booster_over_umbilical"
+        - "keep_lox_and_lch4_header_tanks_isolated_100pct_full"
+      transitions:
+        - target: "SHIP_HOT_STAGE_IGNITE"
+          guard: "booster_hotstage_ready_digital_and_discrete"
+
+    SHIP_HOT_STAGE_IGNITE:
+      control_regime: "CONTROL_REGIME_HOT_STAGING"
+      entry_actions:
+        - "ignite_sl1_to_sl3_then_rvac1_to_rvac3"
+        - "assert_ship_ignition_commit_when_healthy_gte_5"
+      max_duration_s: 2.0
+      transitions:
+        - target: "ORBITAL_ASCENT"
+          guard: "umbilical_breakaway_confirmed AND healthy_ship_engines >= 4"
+        - target: "COUPLED_ABORT"
+          guard: "state_elapsed_s > 1.5 AND healthy_ship_engines < 5"
+
+    ORBITAL_ASCENT:
+      control_regime: "CONTROL_REGIME_SHIP_ORBITAL_ASCENT"
+      entry_actions:
+        - "engage_closed_loop_peg_orbital_guidance"
+        - "dynamically_trim_engine_out_via_sl_tvc"
+      transitions:
+        - target: "ORBITAL_COAST"
+          guard: "seco_target_orbit_achieved"
+        - target: "ABORT_TO_ORBIT"
+          guard: "engine_out_prevents_nominal_orbit AND safe_parking_orbit_reachable"
+        - target: "CONTROLLED_OCEAN_ABORT"
+          guard: "multi_engine_loss AND parking_orbit_unreachable"
+
+    ORBITAL_COAST:
+      control_regime: "CONTROL_REGIME_SHIP_ORBITAL_OPS"
+      transitions:
+        - target: "PAYLOAD_OR_CRYO_OPS"
+          guard: "mission_ops_trigger AND vehicle_health_nominal"
+        - target: "DEORBIT_BURN"
+          guard: "mcc_tpi_deorbit_commit AND ullage_settling_liquid_confirmed"
+
+    PAYLOAD_OR_CRYO_OPS:
+      control_regime: "CONTROL_REGIME_SHIP_ORBITAL_OPS"
+      entry_actions:
+        - "execute_payload_deploy_or_rpo_docking_and_micro_g_cryo_transfer"
+      transitions:
+        - target: "ORBITAL_COAST"
+          guard: "ops_complete_and_undocked"
+
+    DEORBIT_BURN:
+      control_regime: "CONTROL_REGIME_SHIP_ORBITAL_OPS"
+      entry_actions:
+        - "fire_1_to_3_sl_raptors_to_entry_interface_target"
+      transitions:
+        - target: "ENTRY_PREP"
+          guard: "deorbit_delta_v_achieved"
+
+    ENTRY_PREP:
+      control_regime: "CONTROL_REGIME_SHIP_ORBITAL_OPS"
+      entry_actions:
+        - "slew_to_60deg_aoa_heatshield_forward_attitude"
+        - "verify_4_flap_hv_battery_soc_and_header_tank_pressures"
+      transitions:
+        - target: "HYPERSONIC_REENTRY"
+          guard: "altitude_m <= 120000.0"
+
+    HYPERSONIC_REENTRY:
+      control_regime: "CONTROL_REGIME_SHIP_HYPERSONIC_ENTRY"
+      entry_actions:
+        - "enable_npc_eg_bank_corridor_guidance"
+        - "enable_drag_aided_inertial_nav_for_plasma_blackout"
+        - "enable_flap_hinge_thermal_fdir_reweighting"
+      transitions:
+        - target: "SUBSONIC_BELLY_FLOP"
+          guard: "mach_number <= 0.80"
+
+    SUBSONIC_BELLY_FLOP:
+      control_regime: "CONTROL_REGIME_SHIP_BELLY_FLOP"
+      entry_actions:
+        - "enable_4_flap_skydiver_differential_allocation"
+        - "aim_taem_glide_to_SAFE_OFFSHORE_DIVERT"
+      transitions:
+        - target: "HEADER_SWITCH_AND_GATE"
+          guard: "altitude_agl_m <= 3000.0"
+
+    HEADER_SWITCH_AND_GATE:
+      control_regime: "CONTROL_REGIME_SHIP_BELLY_FLOP"
+      entry_actions:
+        - "switch_feed_valves_main_to_header_tanks"
+        - "verify_header_npsh_and_prechill_sl1_to_sl3"
+        - "evaluate_4_domain_catch_quorum"
+      transitions:
+        - target: "FLIP_AND_BURN_CATCH"
+          guard: "altitude_agl_m <= flip_trigger_alt_m AND catch_quorum_latched_GO_for_2s"
+        - target: "FLIP_AND_BURN_DIVERT"
+          guard: "altitude_agl_m <= flip_trigger_alt_m AND NOT catch_quorum_latched_GO_for_2s"
+
+    FLIP_AND_BURN_CATCH:
+      control_regime: "CONTROL_REGIME_SHIP_FLIP_AND_BURN"
+      entry_actions:
+        - "ignite_all_3_sl_raptors_for_flip_redundancy"
+        - "command_aero_flip_assist_fwd_flaps_out_aft_flaps_in"
+        - "stow_all_4_flaps_flush_below_15deg_pitch"
+        - "transition_3_to_2_to_1_sl_and_fuse_100hz_tower_pose"
+      transitions:
+        - target: "SHIP_TOWER_CAPTURE"
+          guard: "rel_alt_to_rails_m <= 2.0 AND lateral_err_m <= 0.15 AND abs(rel_roll_deg) <= 0.5 AND tower_arms_closing"
+        - target: "FLIP_AND_BURN_DIVERT"
+          guard: "t_go_to_catch_s > 10.0 AND critical_catch_fault"
+
+    SHIP_TOWER_CAPTURE:
+      control_regime: "CONTROL_REGIME_TERMINAL_CATCH"
+      entry_actions:
+        - "soft_contact_descent_0_3_mps"
+      transitions:
+        - target: "SHIP_SAFING"
+          guard: "tower_contact_load_verified"
+
+    FLIP_AND_BURN_DIVERT:
+      control_regime: "CONTROL_REGIME_TERMINAL_DIVERT_WATER"
+      entry_actions:
+        - "execute_flip_and_soft_touchdown_at_SAFE_OFFSHORE_OR_LANDING_PAD"
+      transitions:
+        - target: "SHIP_SAFING"
+          guard: "touchdown_contact_verified"
+
+    ABORT_TO_ORBIT:
+      control_regime: "CONTROL_REGIME_SHIP_ORBITAL_OPS"
+      entry_actions:
+        - "stabilize_safe_parking_orbit_and_await_mcc_deorbit_plan"
+
+    CONTROLLED_OCEAN_ABORT:
+      control_regime: "CONTROL_REGIME_TERMINAL_DIVERT_WATER"
+      entry_actions:
+        - "steer_to_unpopulated_ocean_disposal_corridor"
+
+    COUPLED_ABORT:
+      control_regime: "CONTROL_REGIME_TERMINAL_DIVERT_WATER"
+      entry_actions:
+        - "shutdown_all_6_raptors_and_coordinate_with_booster_abort"
+
+    SHIP_SAFING:
+      control_regime: "CONTROL_REGIME_POST_FLIGHT_SAFE"
+      entry_actions:
+        - "cutoff_all_sl_raptors"
+        - "vent_header_and_main_tanks_safely"
+        - "isolate_hv_flap_battery_packs"
+        - "confirm_afss_safe_telemetry"
+
+# ============================================================================
+# 3. MANDATORY 4-DOMAIN CATCH COMMIT QUORUM SPECIFICATION (BOOSTER & SHIP)
+# ============================================================================
+catch_commit_quorum:
+  required_continuous_go_s: 2.0
+  final_commit_deadline_t_go_s: 18.0
+  no_rearm_hysteresis_t_go_s: 25.0
+  domains:
+    vehicle_compute_and_nav:
+      min_healthy_fc_strings: 2
+      max_eskf_3sigma_pos_m: 1.5
+      rtk_gnss_lock_required: true
+      max_imu_parity_residual_mps2: 0.25
+    vehicle_propulsion_and_propellant:
+      booster_min_healthy_inner_engines: 12
+      booster_min_healthy_center_engines: 3
+      ship_min_healthy_sl_engines: 3
+      min_propellant_reserve_margin_pct: 115.0
+      ship_max_flap_thermal_derate_count: 0
+    stage0_mechazilla_tower:
+      chopstick_arms_state: "CHOPSTICK_STATE_CATCH_READY_OPEN"
+      optical_radar_lock_sigma_m: 0.10
+      max_tower_sustained_wind_mps: 15.0
+      max_tower_wind_gust_mps: 20.0
+      catch_rf_link_age_ms_max: 50
+    mcc_human_arming:
+      signed_tpi_catch_armed_valid: true
+      arming_lease_expiry_s: 5.0

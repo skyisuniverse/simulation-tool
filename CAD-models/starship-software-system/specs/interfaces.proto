@@ -1,0 +1,292 @@
+syntax = "proto3";
+
+package starship.fsw.v1;
+
+// ============================================================================
+// Starship Flight Software (StarFSW) — Deterministic Wire Interface Contracts
+//
+// Runtime Note:
+//   In hard real-time Class A/B TSN Ethernet slots, these schemas compile via
+//   code-gen into fixed-size, statically bounded C++20 POD wire structs (zero
+//   dynamic allocation, fixed repeated array upper bounds) while remaining
+//   wire-compatible with Protobuf tooling for SIL, HITL, and MCC telemetry.
+// ============================================================================
+
+enum VehicleId {
+  VEHICLE_ID_UNSPECIFIED = 0;
+  VEHICLE_ID_SUPER_HEAVY_BOOSTER = 1;
+  VEHICLE_ID_STARSHIP_UPPER_STAGE = 2;
+  VEHICLE_ID_STAGE0_OLM = 3;
+  VEHICLE_ID_STAGE0_MECHAZILLA = 4;
+}
+
+enum FlightComputerString {
+  FC_STRING_UNSPECIFIED = 0;
+  FC_STRING_A = 1;
+  FC_STRING_B = 2;
+  FC_STRING_C = 3;
+}
+
+enum ControlRegime {
+  CONTROL_REGIME_UNSPECIFIED = 0;
+  CONTROL_REGIME_PAD_SAFE = 1;
+  CONTROL_REGIME_COUPLED_ASCENT = 2;
+  CONTROL_REGIME_HOT_STAGING = 3;
+  CONTROL_REGIME_BOOSTER_BOOSTBACK = 4;
+  CONTROL_REGIME_BOOSTER_AERO_DESCENT = 5;
+  CONTROL_REGIME_SHIP_ORBITAL_ASCENT = 6;
+  CONTROL_REGIME_SHIP_ORBITAL_OPS = 7;
+  CONTROL_REGIME_SHIP_HYPERSONIC_ENTRY = 8;
+  CONTROL_REGIME_SHIP_BELLY_FLOP = 9;
+  CONTROL_REGIME_SHIP_FLIP_AND_BURN = 10;
+  CONTROL_REGIME_TERMINAL_CATCH = 11;
+  CONTROL_REGIME_TERMINAL_DIVERT_WATER = 12;
+  CONTROL_REGIME_POST_FLIGHT_SAFE = 13;
+}
+
+// Common deterministic header carried on all Class A/B/C TSN wire frames
+message FrameHeader {
+  VehicleId source_vehicle = 1;
+  FlightComputerString fc_string = 2;
+  uint64 tai_timestamp_ns = 3;       // PTPv2 synchronized TAI epoch
+  uint64 frame_seq = 4;              // Monotonic 200 Hz frame counter
+  uint32 quorum_health_bitmap = 5;   // Bit 0: FC-A, Bit 1: FC-B, Bit 2: FC-C
+  uint32 payload_crc32c = 6;         // Hardware-accelerated Castagnoli CRC
+  fixed64 truncated_hmac_tag = 7;    // Per-string session integrity tag
+}
+
+message Vec3d {
+  double x = 1;
+  double y = 2;
+  double z = 3;
+}
+
+message Quaterniond {
+  double w = 1;
+  double x = 2;
+  double y = 3;
+  double z = 4;
+}
+
+// ----------------------------------------------------------------------------
+// 1. Navigation & GNC State Estimate (200 Hz Strapdown / 50 Hz ESKF Update)
+// ----------------------------------------------------------------------------
+message NavigationStateEstimate {
+  FrameHeader header = 1;
+  ControlRegime active_regime = 2;
+  Vec3d position_ecef_m = 3;
+  Vec3d velocity_ecef_mps = 4;
+  Quaterniond attitude_body_to_ecef = 5;
+  Vec3d body_rates_radps = 6;
+  Vec3d specific_force_body_mps2 = 7;
+
+  // Estimated environmental & inertial uncertainties
+  double wind_north_mps = 8;
+  double wind_east_mps = 9;
+  double estimated_mass_kg = 10;
+  double pos_sigma_3d_m = 11;
+  double vel_sigma_3d_mps = 12;
+  double att_sigma_3d_rad = 13;
+
+  // Active aiding flags
+  uint32 healthy_imu_mask = 14;       // Bits 0..2
+  uint32 healthy_gnss_mask = 15;      // Bits 0..2
+  bool plasma_blackout_active = 16;
+  bool tower_relative_lock_active = 17;
+}
+
+// ----------------------------------------------------------------------------
+// 2. Raptor 3 Engine Control Unit (ECU) Command & Telemetry
+//    (33 instances on Super Heavy Booster, 6 instances on Upper Stage Ship)
+// ----------------------------------------------------------------------------
+enum EngineModeCommand {
+  ENGINE_MODE_UNSPECIFIED = 0;
+  ENGINE_MODE_SAFE_IDLE = 1;
+  ENGINE_MODE_CHILL_BLEED = 2;
+  ENGINE_MODE_SPIN_START_IGNITE = 3;
+  ENGINE_MODE_MAIN_STAGE = 4;
+  ENGINE_MODE_SAFE_SHUTDOWN = 5;
+  ENGINE_MODE_FAST_SHUTDOWN = 6;
+  ENGINE_MODE_POST_BURN_PURGE = 7;
+}
+
+enum EngineHealthState {
+  ENGINE_HEALTH_UNSPECIFIED = 0;
+  ENGINE_HEALTH_OFFLINE = 1;
+  ENGINE_HEALTH_CHILLING = 2;
+  ENGINE_HEALTH_STARTING = 3;
+  ENGINE_HEALTH_NOMINAL = 4;
+  ENGINE_HEALTH_DERATED_MARGIN = 5;
+  ENGINE_HEALTH_FAULT_SHUTDOWN = 6;
+}
+
+message RaptorEngineCommand {
+  FrameHeader header = 1;
+  uint32 engine_id = 2;               // Booster: 1..33, Ship: 1..6 (1-3 SL, 4-6 RVac)
+  EngineModeCommand mode_cmd = 3;
+  float throttle_pct = 4;             // 0.0 to 105.0 (%)
+  float mixture_ratio_of_target = 5;  // Nominal ~3.6
+  bool inhibit_soft_redlines = 6;     // True only during final critical landing seconds
+  bool tvc_enabled = 7;
+  float tvc_pitch_rad = 8;            // +/- 0.26 rad (+/- 15 deg) for gimbaled engines
+  float tvc_yaw_rad = 9;
+}
+
+message RaptorEngineTelemetry {
+  FrameHeader header = 1;
+  uint32 engine_id = 2;
+  EngineHealthState health_state = 3;
+  float chamber_pressure_bar = 4;
+  float lox_pump_rpm = 5;
+  float ch4_pump_rpm = 6;
+  float fuel_preburner_temp_k = 7;
+  float ox_preburner_temp_k = 8;
+  float lox_inlet_temp_k = 9;
+  float ch4_inlet_temp_k = 10;
+  float measured_tvc_pitch_rad = 11;
+  float measured_tvc_yaw_rad = 12;
+  float max_available_throttle_pct = 13; // Fed dynamically into QP Control Allocator
+  uint32 active_redline_flags = 14;
+}
+
+// ----------------------------------------------------------------------------
+// 3. Aerodynamic Surfaces (Booster Grid Fins / Ship 4 Flaps) & RCS Commands
+// ----------------------------------------------------------------------------
+message AeroSurfaceCommand {
+  uint32 surface_id = 1;              // Booster: GF1..4; Ship: FL_FWD_L/R, FL_AFT_L/R
+  float target_angle_rad = 2;
+  float max_slew_rate_radps = 3;
+  float max_torque_limit_nm = 4;
+  bool thermal_derate_active = 5;
+}
+
+message ActuatorCommandBundle {
+  FrameHeader header = 1;
+  repeated AeroSurfaceCommand aero_surfaces = 2; // Bounded max: 4
+  uint32 rcs_thruster_pulse_bitmap = 3;          // Bitmask of commanded RCS pods
+  repeated float rcs_pulse_duration_ms = 4;      // Bounded max: 16
+}
+
+// ----------------------------------------------------------------------------
+// 4. Interstage Hot-Staging Handshake Protocol (Booster <-> Ship Umbilical)
+// ----------------------------------------------------------------------------
+enum HotStagePhase {
+  HOT_STAGE_PHASE_IDLE = 0;
+  HOT_STAGE_PHASE_COUNTDOWN_CHILL = 1;
+  HOT_STAGE_PHASE_BOOSTER_MECO_OUTER = 2;
+  HOT_STAGE_PHASE_BOOSTER_READY = 3;
+  HOT_STAGE_PHASE_SHIP_IGNITING = 4;
+  HOT_STAGE_PHASE_SHIP_COMMIT = 5;
+  HOT_STAGE_PHASE_CLAMP_RELEASE = 6;
+  HOT_STAGE_PHASE_SEPARATED = 7;
+  HOT_STAGE_PHASE_ABORT = 8;
+}
+
+message HotStageHandshakeFrame {
+  FrameHeader header = 1;
+  HotStagePhase phase = 2;
+  float t_go_to_sep_s = 3;
+  float axial_accel_mps2 = 4;
+  uint32 ship_healthy_engines_mask = 5;   // Bits 0..5 for Ship Raptors
+  bool discrete_booster_ready_sense = 6;  // Cross-check against hardwired discrete
+  bool discrete_ship_commit_sense = 7;    // Cross-check against hardwired discrete
+  bool clamp_release_authorized = 8;
+  bool umbilical_mated_sense = 9;
+}
+
+// ----------------------------------------------------------------------------
+// 5. Stage 0 Mechazilla Catch Guidance & Commit Protocol (100 Hz Catch RF)
+// ----------------------------------------------------------------------------
+enum CatchGateDecision {
+  CATCH_GATE_UNSPECIFIED = 0;
+  CATCH_GATE_DISARMED_DIVERT = 1;
+  CATCH_GATE_EVALUATING = 2;
+  CATCH_GATE_COMMIT_CATCH = 3;
+  CATCH_GATE_LOCKED_DIVERT = 4;
+}
+
+enum ChopstickArmState {
+  CHOPSTICK_STATE_UNSPECIFIED = 0;
+  CHOPSTICK_STATE_STOWED = 1;
+  CHOPSTICK_STATE_CATCH_READY_OPEN = 2;
+  CHOPSTICK_STATE_CLOSING_CAPTURE = 3;
+  CHOPSTICK_STATE_CONTACT_CAPTURED = 4;
+  CHOPSTICK_STATE_FAULT_INHIBITED = 5;
+}
+
+message CatchGuidanceFrame {
+  FrameHeader header = 1;
+  VehicleId target_vehicle = 2;           // Booster or Ship being caught
+  uint64 observation_tai_ns = 3;          // Exact optical/radar capture epoch
+  Vec3d rel_pos_tower_frame_m = 4;        // Pin center relative to catch rail target
+  Vec3d rel_vel_tower_frame_mps = 5;
+  float rel_roll_error_rad = 6;           // Must be within +/- 0.0087 rad (+/- 0.5 deg)
+  float tracker_sigma_m = 7;
+  float tower_wind_speed_mps = 8;
+  float tower_wind_gust_mps = 9;
+
+  ChopstickArmState arm_state = 10;
+  float arm_separation_m = 11;
+  float left_rail_load_kn = 12;
+  float right_rail_load_kn = 13;
+  bool contact_load_verified = 14;        // Triggers immediate Raptor cutoff
+  bool tower_autonomous_go = 15;
+}
+
+message CatchCommitQuorumStatus {
+  FrameHeader header = 1;
+  CatchGateDecision decision = 2;
+  bool gate_vehicle_compute_nav_go = 3;
+  bool gate_vehicle_propulsion_reserve_go = 4;
+  bool gate_stage0_tower_go = 5;
+  bool gate_mcc_fdo_armed = 6;
+  float continuous_all_go_duration_s = 7; // Must reach >= 2.0 s before T-18 s
+  float t_go_to_commit_deadline_s = 8;
+}
+
+// ----------------------------------------------------------------------------
+// 6. Air-Gapped AFSS One-Way Read-Only Health Tap (No Commands Accepted)
+// ----------------------------------------------------------------------------
+enum AfssMode {
+  AFSS_MODE_UNSPECIFIED = 0;
+  AFSS_MODE_SAFE_DISARMED = 1;
+  AFSS_MODE_ARMED_MONITORING = 2;
+  AFSS_MODE_RULE_WARNING = 3;
+  AFSS_MODE_TERMINATE_FIRED = 4;
+}
+
+message AfssReadOnlyHealthTap {
+  uint64 afss_tai_ns = 1;
+  uint32 afss_channel_id = 2;             // 1 = AFSS-A, 2 = AFSS-B
+  AfssMode mode = 3;
+  bool independent_gps_locked = 4;
+  bool independent_imu_healthy = 5;
+  float battery_voltage_v = 6;
+  float iip_corridor_margin_m = 7;        // Distance from IIP to range safety boundary
+}
+
+// ----------------------------------------------------------------------------
+// 7. Cryptographically Authenticated Ground Command Envelope (TPI Capable)
+// ----------------------------------------------------------------------------
+enum GroundCommandType {
+  GROUND_CMD_UNSPECIFIED = 0;
+  GROUND_CMD_ARM_CATCH = 1;               // Requires Two-Person Integrity (TPI)
+  GROUND_CMD_DISARM_CATCH_DIVERT = 2;     // Single-operator safe override allowed
+  GROUND_CMD_DEORBIT_COMMIT = 3;          // Requires TPI
+  GROUND_CMD_UPLOAD_ILOAD_HASH = 4;       // Requires TPI
+  GROUND_CMD_PAD_HOLD_ABORT = 5;          // Single-operator safe abort allowed
+  GROUND_CMD_POST_FLIGHT_SAFE = 6;
+}
+
+message SignedGroundCommand {
+  VehicleId target_vehicle = 1;
+  uint64 vehicle_unique_serial = 2;
+  uint64 monotonic_cmd_seq = 3;           // Persisted in FRAM to block replay
+  uint64 valid_until_tai_ns = 4;
+  GroundCommandType cmd_type = 5;
+  bytes encrypted_payload_aes256gcm = 6;  // Encrypted command parameters
+  bytes aes_gcm_nonce_12b = 7;
+  bytes aes_gcm_auth_tag_16b = 8;
+  bytes operator_a_ed25519_sig = 9;       // Flight Director HSM signature
+  bytes operator_b_ed25519_sig = 10;      // Second TPI authority signature (when required)
+}

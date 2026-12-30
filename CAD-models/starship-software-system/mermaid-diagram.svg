@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1465.3656166666665 1649.6" width="1465.3656166666665" height="1649.6" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="Ground" data-label="Stage 0 &amp; Mission Operations">
+  <rect x="543.2758333333334" y="250.9" width="559.6009999999999" height="403.29999999999995" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="543.2758333333334" y="250.9" width="559.6009999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="555.2758333333334" y="264.9" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Stage 0 &amp; Mission Operations</text>
+</g>
+<g class="subgraph" data-id="SpaceNet" data-label="Space &amp; RF Relay">
+  <rect x="373.6557583333334" y="94" width="854.8149999999998" height="96.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="373.6557583333334" y="94" width="854.8149999999998" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="385.6557583333334" y="108" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Space &amp; RF Relay</text>
+</g>
+<g class="subgraph" data-id="Stack" data-label="Integrated Starship Launch Vehicle">
+  <rect x="337.56171666666677" y="782.4999999999999" width="1087.8038999999997" height="765.1" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="337.56171666666677" y="782.4999999999999" width="1087.8038999999997" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="349.56171666666677" y="796.4999999999999" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Integrated Starship Launch Vehicle</text>
+<g class="subgraph" data-id="Ship" data-label="Starship Upper Stage (Stage 2)">
+  <rect x="800.1972166666667" y="856.4999999999999" width="609.1683999999999" height="181.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="800.1972166666667" y="856.4999999999999" width="609.1683999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="812.1972166666667" y="870.4999999999999" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Starship Upper Stage (Stage 2)</text>
+</g>
+<g class="subgraph" data-id="Booster" data-label="Super Heavy Booster (Stage 1)">
+  <rect x="353.56171666666677" y="1319.7999999999997" width="573.4372499999998" height="205.8" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="353.56171666666677" y="1319.7999999999997" width="573.4372499999998" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="365.56171666666677" y="1333.7999999999997" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Super Heavy Booster (Stage 1)</text>
+</g>
+</g>
+<polyline class="edge" data-from="OLM" data-to="BST_FC" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="Quick-Disconnect Umbilical (Pre-Launch)" points="644.1481666666666,638.1999999999999 644.1481666666666,696.1999999999999 514.3024666666666,696.1999999999999 514.3024666666666,764.4999999999999 684.3357166666666,764.4999999999999 684.3357166666668,1289.7999999999997 726.7567166666668,1289.7999999999997 726.7567166666668,1387.7999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="OLM" data-to="SHIP_FC" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="Ship QD Umbilical (Pre-Launch)" points="729.0205,638.1999999999999 729.0205,696.1999999999999 704.9084666666666,696.1999999999999 704.9084666666666,764.4999999999999 709.6492166666666,764.4999999999999 709.6492166666668,838.4999999999999 983.8823666666668,838.4999999999999 983.8823666666667,900.4999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="TOWER" data-to="BST_FC" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="100 Hz Low-Latency Catch RF + Optical" points="923.5541666666667,638.1999999999999 923.5541666666666,696.1999999999999 889.6824666666666,696.1999999999999 889.6824666666666,764.4999999999999 719.6492166666666,764.4999999999999 719.6492166666668,1277.7999999999997 777.3837166666667,1277.7999999999997 777.3837166666667,1387.7999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="TOWER" data-to="SHIP_FC" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="100 Hz Low-Latency Catch RF + Optical" points="1005.2155,638.1999999999999 1005.2154999999999,696.1999999999999 1128.3957916666664,696.1999999999999 1128.3957916666664,752.4999999999999 1041.9791166666664,752.4999999999999 1041.9791166666666,900.4999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="SHIP_FC" data-to="UMB" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="Redundant TSN Ethernet + Discrete Interlocks" points="634.7012999999998,154.9 634.7012999999998,166.9 478.63549999999987,166.9 478.63549999999987,273.79999999999995 548.1834999999999,273.79999999999995 548.1834999999999,378.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="UMB" data-to="BST_FC" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="Redundant TSN Ethernet + Discrete Interlocks" points="548.1834999999999,415 548.1834999999999,495.3 490.4489999999999,495.3 490.449,605.2999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="SHIP_FC" data-to="STARLINK" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="High-Rate TLM" points="1111.6952166666665,937.3999999999999 1111.6952166666665,949.3999999999999 1204.5449166666667,949.3999999999999 1204.5449166666665,1601.6 80.5,1601.6 80.5,40 1099.193425,40 1099.193425,138" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BST_FC" data-to="STARLINK" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="High-Rate TLM" points="815.3539666666667,1424.6999999999998 815.3539666666667,1436.6999999999998 909.9989666666667,1436.6999999999998 909.9989666666665,1589.6 172.836,1589.6 172.836,52 985.9160916666666,52 985.9160916666667,137.99999999999977" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="STARLINK" data-to="MCC" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="1042.5547583333332,174.9 1042.5547583333332,232.9 932.7275833333333,232.9 932.7275833333333,448.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SHIP_FC" data-to="SBAND" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="1065.2178166666667,937.3999999999999 1065.2178166666667,961.3999999999999 1174.8062166666666,961.3999999999999 1174.8062166666666,1577.6 222.67200000000003,1577.6 222.67200000000003,64 550.0144250000001,64 550.014425,138" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="BST_FC" data-to="SBAND" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="688.7864666666667,1424.6999999999998 688.7864666666667,1436.6999999999998 528.4189666666668,1436.6999999999998 528.4189666666668,1565.6 235.67200000000003,1565.6 235.67200000000003,76 469.83509166666676,76 469.8350916666667,137.99999999999977" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="SBAND" data-to="MCC" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="509.9247583333334,174.9 509.92475833333344,232.9 862.5895833333333,232.9 862.5895833333333,448.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="GNSS" data-to="SHIP_FC" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="770.0607583333333,174.9 770.0607583333334,220.9 1233.0277916666666,220.9 1233.0277916666666,764.4999999999999 1100.0758666666666,764.4999999999999 1100.0758666666666,900.4999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="GNSS" data-to="BST_FC" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="695.4827583333333,174.9 695.4827583333333,208.9 345.40071666666677,208.9 345.40071666666677,764.4999999999999 472.0322166666667,764.4999999999999 472.0322166666667,1277.8 473.5322166666668,1277.8 473.53221666666684,1375.7999999999997 676.1297166666668,1375.7999999999997 676.1297166666668,1387.7999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="GNSS" data-to="SHIP_AFSS" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="751.4162583333333,174.9 751.4162583333333,238.9 1289.7691166666668,238.9 1289.7691166666668,900.4999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="GNSS" data-to="BST_AFSS" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="751.4162583333333,174.9 751.4162583333333,238.9 483.5322166666667,238.9 483.5322166666667,1387.7999999999997" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="MCC" data-to="OLM" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="Encrypted Cmd / TLM" points="815.8309166666667,485 815.8309166666667,497 686.5843333333333,497 686.5843333333333,601.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="MCC" data-to="TOWER" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="Catch Arming &amp; Overrides" points="909.34825,485 909.34825,497 964.3848333333333,497 964.3848333333333,601.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="SIM" data-to="MCC" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="Signed FSW Image + Wind I-Load" points="718.2415833333333,331.8 718.2415833333333,412.1 792.4515833333332,412.1 792.4515833333332,448.1" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="SHIP_FC" data-to="SHIP_ACT" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="1018.7404166666666,937.3999999999999 1018.7404166666666,949.3999999999999 996.0017166666667,949.3999999999999 996.0017166666667,985.3999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="BST_FC" data-to="BST_ACT" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="752.0702166666667,1424.6999999999998 752.0702166666667,1436.6999999999998 719.7089666666667,1436.6999999999998 719.7089666666667,1472.6999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<g class="edge-label" data-from="OLM" data-to="BST_FC" data-label="Quick-Disconnect Umbilical (Pre-Launch)">
+  <rect x="408.80246666666676" y="703.1999999999999" width="210.10599999999997" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="513.8554666666668" y="718.3499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Quick-Disconnect Umbilical (Pre-Launch)</text>
+</g>
+<g class="edge-label" data-from="OLM" data-to="SHIP_FC" data-label="Ship QD Umbilical (Pre-Launch)">
+  <rect x="622.9084666666668" y="703.1999999999999" width="163.77400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="704.7954666666668" y="718.3499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Ship QD Umbilical (Pre-Launch)</text>
+</g>
+<g class="edge-label" data-from="TOWER" data-to="BST_FC" data-label="100 Hz Low-Latency Catch RF + Optical">
+  <rect x="790.6824666666666" y="703.1999999999999" width="197.632" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="889.4984666666667" y="718.3499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">100 Hz Low-Latency Catch RF + Optical</text>
+</g>
+<g class="edge-label" data-from="TOWER" data-to="SHIP_FC" data-label="100 Hz Low-Latency Catch RF + Optical">
+  <rect x="1029.3957916666666" y="703.1999999999999" width="197.632" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="1128.2117916666666" y="718.3499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">100 Hz Low-Latency Catch RF + Optical</text>
+</g>
+<g class="edge-label" data-from="SHIP_FC" data-to="UMB" data-label="Redundant TSN Ethernet + Discrete Interlocks">
+  <rect x="431.18349999999987" y="304.80000000000007" width="233.272" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="547.8194999999998" y="319.95000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Redundant TSN Ethernet + Discrete Interlocks</text>
+</g>
+<g class="edge-label" data-from="UMB" data-to="BST_FC" data-label="Redundant TSN Ethernet + Discrete Interlocks">
+  <rect x="431.1835" y="458" width="233.272" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="547.8195" y="473.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Redundant TSN Ethernet + Discrete Interlocks</text>
+</g>
+<g class="edge-label" data-from="SHIP_FC" data-to="STARLINK" data-label="High-Rate TLM">
+  <rect x="36.00000000000001" y="1564.3" width="88.336" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="80.168" y="1579.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">High-Rate TLM</text>
+</g>
+<g class="edge-label" data-from="BST_FC" data-to="STARLINK" data-label="High-Rate TLM">
+  <rect x="128.336" y="1540.2999999999997" width="88.336" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="172.50400000000002" y="1555.4499999999998" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">High-Rate TLM</text>
+</g>
+<g class="edge-label" data-from="MCC" data-to="OLM" data-label="Encrypted Cmd / TLM">
+  <rect x="626.5843333333333" y="528" width="119.22400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="686.1963333333333" y="543.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Encrypted Cmd / TLM</text>
+</g>
+<g class="edge-label" data-from="MCC" data-to="TOWER" data-label="Catch Arming &amp; Overrides">
+  <rect x="894.8848333333333" y="528" width="138.23200000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="964.0008333333333" y="543.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Catch Arming &amp; Overrides</text>
+</g>
+<g class="edge-label" data-from="SIM" data-to="MCC" data-label="Signed FSW Image + Wind I-Load">
+  <rect x="633.2415833333333" y="374.80000000000007" width="169.714" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="718.0985833333333" y="389.95000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Signed FSW Image + Wind I-Load</text>
+</g>
+<g class="node" data-id="MCC" data-label="Mission Control &amp; Flight Director Console" data-shape="rectangle">
+  <rect x="722.3135833333333" y="448.1" width="280.552" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="862.5895833333334" y="466.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Mission Control &amp; Flight Director Console</text>
+</g>
+<g class="node" data-id="OLM" data-label="Stage 0 OLM &amp; Tank Farm Controller" data-shape="rectangle">
+  <rect x="559.2758333333334" y="601.3" width="254.61699999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="686.5843333333333" y="619.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Stage 0 OLM &amp; Tank Farm Controller</text>
+</g>
+<g class="node" data-id="TOWER" data-label="Mechazilla Catch Tower Controller" data-shape="rectangle">
+  <rect x="841.8928333333333" y="601.3" width="244.98399999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="964.3848333333333" y="619.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Mechazilla Catch Tower Controller</text>
+</g>
+<g class="node" data-id="SIM" data-label="SIL / HITL Verification &amp; I-Load Pipeline" data-shape="rectangle">
+  <rect x="583.8935833333334" y="294.9" width="268.6959999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="718.2415833333333" y="313.34999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">SIL / HITL Verification &amp; I-Load Pipeline</text>
+</g>
+<g class="node" data-id="STARLINK" data-label="Starlink Constellation (High-Rate Telemetry &amp; Video)" data-shape="rectangle">
+  <rect x="872.6387583333333" y="138" width="339.83199999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1042.5547583333332" y="156.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Starlink Constellation (High-Rate Telemetry &amp; Video)</text>
+</g>
+<g class="node" data-id="SBAND" data-label="Ground S-Band / Range Telemetry" data-shape="rectangle">
+  <rect x="389.6557583333334" y="138" width="240.53799999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="509.92475833333333" y="156.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Ground S-Band / Range Telemetry</text>
+</g>
+<g class="node" data-id="GNSS" data-label="Multi-Constellation GNSS" data-shape="rectangle">
+  <rect x="658.1937583333333" y="138" width="186.44499999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="751.4162583333333" y="156.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Multi-Constellation GNSS</text>
+</g>
+<g class="node" data-id="UMB" data-label="Hot-Staging Ring &amp; Redundant Umbilical Bridge" data-shape="rectangle">
+  <rect x="730.6492166666667" y="1160.6" width="310.19199999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="885.7452166666667" y="1179.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Hot-Staging Ring &amp; Redundant Umbilical Bridge</text>
+</g>
+<g class="node" data-id="SHIP_FC" data-label="Ship TMR Flight Computers (3x2)" data-shape="rectangle">
+  <rect x="925.7856166666667" y="900.4999999999999" width="232.38699999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1041.9791166666666" y="918.9499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Ship TMR Flight Computers (3x2)</text>
+</g>
+<g class="node" data-id="SHIP_AFSS" data-label="Ship AFSS (Air-Gapped A/B)" data-shape="rectangle">
+  <rect x="1186.1726166666667" y="900.4999999999999" width="207.19299999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1289.7691166666668" y="918.9499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Ship AFSS (Air-Gapped A/B)</text>
+</g>
+<g class="node" data-id="SHIP_ACT" data-label="6 Raptor ECUs + 4 Flap Drives + Header/Main RIOs" data-shape="rectangle">
+  <rect x="827.1972166666667" y="985.3999999999999" width="337.6089999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="996.0017166666667" y="1003.8499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">6 Raptor ECUs + 4 Flap Drives + Header/Main RIOs</text>
+</g>
+<g class="node" data-id="BST_FC" data-label="Booster TMR Flight Computers (3x2)" data-shape="rectangle">
+  <rect x="625.5027166666666" y="1387.7999999999997" width="253.13499999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="752.0702166666666" y="1406.2499999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Booster TMR Flight Computers (3x2)</text>
+</g>
+<g class="node" data-id="BST_AFSS" data-label="Booster AFSS (Air-Gapped A/B)" data-shape="rectangle">
+  <rect x="369.56171666666677" y="1387.7999999999997" width="227.94099999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="483.5322166666667" y="1406.2499999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Booster AFSS (Air-Gapped A/B)</text>
+</g>
+<g class="node" data-id="BST_ACT" data-label="33 Raptor ECUs + 13 TVC + Grid Fin Drives + Tank RIOs" data-shape="rectangle">
+  <rect x="539.4189666666667" y="1472.6999999999998" width="360.57999999999987" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="719.7089666666667" y="1491.1499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">33 Raptor ECUs + 13 TVC + Grid Fin Drives + Tank RIOs</text>
+</g>
+</svg>

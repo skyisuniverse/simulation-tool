@@ -1,0 +1,157 @@
+# Starship Flight Software (StarFSW) — Real-Time Timing & Network Budget Specification
+# Applies to both Super Heavy Booster (Stage 1) and Starship Upper Stage (Stage 2)
+schema_version: "1.0"
+platform: "StarFSW-C++20-PREEMPT_RT-x86_64"
+
+clock_synchronization:
+  protocol: "IEEE-1588-PTPv2-HW-Timestamp"
+  primary_discipline: "Triple-GNSS-1PPS"
+  holdover_oscillator: "OCXO-10ppb"
+  max_inter_string_skew_us: 5
+  max_node_skew_us: 10
+  blackout_holdover_max_drift_us_per_15min: 15
+
+flight_computer_topology:
+  strings_per_vehicle: 3
+  lanes_per_string:
+    lane_0: "Primary Flight Control (SCHED_FIFO prio 99, isolcpus)"
+    lane_1: "Shadow Cross-Check Flight Control (SCHED_FIFO prio 99, isolcpus)"
+    lane_2: "TSN NIC DMA, PTP Sync & Inter-String Cross-Link (SCHED_FIFO prio 95)"
+    lane_3: "Telemetry Framing, Starlink Pacing & Black-Box NVMe Logging (Non-Critical)"
+  hw_watchdog_timeout_ms: 25.0
+  max_allowed_cpu_utilization_pct: 75.0
+
+cyclic_executive:
+  major_frame_period_ms: 100.0
+  major_frame_rate_hz: 10
+  minor_frame_period_ms: 5.0
+  minor_frame_rate_hz: 200
+  minor_frames_per_major: 20
+  safety_margin_slack_ms: 1.25
+  max_active_budget_per_minor_ms: 3.75
+
+  # Executed every 5.0 ms minor frame on Lane 0 & Lane 1 in strict topological DAG order
+  fast_loop_200hz:
+    total_wcet_ms: 2.35
+    tasks:
+      - name: "tsn_sensor_ingest_and_crc"
+        wcet_ms: 0.30
+        description: "Pull DMA sensor frames (3x IMU, RIOs, ECUs, Catch RF) into StarBus"
+      - name: "imu_parity_and_strapdown"
+        wcet_ms: 0.35
+        description: "Triple-IMU parity voting, lever-arm comp, 200 Hz quaternion/vel propagation"
+      - name: "attitude_rate_and_flex_filters"
+        wcet_ms: 0.55
+        description: "Gain-scheduled PID/LQR attitude loop + propellant-scheduled bending/slosh notches"
+      - name: "fast_actuator_command_synth"
+        wcet_ms: 0.50
+        description: "Interpolate guidance/allocation targets -> TVC, grid fin / 4-flap, RCS, ECU throttle"
+      - name: "dual_core_lockstep_digest_barrier"
+        wcet_ms: 0.25
+        description: "Compute CRC-32C output digest; compare Lane 0 == Lane 1; self-fence on mismatch"
+      - name: "tsn_command_dispatch"
+        wcet_ms: 0.40
+        description: "Sign frame with monotonic sequence + HMAC-trunc; transmit on Ethernet Plane 1 & 2"
+
+  # Executed every 20.0 ms (50 Hz), distributed deterministically across 4 minor frames (mod 4)
+  medium_loop_50hz:
+    max_slice_wcet_ms: 1.00
+    slices:
+      minor_mod_0:
+        name: "eskf_measurement_update"
+        wcet_ms: 0.90
+        description: "21-state ESKF covariance update + Mahalanobis chi2 gating (GNSS/Baro/Drag/Tower)"
+      minor_mod_1:
+        name: "guidance_solver_step_a"
+        wcet_ms: 1.00
+        description: "Ascent PEG / Reentry NPC-EG / SCP-GFOLD landing solver iterations 1-6"
+      minor_mod_2:
+        name: "guidance_solver_step_b_and_allocator"
+        wcet_ms: 1.00
+        description: "SCP iterations 7-12 (or ZEM/ZEV fallback) + constrained QP control allocation"
+      minor_mod_3:
+        name: "propulsion_and_cryo_manager"
+        wcet_ms: 0.75
+        description: "33/6 Raptor cluster throttle/capability matrix + Main/Header autogenous press"
+
+  # Executed every 100.0 ms (10 Hz), assigned to low-utilization minor frames (mod 20)
+  slow_loop_10hz:
+    max_slice_wcet_ms: 0.40
+    slices:
+      minor_frame_3:
+        name: "mission_state_machine_eval"
+        wcet_ms: 0.30
+        description: "Evaluate formal FSM guards, hot-staging/catch commit quorum, and abort rules"
+      minor_frame_7:
+        name: "fdir_and_reconfiguration"
+        wcet_ms: 0.35
+        description: "Engine/sensor/flap thermal FDIR updates + dynamic allocator cost-weight tuning"
+      minor_frame_11:
+        name: "power_thermal_and_afss_tap"
+        wcet_ms: 0.25
+        description: "HV battery SOC/temp limits, avionics thermal control, read-only AFSS heartbeat check"
+      minor_frame_15:
+        name: "catch_gate_and_ground_cmd_auth"
+        wcet_ms: 0.35
+        description: "Verify Ed25519/TPI signed uplinks + evaluate 4-domain Catch Commit quorum"
+
+distributed_smart_node_loops:
+  raptor_3_ecu:
+    inner_mimo_control_hz: 2000
+    inner_wcet_ms: 0.30
+    ehm_vibration_fft_hz: 10000
+    catastrophic_redline_cutoff_latency_ms: 15.0
+    voter_mode: "MVS_continuous_2of3_discrete"
+  tvc_gimbal_drive:
+    foc_servo_hz: 1000
+    wcet_ms: 0.35
+    voter_mode: "MVS_continuous"
+  grid_fin_and_flap_drive:
+    foc_servo_hz: 1000
+    wcet_ms: 0.35
+    voter_mode: "MVS_continuous"
+  propellant_rio:
+    adc_sampling_hz: 400
+    solenoid_update_hz: 200
+    voter_mode: "2of3_discrete"
+  stage0_mechazilla_tower:
+    sensor_tracker_fusion_hz: 200
+    catch_rf_sync_hz: 100
+    chopstick_servo_hz: 500
+    rf_one_way_max_latency_ms: 5.0
+
+tsn_ethernet_schedule:
+  cycle_period_ms: 5.0
+  link_speed_gbps: 1.0
+  trunk_speed_gbps: 10.0
+  planes: 2
+  gate_windows:
+    - class: "A_HARD_RT_CONTROL"
+      start_ms: 0.00
+      end_ms: 1.80
+      max_end_to_end_latency_us: 400
+      traffic: ["IMU", "FC_to_ECU_Cmd", "FC_to_Actuator_Cmd", "InterString_Digest"]
+    - class: "B_SYNC_STATUS_RIO"
+      start_ms: 1.80
+      end_ms: 3.00
+      max_end_to_end_latency_us: 1200
+      traffic: ["ECU_Status", "Actuator_Feedback", "RIO_Tanks", "HotStage_Handshake"]
+    - class: "C_MISSION_SYNC_COMMS"
+      start_ms: 3.00
+      end_ms: 3.80
+      max_end_to_end_latency_us: 5000
+      traffic: ["PTPv2", "GNSS", "Stage0_Catch_RF", "Signed_Uplink_Cmds"]
+    - class: "D_BEST_EFFORT_TELEMETRY"
+      start_ms: 3.80
+      end_ms: 4.85
+      guard_band_ms: 0.15
+      traffic: ["Starlink_Telemetry", "H265_Video", "BlackBox_Mirror"]
+
+fault_and_recovery_slas:
+  single_string_seu_control_drop_frames: 0
+  single_string_warm_reboot_rehydration_ms: 350
+  bus_plane_failover_control_drop_frames: 0
+  single_imu_fault_isolation_ms: 5
+  engine_out_tvc_reallocation_ms: 20
+  hot_stage_clamp_backup_pyro_timeout_ms: 150
+  catch_contact_to_engine_cutoff_ms: 25
