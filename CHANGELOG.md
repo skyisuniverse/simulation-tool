@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.25.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.24.0..v0.25.0) - 2026-12-30
+
+### 🚀 Features
+
+- **(self-propelled-modular-transporter-CAD-model)**: Add a 3D CAD-model of an SPMT (self-propelled modular transpoter) for Starships - ([56e5a2d](https://github.com/skyisuniverse/simulation-tool/commit/56e5a2d23c6e8c39eb9eb178a61ba8d91ba5bc3e))
+- **(starship-heatshield-CAD-model)**: Add a 3D CAD-model of a Starship heatshield model - ([d476201](https://github.com/skyisuniverse/simulation-tool/commit/d47620137e02fbf05c83e86763b8a95c5a6a9b1d))
+- **(starship-power-management-system-CAD-model)**: Add a 3D CAD Model of the Starship Power Management System - ([1f185ff](https://github.com/skyisuniverse/simulation-tool/commit/1f185ffee4b899287cd39c22e61e7b562f4dda05))
+- **(starship-software-system-design)**: Add a Starship software system design - ([752beb6](https://github.com/skyisuniverse/simulation-tool/commit/752beb6c7b47f1ba94e9eb1b5e6a927c6bc20e39))
+- **(static-fire-test-pad-CAD-model)**: Add a 3D CAD-model of a Static Fire Test Pad for Starships (Starbase) - ([05bda1f](https://github.com/skyisuniverse/simulation-tool/commit/05bda1f3670f0cb2f52d892ae78319a628237d02))
+
+### ⚙️  Chore
+
+- **(release)**: V0.24.0 - ([a741529](https://github.com/skyisuniverse/simulation-tool/commit/a741529654176c70d3b8eb2f3e3b1a8e5f82fa60))
+
 ## [0.24.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.23.0..v0.24.0) - 2026-12-30
 
 ### 🚀 Features
