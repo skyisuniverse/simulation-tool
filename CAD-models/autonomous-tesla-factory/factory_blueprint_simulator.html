@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gigafactory Gen-5 Autonomous — Interactive Blueprint &amp; Energy Simulator</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .zone-rect {
+      cursor: pointer;
+      transition: opacity 0.18s ease, stroke-width 0.18s ease, filter 0.18s ease;
+    }
+    .zone-rect:hover {
+      filter: brightness(1.12);
+    }
+    .zone-selected {
+      stroke-width: 3.5 !important;
+      filter: brightness(1.18);
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -36; }
+    }
+    .flow-line {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 1.4s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto p-4 sm:p-6 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">GEN-5 UNBOXED</span>
+          <span class="px-2 py-0.5 rounded text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">100% Lights-Out Autonomous</span>
+          <span class="px-2 py-0.5 rounded text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">Solar + Tesla Megablock</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Gigafactory Gen-5 Autonomous — System Blueprint</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          240 m × 150 m Unboxed Giga-Module · Simultaneous Cybercab, Model Y, Model S &amp; Cybertruck Production · Hybrid Industrial + Optimus Gen 3 Fleet
+        </p>
+      </div>
+      <!-- Primary Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 md:pb-0" role="tablist">
+        <button id="tab-floorplan" onclick="switchTab('floorplan')" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+          1. Floorplan &amp; Routing
+        </button>
+        <button id="tab-mix" onclick="switchTab('mix')" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          2. Fleet Mix &amp; Robotics
+        </button>
+        <button id="tab-energy" onclick="switchTab('energy')" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          3. Solar + Megablock Dispatch
+        </button>
+      </nav>
+    </header>
+
+    <!-- Live Top KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Annual Output</div>
+        <div id="kpi-output" class="text-lg font-bold font-mono tabular-nums mt-0.5">500,000 / yr</div>
+        <div id="kpi-takt" class="text-xs text-[var(--muted-foreground)] mt-0.5">58 s takt · 1 Module</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Human Operators</div>
+        <div class="text-lg font-bold font-mono tabular-nums mt-0.5 text-[var(--success)]">0 (Lights-Out)</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Self-healing 24/7/365</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Robotic Workforce</div>
+        <div id="kpi-robots" class="text-lg font-bold font-mono tabular-nums mt-0.5">446 Units</div>
+        <div id="kpi-robots-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">200 Optimus · 140 Arms · 90 AMRs</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+        <div class="text-xs text-[var(--muted-foreground)]">Avg Continuous Load</div>
+        <div id="kpi-load" class="text-lg font-bold font-mono tabular-nums mt-0.5">42.8 MW</div>
+        <div id="kpi-solar" class="text-xs text-[var(--muted-foreground)] mt-0.5">200 MWdc Solar Required</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 col-span-2 lg:col-span-1">
+        <div class="text-xs text-[var(--muted-foreground)]">Tesla Megablocks (20 MWh)</div>
+        <div id="kpi-megablocks" class="text-lg font-bold font-mono tabular-nums mt-0.5 text-[var(--primary)]">60 Blocks (1.2 GWh)</div>
+        <div id="kpi-acres" class="text-xs text-[var(--muted-foreground)] mt-0.5">240 Megapack 3 · 4.8 acres</div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: INTERACTIVE FLOORPLAN & MULTI-MODEL ROUTING               -->
+    <!-- ================================================================ -->
+    <section id="panel-floorplan" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-[var(--muted-foreground)]">Trace Vehicle Path:</span>
+          <button onclick="setFlow('all')" data-flow="all" class="flow-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">All Models</button>
+          <button onclick="setFlow('cybercab')" data-flow="cybercab" class="flow-btn px-2.5 py-1 rounded-md font-medium border border-[var(--border)]">Cybercab (PVD)</button>
+          <button onclick="setFlow('model_y')" data-flow="model_y" class="flow-btn px-2.5 py-1 rounded-md font-medium border border-[var(--border)]">Model Y</button>
+          <button onclick="setFlow('model_s')" data-flow="model_s" class="flow-btn px-2.5 py-1 rounded-md font-medium border border-[var(--border)]">Model S</button>
+          <button onclick="setFlow('cybertruck')" data-flow="cybertruck" class="flow-btn px-2.5 py-1 rounded-md font-medium border border-[var(--border)]">Cybertruck (Paint Bypass)</button>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)]">Click any zone to inspect specs, robots &amp; 3D CAD coordinates</div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+        <!-- SVG Campus Plan -->
+        <div class="xl:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto">
+          <svg id="campus-svg" viewBox="0 0 920 620" class="w-full min-w-[660px] h-auto select-none">
+            <!-- Site Boundary -->
+            <rect x="8" y="8" width="904" height="604" rx="10" fill="var(--background)" stroke="var(--border)" stroke-width="1.5" />
+
+            <!-- North Ground Solar Field Strip -->
+            <g class="zone-rect" onclick="selectZone('north_solar')" id="z-north_solar">
+              <rect x="112" y="20" width="786" height="68" rx="6" fill="var(--chart-1)" fill-opacity="0.16" stroke="var(--chart-1)" stroke-width="1.5" />
+              <line x1="126" y1="38" x2="884" y2="38" stroke="var(--chart-1)" stroke-opacity="0.55" stroke-width="4" stroke-dasharray="68 12" />
+              <line x1="126" y1="54" x2="884" y2="54" stroke="var(--chart-1)" stroke-opacity="0.55" stroke-width="4" stroke-dasharray="68 12" />
+              <line x1="126" y1="70" x2="884" y2="70" stroke="var(--chart-1)" stroke-opacity="0.55" stroke-width="4" stroke-dasharray="68 12" />
+              <text x="505" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">NORTH GROUND-MOUNT SOLAR TRACKER GATEWAY (Expands to 188 MWdc Park)</text>
+            </g>
+
+            <!-- West Inbound Tesla Semi Docks -->
+            <g class="zone-rect" onclick="selectZone('inbound')" id="z-inbound">
+              <rect x="22" y="102" width="84" height="340" rx="6" fill="var(--sidebar)" stroke="var(--border)" stroke-width="1.5" />
+              <rect x="30" y="130" width="66" height="18" rx="3" fill="var(--muted-foreground)" fill-opacity="0.45" />
+              <rect x="30" y="210" width="66" height="18" rx="3" fill="var(--muted-foreground)" fill-opacity="0.45" />
+              <rect x="30" y="310" width="66" height="18" rx="3" fill="var(--muted-foreground)" fill-opacity="0.45" />
+              <rect x="30" y="395" width="66" height="18" rx="3" fill="var(--muted-foreground)" fill-opacity="0.45" />
+              <text x="64" y="275" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)" transform="rotate(-90 64 275)">TESLA SEMI DOCKS</text>
+            </g>
+
+            <!-- Main Giga-Hall Frame (240 m x 150 m) -->
+            <rect x="112" y="102" width="560" height="340" rx="6" fill="var(--content)" stroke="var(--foreground)" stroke-width="2" stroke-opacity="0.4" />
+            <text x="392" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)">MAIN GIGA-HALL (240 m × 150 m · 6.6 MWdc Rooftop Solar · 0 Humans)</text>
+
+            <!-- Zone 1: Inbound Receiving -->
+            <g class="zone-rect" onclick="selectZone('inbound')" id="z-zone1">
+              <rect x="118" y="108" width="58" height="328" rx="4" fill="var(--chart-5)" fill-opacity="0.14" stroke="var(--chart-5)" stroke-width="1.4" />
+              <text x="147" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)" transform="rotate(-90 147 272)">Z1: RECEIVING &amp; KITTING</text>
+            </g>
+
+            <!-- Zone 2C: 4680 Dry-Cathode (North) -->
+            <g class="zone-rect" onclick="selectZone('dry_cathode')" id="z-dry_cathode">
+              <rect x="182" y="108" width="144" height="102" rx="4" fill="var(--chart-2)" fill-opacity="0.18" stroke="var(--chart-2)" stroke-width="1.5" />
+              <text x="254" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">2C: 4680 Dry-Cathode</text>
+              <text x="254" y="168" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">4 Lines · Zero NMP Ovens</text>
+              <text x="254" y="186" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Optimus Cell Kitting</text>
+            </g>
+
+            <!-- Zone 2B: Universal Stamping & 30X Air-Bending (Center) -->
+            <g class="zone-rect" onclick="selectZone('stamping')" id="z-stamping">
+              <rect x="182" y="216" width="144" height="108" rx="4" fill="var(--chart-4)" fill-opacity="0.18" stroke="var(--chart-4)" stroke-width="1.5" />
+              <text x="254" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">2B: Stamping &amp; 30X</text>
+              <text x="254" y="280" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Servo Press + Air-Bending</text>
+            </g>
+
+            <!-- Zone 2A: Giga Press Foundry (South) -->
+            <g class="zone-rect" onclick="selectZone('gigapress')" id="z-gigapress">
+              <rect x="182" y="330" width="144" height="106" rx="4" fill="var(--chart-3)" fill-opacity="0.20" stroke="var(--chart-3)" stroke-width="1.5" />
+              <text x="254" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">2A: 4× Giga Presses</text>
+              <text x="254" y="392" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">12,000t · Electric Furnaces</text>
+              <text x="254" y="410" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">100t Bridge Crane</text>
+            </g>
+
+            <!-- Zone 3: Cortex Edge AI (Far North) -->
+            <g class="zone-rect" onclick="selectZone('cortex')" id="z-cortex">
+              <rect x="332" y="108" width="104" height="58" rx="4" fill="var(--chart-6)" fill-opacity="0.22" stroke="var(--chart-6)" stroke-width="1.5" />
+              <text x="384" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Cortex Edge AI</text>
+              <text x="384" y="151" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">&amp; Optimus Hub</text>
+            </g>
+
+            <!-- Zone 3: Vertical AS/RS Giga-Matrix -->
+            <g class="zone-rect" onclick="selectZone('asrs')" id="z-asrs">
+              <rect x="332" y="172" width="104" height="86" rx="4" fill="var(--chart-5)" fill-opacity="0.18" stroke="var(--chart-5)" stroke-width="1.5" />
+              <text x="384" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Vertical AS/RS</text>
+              <text x="384" y="228" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">2× 5-Tier Buffer</text>
+            </g>
+
+            <!-- Central AMR Spine Highway -->
+            <rect x="182" y="264" width="418" height="14" rx="2" fill="var(--primary)" fill-opacity="0.22" />
+
+            <!-- Zone 3: Modular Panel Paint / PVD Pods + Bypass -->
+            <g class="zone-rect" onclick="selectZone('paint')" id="z-paint">
+              <rect x="332" y="318" width="104" height="118" rx="4" fill="var(--warning)" fill-opacity="0.18" stroke="var(--warning)" stroke-width="1.5" />
+              <text x="384" y="366" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Panel Paint</text>
+              <text x="384" y="384" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">&amp; PVD Pods (×4)</text>
+              <text x="384" y="402" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Cybertruck Skips</text>
+            </g>
+
+            <!-- Zone 4: Unboxed 4-Lane Parallel Assembly Matrix -->
+            <g class="zone-rect zone-selected" onclick="selectZone('unboxed')" id="z-unboxed">
+              <rect x="442" y="108" width="154" height="328" rx="4" fill="var(--primary)" fill-opacity="0.14" stroke="var(--primary)" stroke-width="2" />
+              <!-- 4 Lane Mini-Cells -->
+              <rect x="450" y="116" width="138" height="66" rx="4" fill="var(--card)" stroke="var(--border)" />
+              <text x="519" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Lane 4: Cybertruck</text>
+              <text x="519" y="163" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">800V · Bare 30X Steel</text>
+
+              <rect x="450" y="190" width="138" height="66" rx="4" fill="var(--card)" stroke="var(--border)" />
+              <text x="519" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Lane 3: Model S</text>
+              <text x="519" y="237" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Plaid · Air Susp.</text>
+
+              <rect x="450" y="286" width="138" height="66" rx="4" fill="var(--card)" stroke="var(--border)" />
+              <text x="519" y="315" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Lane 2: Model Y</text>
+              <text x="519" y="333" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Juniper · High Vol.</text>
+
+              <rect x="450" y="362" width="138" height="66" rx="4" fill="var(--card)" stroke="var(--border)" />
+              <text x="519" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Lane 1: Cybercab</text>
+              <text x="519" y="409" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Express · No Pedals</text>
+            </g>
+
+            <!-- Zone 5: QA Metrology & FSD Calibration -->
+            <g class="zone-rect" onclick="selectZone('qa')" id="z-qa">
+              <rect x="602" y="108" width="64" height="328" rx="4" fill="var(--success)" fill-opacity="0.16" stroke="var(--success)" stroke-width="1.5" />
+              <text x="634" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)" transform="rotate(-90 634 272)">Z5: QA METROLOGY &amp; FSD</text>
+            </g>
+
+            <!-- East Outbound FSD Drive-Off & Solar Carports -->
+            <g class="zone-rect" onclick="selectZone('outbound')" id="z-outbound">
+              <rect x="682" y="102" width="216" height="340" rx="6" fill="var(--chart-1)" fill-opacity="0.13" stroke="var(--chart-1)" stroke-width="1.5" />
+              <text x="790" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">EAST FSD OUTBOUND LOT</text>
+              <text x="790" y="144" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">V4 + Wireless Cybercab Pads</text>
+              <!-- 6 Solar Carports -->
+              <rect x="752" y="160" width="132" height="36" rx="3" fill="var(--chart-1)" fill-opacity="0.32" stroke="var(--chart-1)" />
+              <rect x="752" y="204" width="132" height="36" rx="3" fill="var(--chart-1)" fill-opacity="0.32" stroke="var(--chart-1)" />
+              <rect x="752" y="248" width="132" height="36" rx="3" fill="var(--chart-1)" fill-opacity="0.32" stroke="var(--chart-1)" />
+              <rect x="752" y="292" width="132" height="36" rx="3" fill="var(--chart-1)" fill-opacity="0.32" stroke="var(--chart-1)" />
+              <rect x="752" y="336" width="132" height="36" rx="3" fill="var(--chart-1)" fill-opacity="0.32" stroke="var(--chart-1)" />
+              <rect x="752" y="380" width="132" height="36" rx="3" fill="var(--chart-1)" fill-opacity="0.32" stroke="var(--chart-1)" />
+              <text x="818" y="432" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">6× Solar Carports (2.3 MW)</text>
+            </g>
+
+            <!-- South Energy Campus: 20 Megablocks (400 MWh AC) -->
+            <g class="zone-rect" onclick="selectZone('megablocks')" id="z-megablocks">
+              <rect x="112" y="458" width="356" height="142" rx="6" fill="var(--success)" fill-opacity="0.14" stroke="var(--success)" stroke-width="1.8" />
+              <text x="290" y="480" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">SOUTH MEGABLOCK BESS YARD — 20× MEGABLOCKS (400 MWh AC)</text>
+              <text x="290" y="497" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">80× Megapack 3 · Integrated 34.5 kV Transformers · Expands to 1.2 GWh</text>
+              <!-- 5x2 visual grid of Megablocks -->
+              <g fill="var(--success)" fill-opacity="0.4" stroke="var(--success)" stroke-width="1">
+                <rect x="128" y="510" width="56" height="16" rx="2" /><rect x="194" y="510" width="56" height="16" rx="2" /><rect x="260" y="510" width="56" height="16" rx="2" /><rect x="326" y="510" width="56" height="16" rx="2" /><rect x="392" y="510" width="56" height="16" rx="2" />
+                <rect x="128" y="534" width="56" height="16" rx="2" /><rect x="194" y="534" width="56" height="16" rx="2" /><rect x="260" y="534" width="56" height="16" rx="2" /><rect x="326" y="534" width="56" height="16" rx="2" /><rect x="392" y="534" width="56" height="16" rx="2" />
+                <rect x="128" y="558" width="56" height="16" rx="2" /><rect x="194" y="558" width="56" height="16" rx="2" /><rect x="260" y="558" width="56" height="16" rx="2" /><rect x="326" y="558" width="56" height="16" rx="2" /><rect x="392" y="558" width="56" height="16" rx="2" />
+                <rect x="128" y="578" width="56" height="14" rx="2" /><rect x="194" y="578" width="56" height="14" rx="2" /><rect x="260" y="578" width="56" height="14" rx="2" /><rect x="326" y="578" width="56" height="14" rx="2" /><rect x="392" y="578" width="56" height="14" rx="2" />
+              </g>
+            </g>
+
+            <!-- South HV Substation & Thermal Chillers -->
+            <g class="zone-rect" onclick="selectZone('substation')" id="z-substation">
+              <rect x="478" y="458" width="194" height="142" rx="6" fill="var(--chart-4)" fill-opacity="0.16" stroke="var(--chart-4)" stroke-width="1.5" />
+              <text x="575" y="514" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">HV SUBSTATION</text>
+              <text x="575" y="534" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">34.5 / 230 kV Autobidder</text>
+              <text x="575" y="554" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">&amp; Closed-Loop Chillers</text>
+            </g>
+
+            <!-- Animated Material Flow Paths -->
+            <g id="flow-overlay" fill="none" stroke-width="3" stroke-linecap="round">
+              <!-- Cybertruck: bypasses Paint directly to Lane 4 -->
+              <path id="path-cybertruck" class="flow-line" stroke="var(--chart-1)" d="M 106 150 L 254 150 L 254 270 L 384 270 L 450 150 L 750 150" />
+              <!-- Model S -->
+              <path id="path-model_s" class="flow-line" stroke="var(--chart-5)" d="M 106 230 L 254 270 L 384 355 L 450 222 L 750 222" />
+              <!-- Model Y -->
+              <path id="path-model_y" class="flow-line" stroke="var(--error)" d="M 106 320 L 254 380 L 384 375 L 450 320 L 750 320" />
+              <!-- Cybercab -->
+              <path id="path-cybercab" class="flow-line" stroke="var(--warning)" d="M 106 402 L 254 395 L 384 405 L 450 395 L 750 395" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Zone Inspector Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="zone-badge" class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">ZONE 4</span>
+              <span id="zone-coords" class="text-xs font-mono text-[var(--muted-foreground)]">X: 140–208 m · Y: 0–150 m</span>
+            </div>
+            <h2 id="zone-title" class="text-base font-bold">Unboxed 4-Lane Parallel Assembly Matrix</h2>
+            <p id="zone-desc" class="text-xs leading-relaxed text-[var(--muted-foreground)]"></p>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Power Allocation</div>
+                <div id="zone-power" class="text-sm font-bold font-mono mt-0.5">—</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Optimus / Non-Humanoid</div>
+                <div id="zone-robots" class="text-sm font-bold font-mono mt-0.5">—</div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <div class="text-xs font-semibold">Key Engineering Highlights</div>
+              <ul id="zone-bullets" class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4"></ul>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <span class="font-semibold text-[var(--foreground)]">Multi-Model Capability:</span>
+            <span id="zone-models"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: MULTI-MODEL MIX & HYBRID ROBOTICS OPTIMIZER               -->
+    <!-- ================================================================ -->
+    <section id="panel-mix" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Sliders Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold">Production Volume &amp; Fleet Mix</h2>
+            <button onclick="resetMix()" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--background)]">Reset Default</button>
+          </div>
+
+          <div class="space-y-2 pb-3 border-b border-[var(--border)]">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold">Annual Factory Volume</span>
+              <span id="val-volume" class="font-mono font-bold text-[var(--primary)]">500,000 vehicles / yr</span>
+            </div>
+            <input id="sl-volume" type="range" min="250000" max="1000000" step="50000" value="500000" oninput="recalc()" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>250k (0.5×)</span><span>500k (1 Giga-Module)</span><span>1.0M (2 Modules)</span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">Cybercab (50 kWh · PVD · Express)</span>
+                <span id="val-cybercab" class="font-mono">40% (200,000/yr)</span>
+              </div>
+              <input id="sl-cybercab" type="range" min="0" max="100" value="40" oninput="recalc()" class="w-full accent-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">Model Y Juniper (80 kWh · Panel Paint)</span>
+                <span id="val-modely" class="font-mono">35% (175,000/yr)</span>
+              </div>
+              <input id="sl-modely" type="range" min="0" max="100" value="35" oninput="recalc()" class="w-full accent-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">Cybertruck (123 kWh · Bare 30X Steel)</span>
+                <span id="val-cybertruck" class="font-mono">18% (90,000/yr)</span>
+              </div>
+              <input id="sl-cybertruck" type="range" min="0" max="100" value="18" oninput="recalc()" class="w-full accent-[var(--primary)]" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">Model S Plaid (100 kWh · Tri-Motor)</span>
+                <span id="val-models" class="font-mono">7% (35,000/yr)</span>
+              </div>
+              <input id="sl-models" type="range" min="0" max="100" value="7" oninput="recalc()" class="w-full accent-[var(--primary)]" />
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Sliders auto-normalize to 100% of total output. Notice how increasing Cybertruck share reduces Paint Pod power while raising 4680 Dry-Cathode GWh demand, whereas increasing Cybercab share slashes cycle time &amp; energy per car!
+          </p>
+        </div>
+
+        <!-- Hybrid Robotics & Resource Allocation Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <h2 class="text-base font-bold">Optimal Hybrid Robotics Allocation</h2>
+          <div id="robotics-bars" class="space-y-3"></div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 border-t border-[var(--border)]">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">4680 Cell Demand</div>
+              <div id="out-gwh" class="text-sm font-bold font-mono mt-0.5">38.6 GWh/yr</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Energy / Vehicle</div>
+              <div id="out-kwh-veh" class="text-sm font-bold font-mono mt-0.5">750 kWh</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] col-span-2 sm:col-span-1">
+              <div class="text-xs text-[var(--muted-foreground)]">Daily Energy Use</div>
+              <div id="out-daily-mwh" class="text-sm font-bold font-mono mt-0.5">1,027 MWh/d</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform Convergence Reference Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 overflow-x-auto">
+        <h3 class="text-sm font-bold mb-3">Why One Autonomous Spine Builds All 4 Tesla Archetypes</h3>
+        <table class="w-full min-w-[640px] text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3">Model</th>
+              <th class="py-2 pr-3">Dimensions (mm)</th>
+              <th class="py-2 pr-3">4680 Pack</th>
+              <th class="py-2 pr-3">Body &amp; Coating Path</th>
+              <th class="py-2">Unboxed Shared Interface</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y border-[var(--border)]">
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Cybercab</td>
+              <td class="py-2 pr-3 font-mono">4,475 × 1,754 × 1,408</td>
+              <td class="py-2 pr-3 font-mono">50 kWh</td>
+              <td class="py-2 pr-3">Cast/Polymer + PVD Gold Pod</td>
+              <td class="py-2 text-[var(--muted-foreground)]">48V zonal · No steering/pedals · Wireless outbound charging</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Model Y (Juniper)</td>
+              <td class="py-2 pr-3 font-mono">4,790 × 1,920 × 1,624</td>
+              <td class="py-2 pr-3 font-mono">80 kWh</td>
+              <td class="py-2 pr-3">Stamped Alu/Steel + Panel Paint Pod</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Front/rear megacastings · Seats pre-bolted on pack</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Model S (Plaid)</td>
+              <td class="py-2 pr-3 font-mono">5,021 × 1,987 × 1,430</td>
+              <td class="py-2 pr-3 font-mono">100 kWh</td>
+              <td class="py-2 pr-3">Stamped Alu + Panel Paint Pod</td>
+              <td class="py-2 text-[var(--muted-foreground)]">Tri-motor rear casting · Adaptive air susp. module</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-semibold">Cybertruck</td>
+              <td class="py-2 pr-3 font-mono">5,683 × 2,032 × 1,794</td>
+              <td class="py-2 pr-3 font-mono">123 kWh</td>
+              <td class="py-2 pr-3">30X Cold-Rolled Steel · <strong>Paint Bypass</strong></td>
+              <td class="py-2 text-[var(--muted-foreground)]">9,000t+ castings · 800V pack · Steer-by-wire 48V</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: 24-HOUR SOLAR + TESLA MEGABLOCK DISPATCH                  -->
+    <!-- ================================================================ -->
+    <section id="panel-energy" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-semibold text-[var(--muted-foreground)]">Solar Weather Day:</span>
+          <button onclick="setWeather('clear')" data-weather="clear" class="weather-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Clear SW Sun (100%)</button>
+          <button onclick="setWeather('partly')" data-weather="partly" class="weather-btn px-2.5 py-1 rounded-md font-medium border border-[var(--border)]">Partly Cloudy (68%)</button>
+          <button onclick="setWeather('storm')" data-weather="storm" class="weather-btn px-2.5 py-1 rounded-md font-medium border border-[var(--border)]">Heavy Overcast (28%)</button>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)]">Autonomy Reserve:</span>
+          <input id="sl-reserve" type="range" min="1.0" max="2.0" step="0.2" value="1.2" oninput="recalc()" class="w-28 accent-[var(--primary)]" />
+          <span id="val-reserve" class="font-mono font-semibold">1.2 days</span>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 overflow-x-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold">24-Hour Microgrid Power Flow &amp; Megablock State of Charge</h2>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[var(--warning)]"></span>Solar PV (MW)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[var(--error)]"></span>Dark-Factory Load (MW)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block bg-[var(--success)]"></span>Megablock SoC (%)</span>
+          </div>
+        </div>
+        <svg id="energy-svg" viewBox="0 0 880 310" class="w-full min-w-[600px] h-auto"></svg>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">Solar Architecture (Tier 1 + Tier 2)</div>
+          <div id="e-solar-total" class="text-lg font-bold font-mono">200 MWdc</div>
+          <p id="e-solar-break" class="text-xs text-[var(--muted-foreground)]">6.6 MW roof + 2.3 MW carports + 3.1 MW north strip + 188 MW adjacent park (~750 acres).</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">Tesla Megablock Fleet (91% AC RTE)</div>
+          <div id="e-bess-total" class="text-lg font-bold font-mono text-[var(--success)]">60 Megablocks · 1,200 MWh</div>
+          <p id="e-bess-break" class="text-xs text-[var(--muted-foreground)]">20 on-campus primary (400 MWh) + 40 expansion blocks. 240 Megapack 3 units on 4.8 acres (248 MWh/acre).</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">Grid-Forming Status (24h Min SoC)</div>
+          <div id="e-min-soc" class="text-lg font-bold font-mono">38% Min SoC</div>
+          <p id="e-status-note" class="text-xs text-[var(--muted-foreground)]">100% self-sustaining solar diurnal cycle with Virtual Machine Mode synthetic inertia.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ZONES = {
+      inbound: {
+        badge: 'WEST & ZONE 1',
+        coords: 'X: -34..28 m · Y: 0..150 m',
+        title: 'Autonomous Tesla Semi Docks & Receiving',
+        desc: 'Six sealed automated receiving portals receive autonomous Tesla Semis loaded with recycled aluminum ingots, 30X stainless coils, dry-electrode powders, and glass kits.',
+        power: '1.8 MW',
+        robots: '20 Optimus · 16 AMRs',
+        bullets: [
+          'Zero human forklift drivers; heavy swerve-drive AMRs offload palletized raw stock directly to Zone 2.',
+          'Optimus Gen 3 humanoids handle irregular tote depalletizing, seal inspection, and barcode/vision intake.',
+          'Direct electric induction feed routes recycled aluminum trimmings right back into Zone 2A furnaces.'
+        ],
+        models: 'Feeds raw feedstock for Cybercab, Model Y, Model S & Cybertruck.'
+      },
+      gigapress: {
+        badge: 'ZONE 2A',
+        coords: 'X: 28..92 m · Y: 0..50 m',
+        title: '4× 12,000-Ton Giga Press Mega-Casting Foundry',
+        desc: 'Four high-pressure die-casting cells powered by 100% electric induction aluminum melting furnaces eliminate hundreds of weld stations per car.',
+        power: '8.4 MW',
+        robots: '4 Optimus · 12 Heavy Arms · 1× 100t Crane',
+        bullets: [
+          '100-ton overhead bridge crane + heavy die-swap AGVs swap dies across all 4 models in under 15 minutes.',
+          'Dedicated 6-axis amber extraction robots pull hot front/rear megacastings into inline X-ray CT & laser trimming.',
+          'Waste furnace heat feeds closed-loop thermal recovery chillers in the South Utility Yard.'
+        ],
+        models: 'Front & rear structural underbody megacastings for all 4 vehicles.'
+      },
+      stamping: {
+        badge: 'ZONE 2B',
+        coords: 'X: 28..92 m · Y: 50..100 m',
+        title: 'Universal Servo Stamping & 30X Stainless Air-Bending',
+        desc: 'Split-capability forming hall combining high-speed servo stamping presses (Model Y, Model S, Cybercab) with CNC robotic air-bending cells for Cybertruck 30X cold-rolled stainless steel.',
+        power: '5.2 MW',
+        robots: '8 Optimus · 16 Heavy Arms',
+        bullets: [
+          'Quick-change die bolsters switch between Model Y & Model S aluminum panels automatically.',
+          'Dedicated laser-blanking and robotic air-bending brakes crease ultra-hard 30X stainless exoskeleton without cracking.',
+          'Parts load onto vertical modular panel racks for Zone 3 paint or bypass routing.'
+        ],
+        models: 'Model Y/S/Cybercab outer skins + Cybertruck stainless exoskeleton.'
+      },
+      dry_cathode: {
+        badge: 'ZONE 2C',
+        coords: 'X: 28..92 m · Y: 100..150 m',
+        title: '4680 Full Dry-Electrode ("Cybercell") & Structural Pack Hall',
+        desc: 'Four compact dry-cathode and dry-anode fibrillation + high-pressure calendering lines eliminate toxic NMP solvents and 100-meter drying ovens.',
+        power: '18.2 MW',
+        robots: '36 Optimus · 12 SCARA/Delta · 12 AMRs',
+        bullets: [
+          '~70% lower battery-making thermal energy and ~60% smaller footprint vs. wet-slurry cell plants.',
+          'High-speed SCARA/Delta robots load cells into honeycomb structural floor trays at >100 cells/min.',
+          'Optimus Gen 3 humanoids perform precision cell-bin exception sorting, busbar kitting, and BMS harness mating.'
+        ],
+        models: 'Outputs 50 kWh (Cybercab), 80 kWh (Y), 100 kWh (S), and 123 kWh 800V (Cybertruck) structural packs.'
+      },
+      paint: {
+        badge: 'ZONE 3 SOUTH',
+        coords: 'X: 92..140 m · Y: 0..68 m',
+        title: 'Modular Panel-Only Paint & PVD Pods (Bypassable)',
+        desc: 'Because Unboxed assembly paints only discrete exterior panels—never whole welded vehicle bodies—four compact electric-IR pods replace a giant legacy paint shop.',
+        power: '3.1 MW',
+        robots: '4 Optimus · 16 Paint Arms',
+        bullets: [
+          'Cuts paint thermal energy by ~65% and eliminates multi-million-gallon dip tanks.',
+          'Dedicated PVD gold-infusion pods coat Cybercab panels cleanly.',
+          'Express AMR bypass lane along Y = 50–68 m routes bare stainless Cybertruck panels straight to Zone 4!'
+        ],
+        models: 'Model Y & Model S (electrostatic), Cybercab (PVD gold), Cybertruck (100% bypass).'
+      },
+      asrs: {
+        badge: 'ZONE 3 CENTER',
+        coords: 'X: 92..140 m · Y: 82..120 m',
+        title: 'Vertical AS/RS "Giga-Matrix" Multi-Model Super-Buffer',
+        desc: 'Twin 5-tier, 12.6 m tall automated storage & retrieval shuttle cubes decouple upstream batch stamping/casting from downstream batch-size-of-1 mixed-model assembly.',
+        power: '1.1 MW',
+        robots: '6 Optimus · 8 Shuttle Cranes · 18 AMRs',
+        bullets: [
+          'Buffers front/rear castings, 4680 structural floor packs, pre-assembled seat cockpits, and glazed roofs.',
+          'Feeds the central Y = 75 m AMR Spine Highway in exact customer-order sequence.',
+          'Allows seamless zero-downtime model transitions on every Unboxed lane.'
+        ],
+        models: 'Buffers modular kits for all 4 Tesla platforms simultaneously.'
+      },
+      cortex: {
+        badge: 'ZONE 3 NORTH',
+        coords: 'X: 107..125 m · Y: 131..141 m',
+        title: 'Factory Cortex Edge AI Compute Core & Optimus Hub',
+        desc: 'On-premise liquid-cooled neural inference cluster orchestrating all 446 factory robots with sub-10 ms deterministic latency via private 5G/mmWave and optical Ethernet.',
+        power: '1.8 MW',
+        robots: '30 Optimus (Charging/Maintenance Rotation)',
+        bullets: [
+          'Runs real-time vision QA, collision-free AMR fleet routing, and Optimus visuomotor policies locally.',
+          'Houses central inductive fast-charging docks & spare end-effector calibration benches.',
+          'Liquid server cooling loop exports warm water to building thermal recovery chillers.'
+        ],
+        models: 'Orchestrates software-defined dynamic mix across all 4 models.'
+      },
+      unboxed: {
+        badge: 'ZONE 4 — CORE',
+        coords: 'X: 140..208 m · Y: 0..150 m',
+        title: 'Unboxed 4-Lane Parallel Multi-Model Assembly Matrix',
+        desc: 'Eight universal reconfigurable Giga-Cells (4 lanes × 2 stages) replace fixed serial conveyors. Structural 4680 packs arrive with seats pre-bolted on top for 360° open mating.',
+        power: '2.4 MW',
+        robots: '80 Optimus · 80 Heavy 6-Axis Arms · 44 AMRs',
+        bullets: [
+          'Each cell pairs 4 Heavy 6-Axis Arms (castings, side panels, glazing, laser weld) with 2 Optimus Gen 3 humanoids (48V zonal harnesses & soft trim).',
+          'Quick-Swap EOAT tool magazines change grippers in <20 seconds; AMR lift pucks auto-adjust width/wheelbase.',
+          'Lanes dynamically rebalance overnight—or unit-by-unit—between Cybercab, Model Y, Model S & Cybertruck.'
+        ],
+        models: 'Lane 1: Cybercab · Lane 2: Model Y · Lane 3: Model S · Lane 4: Cybertruck (fully cross-capable).'
+      },
+      qa: {
+        badge: 'ZONE 5',
+        coords: 'X: 208..240 m · Y: 0..150 m',
+        title: 'Autonomous Optical Metrology, Dyno & FSD Calibration',
+        desc: 'Four end-of-line inspection tunnels verify body geometry to ±0.1 mm, run 4-wheel roller dyno & HV isolation checks, and calibrate FSD neural vision cameras.',
+        power: '0.8 MW',
+        robots: '16 Optimus (Exception QA) · 4 Metrology Arches',
+        bullets: [
+          '3D structured-light optical rings verify every panel gap and flush tolerance automatically.',
+          'Vehicles self-boot into Factory-FSD mode inside the tunnel—zero human test drivers.',
+          'Any exception car routes automatically to a dedicated Optimus diagnostic rework bay.'
+        ],
+        models: 'Calibrates FSD & hardware-specific sensors (including mirrorless Cybercab & 4-wheel-steer Cybertruck).'
+      },
+      outbound: {
+        badge: 'EAST LOT',
+        coords: 'X: 240..344 m · Y: 0..150 m',
+        title: 'FSD Drive-Off-Line Strip & 6× Bifacial Solar Carports',
+        desc: 'Finished vehicles autonomously exit the east portals, top off at V4 Superchargers or wireless Cybercab inductive pads, and self-park under 2.3 MWdc of bifacial solar canopies.',
+        power: '-2.3 MWdc Gen',
+        robots: 'Self-Propelled FSD Fleet',
+        bullets: [
+          'Dual-mode top-off strip supports wireless inductive pads (Cybercab) & robotic NACS V4 plugs (Y, S, Cybertruck).',
+          'Six elevated solar canopies shade up to 72 staged vehicles while feeding daytime power straight into Zone 4/5.',
+          'Vehicles drive directly onto autonomous Tesla Semi auto-haulers for delivery.'
+        ],
+        models: 'Autonomous staging for all 4 finished vehicle lines.'
+      },
+      megablocks: {
+        badge: 'SOUTH ENERGY YARD',
+        coords: 'X: 0..148 m · Y: -74..-12 m',
+        title: '20× Tesla Megablock Utility BESS Yard (400 MWh AC Primary)',
+        desc: 'Factory-integrated plug-and-play Tesla Megablocks (each 4× Megapack 3 = 20 MWh AC + integrated 34.5 kV transformer & switchgear) deliver 91% AC RTE at 248 MWh/acre.',
+        power: '200 MW Peak / 400 MWh',
+        robots: 'Automated Autobidder Dispatch',
+        bullets: [
+          'Pre-engineered flexible copper busbar spines cut BOS installation cost by ~40% vs. standalone batteries.',
+          '20 on-campus Megablocks provide 9.3 hours pure zero-sun islanding + instantaneous furnace/stamping peak-shaving.',
+          'Modular expansion pad extends to 60 Megablocks (1.2 GWh AC on 4.8 acres) for full 24/7 off-grid solar autonomy.'
+        ],
+        models: 'Powers the entire 24/7 dark factory with grid-forming Virtual Machine Mode.'
+      },
+      substation: {
+        badge: 'SOUTH UTILITY',
+        coords: 'X: 154..240 m · Y: -74..-12 m',
+        title: '34.5 / 230 kV Grid-Forming Substation & Thermal Chillers',
+        desc: 'Collects 34.5 kV power from rooftop solar, adjacent solar park, and Megablocks under Tesla Autobidder control, alongside closed-loop heat-recovery cooling towers.',
+        power: '300 MVA Tie',
+        robots: 'Autonomous SCADA / Autobidder',
+        bullets: [
+          'Three 100 MVA step-up transformers provide optional utility grid tie for surplus solar arbitrage.',
+          'Six closed-loop thermal cooling towers capture waste heat from Giga Presses & Cortex AI racks.',
+          'Recycled heat drives compact paint IR curing & dry-room desiccant regeneration (-15% HVAC load).'
+        ],
+        models: 'Unified electrical & thermal backbone for the entire campus.'
+      },
+      north_solar: {
+        badge: 'NORTH SOLAR',
+        coords: 'X: 0..344 m · Y: 158..204 m',
+        title: 'North Single-Axis Solar Tracker Gateway (200 MWdc Total Park)',
+        desc: 'Four rows of single-axis horizontal tracking bifacial solar arrays mark the southern edge of the dedicated 188 MWdc adjacent solar park (~750 acres) paired with 12 MWdc on-campus PV.',
+        power: '-200 MWdc Total',
+        robots: 'Autonomous Solar Tracking & Cleaning Bots',
+        bullets: [
+          'Generates ~1,100 MWh/day in Southwest US / Texas irradiance (~5.5 effective peak sun-hours/day).',
+          'Covers 100% of 1,027 MWh/day factory load plus 91% Megablock round-trip storage losses.',
+          'Zero fossil fuels across stamping, electric induction gigacasting, dry-cathode cells, and FSD logistics.'
+        ],
+        models: 'Supplies 100% renewable electrons for every vehicle produced.'
+      }
+    };
+
+    let currentTab = 'floorplan';
+    let currentWeather = 'clear';
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['floorplan', 'mix', 'energy'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          btn.className = 'tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
+        } else {
+          btn.className = 'tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]';
+        }
+      });
+      if (tab === 'energy') renderEnergyChart();
+    }
+
+    function selectZone(id) {
+      const z = ZONES[id];
+      if (!z) return;
+      document.querySelectorAll('.zone-rect').forEach(el => el.classList.remove('zone-selected'));
+      const el = document.getElementById('z-' + id);
+      if (el) el.classList.add('zone-selected');
+
+      document.getElementById('zone-badge').textContent = z.badge;
+      document.getElementById('zone-coords').textContent = z.coords;
+      document.getElementById('zone-title').textContent = z.title;
+      document.getElementById('zone-desc').textContent = z.desc;
+      document.getElementById('zone-power').textContent = z.power;
+      document.getElementById('zone-robots').textContent = z.robots;
+      document.getElementById('zone-models').textContent = ' ' + z.models;
+      document.getElementById('zone-bullets').innerHTML = z.bullets.map(b => `<li>${b}</li>`).join('');
+    }
+
+    function setFlow(mode) {
+      document.querySelectorAll('.flow-btn').forEach(btn => {
+        const active = btn.dataset.flow === mode;
+        btn.className = active
+          ? 'flow-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'flow-btn px-2.5 py-1 rounded-md font-medium border border-[var(--border)]';
+      });
+      ['cybercab', 'model_y', 'model_s', 'cybertruck'].forEach(m => {
+        const p = document.getElementById('path-' + m);
+        p.style.opacity = (mode === 'all' || mode === m) ? '0.95' : '0.08';
+        p.style.strokeWidth = (mode === m) ? '4.5' : '2.8';
+      });
+    }
+
+    function setWeather(w) {
+      currentWeather = w;
+      document.querySelectorAll('.weather-btn').forEach(btn => {
+        const active = btn.dataset.weather === w;
+        btn.className = active
+          ? 'weather-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'weather-btn px-2.5 py-1 rounded-md font-medium border border-[var(--border)]';
+      });
+      recalc();
+    }
+
+    function resetMix() {
+      document.getElementById('sl-volume').value = 500000;
+      document.getElementById('sl-cybercab').value = 40;
+      document.getElementById('sl-modely').value = 35;
+      document.getElementById('sl-cybertruck').value = 18;
+      document.getElementById('sl-models').value = 7;
+      recalc();
+    }
+
+    let latestState = {};
+
+    function recalc() {
+      const vol = Number(document.getElementById('sl-volume').value);
+      const rCab = Number(document.getElementById('sl-cybercab').value);
+      const rY = Number(document.getElementById('sl-modely').value);
+      const rTrk = Number(document.getElementById('sl-cybertruck').value);
+      const rS = Number(document.getElementById('sl-models').value);
+      const sum = Math.max(1, rCab + rY + rTrk + rS);
+      const fCab = rCab / sum, fY = rY / sum, fTrk = rTrk / sum, fS = rS / sum;
+
+      const reserveDays = Number(document.getElementById('sl-reserve').value);
+      document.getElementById('val-reserve').textContent = reserveDays.toFixed(1) + ' days';
+
+      const modules = Math.max(0.5, vol / 500000);
+      const modLabel = modules <= 1 ? (modules === 1 ? '1 Module' : '0.5 Module') : modules.toFixed(1) + ' Modules';
+      const taktSec = Math.round((8760 * 3600 * 0.92) / vol);
+
+      // Model-specific battery kWh & manufacturing energy kWh/veh (incl. dry-cathode cell making)
+      const avgPackKwh = fCab * 50 + fY * 80 + fS * 100 + fTrk * 123;
+      const gwhCellsYr = (vol * avgPackKwh) / 1e6;
+
+      // Energy per vehicle: base casting+robotics+overhead + cell making (4.5 kWh/kWh pack) + paint (0 for Cybertruck!)
+      const kwhPerVeh =
+        fCab * 560 +
+        fY * 775 +
+        fS * 910 +
+        fTrk * 995; // higher battery pack, zero paint energy
+
+      const annualGwh = (vol * kwhPerVeh) / 1e6;
+      const avgMw = (annualGwh * 1000) / 8760;
+      const dailyMwh = avgMw * 24;
+
+      // Solar PV sizing: 5.5 effective peak sun hours/day, accounting for 91% Megablock RTE on ~65% stored fraction (1.065x)
+      const solarMwdc = Math.round((dailyMwh * 1.065) / 5.5);
+
+      // Megablocks (20 MWh AC each) for reserveDays of continuous dark-factory autonomy
+      const totalBessMwh = Math.ceil((dailyMwh * reserveDays) / 20) * 20;
+      const megablocks = totalBessMwh / 20;
+      const megapack3s = megablocks * 4;
+      const bessAcres = (totalBessMwh / 248).toFixed(1);
+
+      // Optimal Hybrid Robotics scaling
+      const arms = Math.round(140 * modules * (0.92 + 0.15 * (fTrk + fS)));
+      const amrs = Math.round(90 * modules);
+      // Optimus Gen 3: slightly higher on Model S/Y (more interior trim/harnesses), lower on minimalist Cybercab
+      const optFactor = fCab * 0.78 + fY * 1.05 + fS * 1.25 + fTrk * 1.08;
+      const optimus = Math.round(200 * modules * optFactor);
+      const scara = Math.round(12 * (gwhCellsYr / 38.0));
+      const cranes = Math.max(2, Math.round(4 * modules));
+      const totalBots = arms + amrs + optimus + scara + cranes;
+
+      // Update Labels
+      document.getElementById('val-volume').textContent = vol.toLocaleString() + ' vehicles / yr';
+      document.getElementById('val-cybercab').textContent = `${Math.round(fCab * 100)}% (${Math.round(vol * fCab).toLocaleString()}/yr)`;
+      document.getElementById('val-modely').textContent = `${Math.round(fY * 100)}% (${Math.round(vol * fY).toLocaleString()}/yr)`;
+      document.getElementById('val-cybertruck').textContent = `${Math.round(fTrk * 100)}% (${Math.round(vol * fTrk).toLocaleString()}/yr)`;
+      document.getElementById('val-models').textContent = `${Math.round(fS * 100)}% (${Math.round(vol * fS).toLocaleString()}/yr)`;
+
+      document.getElementById('kpi-output').textContent = vol.toLocaleString() + ' / yr';
+      document.getElementById('kpi-takt').textContent = `${taktSec} s avg takt · ${modLabel}`;
+      document.getElementById('kpi-robots').textContent = `${totalBots.toLocaleString()} Units`;
+      document.getElementById('kpi-robots-sub').textContent = `${optimus} Optimus · ${arms} Arms · ${amrs} AMRs`;
+      document.getElementById('kpi-load').textContent = `${avgMw.toFixed(1)} MW`;
+      document.getElementById('kpi-solar').textContent = `${solarMwdc} MWdc Solar Required`;
+      document.getElementById('kpi-megablocks').textContent = `${megablocks} Blocks (${(totalBessMwh / 1000).toFixed(2)} GWh)`;
+      document.getElementById('kpi-acres').textContent = `${megapack3s} Megapack 3 · ${bessAcres} acres`;
+
+      document.getElementById('out-gwh').textContent = `${gwhCellsYr.toFixed(1)} GWh/yr`;
+      document.getElementById('out-kwh-veh').textContent = `${Math.round(kwhPerVeh)} kWh`;
+      document.getElementById('out-daily-mwh').textContent = `${Math.round(dailyMwh).toLocaleString()} MWh/d`;
+
+      const botRows = [
+        { name: 'Tesla Optimus Gen 3 (Humanoid, 22-DOF)', count: optimus, color: 'var(--primary)', why: '48V harnesses, soft trim, cell kitting & self-healing maintenance' },
+        { name: 'Heavy 6-Axis Industrial Arms (500–1,000 kg)', count: arms, color: 'var(--error)', why: 'Giga Press extraction, body-side/glazing mating & laser welding' },
+        { name: 'Universal Unboxed AMRs (3.5t Swerve-Drive)', count: amrs, color: 'var(--chart-1)', why: 'Dynamic batch-size-of-1 floor routing across all 4 models' },
+        { name: 'High-Speed SCARA / Delta Battery Robots', count: scara, color: 'var(--warning)', why: '>100 picks/min 4680 dry-cell stacking & tab welding' },
+        { name: '100-Ton Overhead Bridge Cranes & Die AGVs', count: cranes, color: 'var(--muted-foreground)', why: '<15 min automated Giga Press & stamping die swaps' }
+      ];
+      const maxBot = Math.max(...botRows.map(r => r.count), 1);
+      document.getElementById('robotics-bars').innerHTML = botRows.map(r => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs gap-2">
+            <span class="font-semibold">${r.name}</span>
+            <span class="font-mono font-bold">${r.count}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+            <div class="h-full rounded-full" style="width:${Math.max(4, (r.count / maxBot) * 100)}%; background:${r.color};"></div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">${r.why}</div>
+        </div>
+      `).join('');
+
+      latestState = { avgMw, dailyMwh, solarMwdc, totalBessMwh, megablocks, megapack3s, bessAcres, modules };
+      renderEnergyChart();
+    }
+
+    function renderEnergyChart() {
+      const { avgMw, solarMwdc, totalBessMwh, megablocks, megapack3s, bessAcres, modules } = latestState;
+      if (!avgMw) return;
+
+      const weatherFactor = currentWeather === 'clear' ? 1.0 : (currentWeather === 'partly' ? 0.68 : 0.28);
+      const hours = Array.from({ length: 25 }, (_, i) => i);
+
+      // Hourly solar curve (06:00 .. 19:00 bell curve peaking at 84% of DC nameplate AC output)
+      const solarMw = hours.map(h => {
+        if (h < 6 || h > 19) return 0;
+        const x = (h - 12.5) / 6.5;
+        return Math.max(0, solarMwdc * 0.84 * weatherFactor * Math.pow(Math.cos(x * Math.PI / 2), 1.45));
+      });
+
+      // Dark factory continuous load (gentle +/- 8% cycle variation across furnace/stamping shifts)
+      const loadMw = hours.map(h => avgMw * (0.96 + 0.08 * Math.sin((h / 24) * Math.PI * 4)));
+
+      // Simulate Megablock SoC starting at 68% at midnight (00:00)
+      const soc = [];
+      let energy = totalBessMwh * 0.68;
+      let minSoc = 100;
+      const rteSqrt = Math.sqrt(0.91);
+      for (let h = 0; h < 25; h++) {
+        const pct = Math.max(0, Math.min(100, (energy / totalBessMwh) * 100));
+        soc.push(pct);
+        if (pct < minSoc) minSoc = pct;
+        const net = solarMw[h] - loadMw[h];
+        if (net >= 0) {
+          energy = Math.min(totalBessMwh, energy + net * rteSqrt);
+        } else {
+          energy = Math.max(0, energy + net / rteSqrt);
+        }
+      }
+
+      // Update summary cards
+      const campusPv = (12.0 * Math.min(2, modules)).toFixed(1);
+      const parkPv = Math.max(0, Math.round(solarMwdc - Number(campusPv)));
+      const parkAcres = Math.round(parkPv * 4.0);
+      document.getElementById('e-solar-total').textContent = `${solarMwdc} MWdc`;
+      document.getElementById('e-solar-break').textContent =
+        `${campusPv} MWdc on-campus (roof + carports + strip) + ${parkPv} MWdc adjacent solar park (~${parkAcres} acres).`;
+
+      document.getElementById('e-bess-total').textContent = `${megablocks} Megablocks · ${totalBessMwh.toLocaleString()} MWh`;
+      document.getElementById('e-bess-break').textContent =
+        `20 on-campus primary (400 MWh) + ${Math.max(0, megablocks - 20)} expansion blocks · ${megapack3s} Megapack 3 units on ${bessAcres} acres (248 MWh/acre).`;
+
+      const minSocEl = document.getElementById('e-min-soc');
+      minSocEl.textContent = `${Math.round(minSoc)}% Min SoC`;
+      minSocEl.style.color = minSoc >= 15 ? 'var(--success)' : (minSoc > 2 ? 'var(--warning)' : 'var(--error)');
+      document.getElementById('e-status-note').textContent =
+        minSoc >= 15
+          ? '100% self-sustaining off-grid solar + Megablock cycle with Virtual Machine Mode grid-forming inertia.'
+          : (minSoc > 2
+              ? 'Low overcast buffer — Autobidder shifts peak casting cycles & maintains islanding without grid draw.'
+              : 'Multi-day storm deficit — increase Autonomy Reserve slider or draw renewable PPA via 230 kV substation tie.');
+
+      // Draw crisp responsive SVG chart
+      const W = 880, H = 310, padL = 56, padR = 52, padT = 22, padB = 38;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxMw = Math.max(solarMwdc * 0.9, avgMw * 2.2, 60);
+      const xOf = h => padL + (h / 24) * plotW;
+      const yMw = mw => padT + plotH - (mw / maxMw) * plotH;
+      const ySoc = p => padT + plotH - (p / 100) * plotH;
+
+      const solarPath = hours.map((h, i) => `${i === 0 ? 'M' : 'L'} ${xOf(h).toFixed(1)} ${yMw(solarMw[h]).toFixed(1)}`).join(' ');
+      const solarArea = `${solarPath} L ${xOf(24).toFixed(1)} ${(padT + plotH).toFixed(1)} L ${xOf(0).toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+      const loadPath = hours.map((h, i) => `${i === 0 ? 'M' : 'L'} ${xOf(h).toFixed(1)} ${yMw(loadMw[h]).toFixed(1)}`).join(' ');
+      const socPath = hours.map((h, i) => `${i === 0 ? 'M' : 'L'} ${xOf(h).toFixed(1)} ${ySoc(soc[h]).toFixed(1)}`).join(' ');
+
+      let gridHtml = '';
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        const mwLbl = Math.round(maxMw * (1 - i / 4));
+        const socLbl = Math.round(100 * (1 - i / 4));
+        gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 4" />`;
+        gridHtml += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${mwLbl}</text>`;
+        gridHtml += `<text x="${W - padR + 8}" y="${y + 4}" text-anchor="start" font-size="12" fill="var(--success)">${socLbl}%</text>`;
+      }
+      for (let h = 0; h <= 24; h += 4) {
+        const x = xOf(h);
+        gridHtml += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${String(h).padStart(2, '0')}:00</text>`;
+      }
+
+      document.getElementById('energy-svg').innerHTML = `
+        ${gridHtml}
+        <text x="14" y="${padT + plotH / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)" transform="rotate(-90 14 ${padT + plotH / 2})">Power (MW)</text>
+        <text x="${W - 10}" y="${padT + plotH / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success)" transform="rotate(90 ${W - 10} ${padT + plotH / 2})">Megablock SoC</text>
+        <path d="${solarArea}" fill="var(--warning)" fill-opacity="0.22" />
+        <path d="${solarPath}" fill="none" stroke="var(--warning)" stroke-width="2.5" />
+        <path d="${loadPath}" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="6 4" />
+        <path d="${socPath}" fill="none" stroke="var(--success)" stroke-width="3" />
+      `;
+    }
+
+    // Initialize default views
+    selectZone('unboxed');
+    setFlow('all');
+    recalc();
+  </script>
+</body>
+</html>

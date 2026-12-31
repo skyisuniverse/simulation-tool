@@ -1,5 +1,9 @@
 # Cars
 
+- [Autonomous Tesla Factory - CAD Model](../ideas/production/production-methodology/factories/autonomous-tesla-factory/autonomous-tesla-factory.md)
+
+  ![](../CAD-models/autonomous-tesla-factory/tmp/autonomous-tesla-factory-preview.jpg)
+
 - [Roadster CAD Model](../ideas/production/production-methodology/integrated-products/cars/tesla/roadster/roadster.md)
 
   ![](../CAD-models/test-text-to-cad-roadster-img/roadster-preview.webp)
