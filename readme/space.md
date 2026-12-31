@@ -41,6 +41,11 @@
 
   ![](../CAD-models/starbase-entirely-automated-with-robots-&-ai-agents/assets/starbase-aerial-masterplan.jpg)
 
+
+- [Autonomous Starship Production Site - CAD Model](../ideas/production/production-methodology/factories/autonomous-starship-production-site/autonomous-starship-production-site.md)
+
+  ![](../CAD-models/autonomous-starship-production-site/tmp/site_full_preview.png)
+
 - [Self-Propelled Modular Transporter (for Starships) - CAD Model](../ideas/production/production-methodology/bases/starbase/self-propelled-modular-transporter/self-propelled-modular-transporter.md)
 
   ![](../CAD-models/self-propelled-modular-transporter/tmp/booster_hero_final.png)
