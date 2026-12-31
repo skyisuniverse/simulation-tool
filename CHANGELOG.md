@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.26.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.25.0..v0.26.0) - 2026-12-31
+
+### 🚀 Features
+
+- **(autonomous-starship-production-site-CAD-model)**: Add a 3D CAD-model of an Autonomous Starship Production Site - ([1c4037e](https://github.com/skyisuniverse/simulation-tool/commit/1c4037e4fba0ea446183a59536c1289966c63acc))
+- **(autonomous-tesla-factory-CAD-model)**: Add a 3D CAD-model of an autonomous Tesla factory automated with robots - ([a46b40c](https://github.com/skyisuniverse/simulation-tool/commit/a46b40c8947eb4a8182114cbe9e2c722ebc4d453))
+- **(electromagnetic-starship-landing-pad-CAD-model)**: Add a 3D CAD-model of an Electromagnetic Starship Landing Pad - ([93c6766](https://github.com/skyisuniverse/simulation-tool/commit/93c676633617e13c2b3ea741601795156c452b00))
+- **(starlink-pez-dispenser-CAD-model)**: Add a 3D CAD-model of a Starlink PEZ-dispenser (Payload Deployment System) - ([89936bd](https://github.com/skyisuniverse/simulation-tool/commit/89936bd2b20cc7e52cbe5abf69b26299a8390110))
+
+### 📚 Documentation
+
+- **(techstack)**: Add docs on global agents rules for Antigravity - ([2ce0cc5](https://github.com/skyisuniverse/simulation-tool/commit/2ce0cc5ffd01a759cefef02f839bf24b357707a8))
+- **(techstack)**: Add docs on workspace agents rules for Antigravity - ([b1f1a2d](https://github.com/skyisuniverse/simulation-tool/commit/b1f1a2d270db7bba85df65502fa7bf6e07a59ffc))
+
+### ⚙️  Chore
+
+- **(release)**: V0.25.0 - ([9053c95](https://github.com/skyisuniverse/simulation-tool/commit/9053c95f21f7a4f400cb1d2fe90f77258cb06487))
+
 ## [0.25.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.24.0..v0.25.0) - 2026-12-30
 
 ### 🚀 Features
