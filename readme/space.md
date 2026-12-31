@@ -6,6 +6,10 @@
 
   ![](../CAD-models/test-text-to-cad-starship/tmp/final_leeward.png)
 
+- [Starlink PEZ-dispenser (Payload Deployment System) - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/starlink-pez-dispenser/starlink-pez-dispenser.md)
+
+  ![](../CAD-models/starlink-pez-dispenser/tmp/final_cutaway_preview.png)
+
 - [Starship Heatshield - CAD Model](../ideas/production/production-methodology/integrated-products/rockets/starship/components/heatshield/starship-heatshield.md)
 
   ![](../CAD-models/starship-heatshield/tmp/heatshield_hero.png)
