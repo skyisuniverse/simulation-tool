@@ -41,6 +41,9 @@
 
   ![](../CAD-models/starbase-entirely-automated-with-robots-&-ai-agents/assets/starbase-aerial-masterplan.jpg)
 
+- [Electromagnetic Starship Landing Pad - CAD Model](../ideas/production/production-methodology/bases/starbase/electromagnetic-starship-landing-pad/electromagnetic-starship-landing-pad.md)
+
+  ![](../CAD-models/electromagnetic-starship-landing-pad/tmp/electromagnetic-starship-landing-pad.jpg)
 
 - [Autonomous Starship Production Site - CAD Model](../ideas/production/production-methodology/factories/autonomous-starship-production-site/autonomous-starship-production-site.md)
 
