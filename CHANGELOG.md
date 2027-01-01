@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.28.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.27.0..v0.28.0) - 2027-01-01
+
+### 🚀 Features
+
+- **(starship-welding-machine-CAD-model)**: Add a 3D CAD-model of a Starship welding machine - ([de11954](https://github.com/skyisuniverse/simulation-tool/commit/de11954c377570211d897b857c9b21511d38d397))
+
+### ⚙️  Chore
+
+- **(release)**: V0.27.0 - ([09ca486](https://github.com/skyisuniverse/simulation-tool/commit/09ca4862c872b95ddd2c01173af7fcd251207050))
+
 ## [0.27.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.26.0..v0.27.0) - 2027-01-01
 
 ### 🚀 Features
