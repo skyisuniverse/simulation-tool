@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.27.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.26.0..v0.27.0) - 2027-01-01
+
+### 🚀 Features
+
+- **(starship-heatshield-servicing-drone-CAD-model)**: Add a 3D CAD-model of a Starship heatshield servicing drone - ([4c39a47](https://github.com/skyisuniverse/simulation-tool/commit/4c39a47250c68813c9e2a7d033b3b23590f65fa8))
+
+### ⚙️  Chore
+
+- **(release)**: V0.26.0 - ([8ee6c14](https://github.com/skyisuniverse/simulation-tool/commit/8ee6c148f63e5c480ed4cf5dae3b8780a9551106))
+
 ## [0.26.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.25.0..v0.26.0) - 2026-12-31
 
 ### 🚀 Features
