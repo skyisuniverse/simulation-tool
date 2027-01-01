@@ -41,6 +41,10 @@
 
   ![](../CAD-models/starbase-entirely-automated-with-robots-&-ai-agents/assets/starbase-aerial-masterplan.jpg)
 
+- [Starship welding machine - CAD Model](../ideas/production/production-methodology/bases/starbase/starship-welding-machine/starship-welding-machine.md)
+
+  ![](../CAD-models/starship-welding-machine/tmp/01_hero_front_preview.png)
+
 - [Starship heatshield servicing drone - CAD Model](../ideas/production/production-methodology/bases/starbase/starship-heatshield-servicing-drone/starship-heatshield-servicing-drone.md)
 
   ![](../CAD-models/starship-heatshield-servicing-drone/tmp/scene_hero_side.png)

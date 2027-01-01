@@ -1,0 +1,64 @@
+[
+  {
+    "input": "98a4b467-edc2-5865-a00a-cf19fed8c871",
+    "camera": "-38:22",
+    "preview": true,
+    "outputs": [{"path": "tmp/01_hero_front_preview.png", "width": 1600, "height": 1100}]
+  },
+  {
+    "input": "98a4b467-edc2-5865-a00a-cf19fed8c871",
+    "camera": "142:24",
+    "preview": true,
+    "outputs": [{"path": "tmp/02_hero_rear_preview.png", "width": 1600, "height": 1100}]
+  },
+  {
+    "input": "060a65a3-a26a-54f9-8a3e-a42515812fd7",
+    "camera": "-35:28",
+    "preview": true,
+    "outputs": [{"path": "tmp/03_empty_tooling_preview.png", "width": 1600, "height": 1100}]
+  },
+  {
+    "input": "98a4b467-edc2-5865-a00a-cf19fed8c871",
+    "camera": "-38:22",
+    "jointValues": "loading_retracted",
+    "display": {"mode": "solid"},
+    "outputs": [{"path": "tmp/04_pose_loading_retracted.png", "width": 1400, "height": 1000}]
+  },
+  {
+    "input": "98a4b467-edc2-5865-a00a-cf19fed8c871",
+    "camera": "-38:22",
+    "jointValues": "welding_longitudinal",
+    "display": {"mode": "solid"},
+    "outputs": [{"path": "tmp/05_pose_longitudinal.png", "width": 1400, "height": 1000}]
+  },
+  {
+    "input": "c2c5d63e-5e9f-5eae-801d-e812872be99d",
+    "camera": "-135:18",
+    "display": {"mode": "solid"},
+    "outputs": [{"path": "tmp/06_closeup_weld_head.png", "width": 1200, "height": 900}]
+  },
+  {
+    "input": "c354336b-1638-549e-a053-71d7acce2e16",
+    "camera": "45:18",
+    "display": {"mode": "solid"},
+    "outputs": [{"path": "tmp/07_closeup_planisher.png", "width": 1200, "height": 900}]
+  },
+  {
+    "input": "f328dc07-23f8-59cd-ae76-03ced8c17ec7",
+    "camera": "-35:26",
+    "display": {"mode": "solid"},
+    "outputs": [{"path": "tmp/08_closeup_mandrel.png", "width": 1400, "height": 1000}]
+  },
+  {
+    "input": "98a4b467-edc2-5865-a00a-cf19fed8c871",
+    "camera": "top",
+    "display": {"mode": "solid", "grid": true},
+    "outputs": [{"path": "tmp/09_top_plan.png", "width": 1400, "height": 1000}]
+  },
+  {
+    "input": "98a4b467-edc2-5865-a00a-cf19fed8c871",
+    "camera": "front",
+    "display": {"mode": "solid", "clip": {"enabled": true, "axis": "y", "at": 0, "invert": true}},
+    "outputs": [{"path": "tmp/10_section_cut_y.png", "width": 1600, "height": 1000}]
+  }
+]
