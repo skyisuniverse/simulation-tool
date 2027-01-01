@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.29.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.28.0..v0.29.0) - 2027-01-01
+
+### 🚀 Features
+
+- **(autonomous-greenhouse-CAD-model)**: Add a 3D CAD-model of autonomous greenhouse - ([69dfe65](https://github.com/skyisuniverse/simulation-tool/commit/69dfe6509422890b50ea2cc30d059d8a98857fd0))
+
+### ⚙️  Chore
+
+- **(release)**: V0.28.0 - ([d4e5b27](https://github.com/skyisuniverse/simulation-tool/commit/d4e5b27d139c3d1d33f3a1fcac230d7f99d0cded))
+
 ## [0.28.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.27.0..v0.28.0) - 2027-01-01
 
 ### 🚀 Features
