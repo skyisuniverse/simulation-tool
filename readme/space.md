@@ -41,6 +41,10 @@
 
   ![](../CAD-models/starbase-entirely-automated-with-robots-&-ai-agents/assets/starbase-aerial-masterplan.jpg)
 
+- [Starship heatshield servicing drone - CAD Model](../ideas/production/production-methodology/bases/starbase/starship-heatshield-servicing-drone/starship-heatshield-servicing-drone.md)
+
+  ![](../CAD-models/starship-heatshield-servicing-drone/tmp/scene_hero_side.png)
+
 - [Electromagnetic Starship Landing Pad - CAD Model](../ideas/production/production-methodology/bases/starbase/electromagnetic-starship-landing-pad/electromagnetic-starship-landing-pad.md)
 
   ![](../CAD-models/electromagnetic-starship-landing-pad/tmp/electromagnetic-starship-landing-pad.jpg)
