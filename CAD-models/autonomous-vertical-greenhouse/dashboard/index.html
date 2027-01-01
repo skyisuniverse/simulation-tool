@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELIOS-V600 — Autonomous Vertical Greenhouse Explorer</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0; }
+    .tab-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .zone-rect {
+      cursor: pointer;
+      transition: opacity 0.18s ease, stroke-width 0.18s ease;
+    }
+    .zone-rect:hover { opacity: 0.92; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            GAIA-OS v4.2 Autonomous
+          </span>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">30.0 m × 20.0 m × 8.0 m · 600 m² Hybrid ETFE/Glass</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">HELIOS-V600 Autonomous Vertical Greenhouse</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Interactive Facility Blueprint, SpectraSync-AI Photobiology Simulator, Humanoid Fleet Dispatch & Unit Economics</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0 text-center">
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Yield</div>
+          <div class="text-sm font-bold font-mono tabular-nums text-[var(--success)]">60.5 t/yr</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Water Saved</div>
+          <div class="text-sm font-bold font-mono tabular-nums text-[var(--primary)]">95.4%</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Humanoids</div>
+          <div class="text-sm font-bold font-mono tabular-nums">4× AGRO-H1</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Payback</div>
+          <div class="text-sm font-bold font-mono tabular-nums text-[var(--warning)]">3.88 yrs</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition" data-tab="blueprint" data-active="true">1. Facility Blueprint & Zones</button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition" data-tab="spectra" data-active="false">2. SpectraSync-AI Lighting</button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition" data-tab="swarm" data-active="false">3. GAIA-OS & Humanoid Fleet</button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition" data-tab="economics" data-active="false">4. Yield & Economics Modeler</button>
+    </nav>
+
+    <!-- ==================== TAB 1: BLUEPRINT & ZONES ==================== -->
+    <section id="panel-blueprint" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- SVG Floor Plan -->
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div>
+              <h2 class="text-sm font-semibold">Interactive 30 m × 20 m Floor Plan (Click Any Zone)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">5 Longitudinal Growing Rows · 4× 2.3 m Humanoid/SkyLift Aisles · Automated Air-Curtain Portals</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                <input id="toggle-robots" type="checkbox" checked class="accent-[var(--primary)]" /> Robotics
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                <input id="toggle-airflow" type="checkbox" checked class="accent-[var(--primary)]" /> HVAC/Airflow
+              </label>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <svg id="floorplan-svg" viewBox="0 0 920 600" class="w-full min-w-[600px] h-auto select-none">
+              <!-- Outer concrete slab -->
+              <rect x="20" y="36" width="880" height="536" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="2" />
+
+              <!-- North External HVAC Desiccant AHUs -->
+              <g id="layer-airflow">
+                <rect x="255" y="10" width="76" height="24" rx="4" fill="var(--secondary)" stroke="var(--chart-2)" stroke-width="1.5" />
+                <text x="293" y="26" text-anchor="middle" font-size="12" fill="var(--foreground)">AHU-1</text>
+                <rect x="495" y="10" width="76" height="24" rx="4" fill="var(--secondary)" stroke="var(--chart-2)" stroke-width="1.5" />
+                <text x="533" y="26" text-anchor="middle" font-size="12" fill="var(--foreground)">AHU-2</text>
+                <rect x="735" y="10" width="76" height="24" rx="4" fill="var(--secondary)" stroke="var(--chart-2)" stroke-width="1.5" />
+                <text x="773" y="26" text-anchor="middle" font-size="12" fill="var(--foreground)">AHU-3</text>
+                <!-- North supply trunk -->
+                <rect x="35" y="46" width="850" height="14" rx="6" fill="var(--chart-2)" fill-opacity="0.35" stroke="var(--chart-2)" stroke-width="1" />
+                <text x="460" y="57" text-anchor="middle" font-size="12" fill="var(--foreground)">North Laminar HVAC &amp; CO₂ Supply Manifold (950–1,150 ppm)</text>
+              </g>
+
+              <!-- Zone 0: X = 32..192 (5.5m) -->
+              <rect id="z-zone0" class="zone-rect" data-zone="zone0" x="32" y="66" width="160" height="494" rx="4" fill="var(--chart-2)" fill-opacity="0.16" stroke="var(--chart-2)" stroke-width="2" />
+              <text x="112" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">ZONE 0 (110 m²)</text>
+              <text x="112" y="105" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Ops, AI &amp; Docks</text>
+              <!-- Zone 0 internal blocks -->
+              <rect x="44" y="118" width="44" height="58" rx="3" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="66" y="151" text-anchor="middle" font-size="12" fill="var(--foreground)">AI</text>
+              <rect x="96" y="118" width="84" height="44" rx="3" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+              <text x="138" y="144" text-anchor="middle" font-size="12" fill="var(--foreground)">4× Docks</text>
+              <rect x="44" y="218" width="114" height="62" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="101" y="253" text-anchor="middle" font-size="12" fill="var(--foreground)">Optical Pack</text>
+              <rect x="44" y="315" width="114" height="72" rx="3" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+              <text x="101" y="355" text-anchor="middle" font-size="12" fill="var(--foreground)">Nursery</text>
+              <rect x="44" y="418" width="122" height="128" rx="4" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+              <circle cx="76" cy="456" r="18" fill="var(--chart-2)" fill-opacity="0.35" stroke="var(--chart-2)" />
+              <circle cx="128" cy="456" r="18" fill="var(--chart-1)" fill-opacity="0.35" stroke="var(--chart-1)" />
+              <circle cx="76" cy="508" r="18" fill="var(--secondary)" stroke="var(--border)" />
+              <circle cx="128" cy="508" r="18" fill="var(--secondary)" stroke="var(--border)" />
+              <text x="105" y="542" text-anchor="middle" font-size="12" fill="var(--foreground)">Fertigation</text>
+
+              <!-- Zone A: X = 198..428 (8.0m) -->
+              <rect id="z-zoneA" class="zone-rect" data-zone="zoneA" x="198" y="66" width="230" height="494" rx="4" fill="var(--success)" fill-opacity="0.14" stroke="var(--success)" stroke-width="2" />
+              <text x="313" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">ZONE A (160 m²)</text>
+              <text x="313" y="105" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Aeroponic Leafy · 24/0 LED</text>
+
+              <!-- Zone B: X = 434..664 (8.0m) -->
+              <rect id="z-zoneB" class="zone-rect" data-zone="zoneB" x="434" y="66" width="230" height="494" rx="4" fill="var(--chart-4)" fill-opacity="0.14" stroke="var(--chart-4)" stroke-width="2" />
+              <text x="549" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">ZONE B (160 m²)</text>
+              <text x="549" y="105" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">5-Tier Strawberries · NFT</text>
+
+              <!-- Zone C: X = 670..892 (8.5m) -->
+              <rect id="z-zoneC" class="zone-rect" data-zone="zoneC" x="670" y="66" width="222" height="494" rx="4" fill="var(--warning)" fill-opacity="0.14" stroke="var(--warning)" stroke-width="2" />
+              <text x="781" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">ZONE C (170 m²)</text>
+              <text x="781" y="105" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">High-Wire Tomatoes/Peppers</text>
+
+              <!-- 5 Growing Rows across Zones A, B, C -->
+              <g pointer-events="none">
+                <!-- Row Y centers: 138, 224, 310, 396, 482 -->
+                <g fill="var(--success)" fill-opacity="0.45" stroke="var(--success)" stroke-width="1">
+                  <rect x="216" y="122" width="194" height="32" rx="4" />
+                  <rect x="216" y="208" width="194" height="32" rx="4" />
+                  <rect x="216" y="294" width="194" height="32" rx="4" />
+                  <rect x="216" y="380" width="194" height="32" rx="4" />
+                  <rect x="216" y="466" width="194" height="32" rx="4" />
+                </g>
+                <g fill="var(--chart-4)" fill-opacity="0.42" stroke="var(--chart-4)" stroke-width="1">
+                  <rect x="452" y="122" width="194" height="32" rx="4" />
+                  <rect x="452" y="208" width="194" height="32" rx="4" />
+                  <rect x="452" y="294" width="194" height="32" rx="4" />
+                  <rect x="452" y="380" width="194" height="32" rx="4" />
+                  <rect x="452" y="466" width="194" height="32" rx="4" />
+                </g>
+                <g fill="var(--warning)" fill-opacity="0.42" stroke="var(--warning)" stroke-width="1">
+                  <rect x="688" y="122" width="186" height="32" rx="4" />
+                  <rect x="688" y="208" width="186" height="32" rx="4" />
+                  <rect x="688" y="294" width="186" height="32" rx="4" />
+                  <rect x="688" y="380" width="186" height="32" rx="4" />
+                  <rect x="688" y="466" width="186" height="32" rx="4" />
+                </g>
+              </g>
+
+              <!-- 4 Aisle Track Lines (Y = 181, 267, 353, 439) -->
+              <g stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.65" pointer-events="none">
+                <line x1="188" y1="181" x2="880" y2="181" />
+                <line x1="188" y1="267" x2="880" y2="267" />
+                <line x1="188" y1="353" x2="880" y2="353" />
+                <line x1="188" y1="439" x2="880" y2="439" />
+              </g>
+
+              <!-- Deployed Humanoid Robots, SkyLifts & AMRs -->
+              <g id="layer-robots">
+                <!-- H1 on SkyLift in Zone A Aisle 1 (bottom) -->
+                <rect x="282" y="424" width="46" height="30" rx="5" fill="var(--warning)" stroke="var(--foreground)" stroke-width="1.5" />
+                <circle cx="305" cy="439" r="10" fill="var(--primary)" stroke="var(--primary-foreground)" stroke-width="1.5" />
+                <text x="305" y="418" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">H1+Lift</text>
+
+                <!-- H2 on SkyLift in Zone B Aisle 2 -->
+                <rect x="520" y="338" width="46" height="30" rx="5" fill="var(--warning)" stroke="var(--foreground)" stroke-width="1.5" />
+                <circle cx="543" cy="353" r="10" fill="var(--primary)" stroke="var(--primary-foreground)" stroke-width="1.5" />
+                <text x="543" y="332" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">H2+Lift</text>
+
+                <!-- H3 Ground in Zone C Aisle 3 + AMR 1 -->
+                <circle cx="786" cy="267" r="11" fill="var(--primary)" stroke="var(--primary-foreground)" stroke-width="1.5" />
+                <text x="786" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">H3</text>
+                <rect x="720" y="256" width="34" height="22" rx="4" fill="var(--success)" stroke="var(--foreground)" stroke-width="1.5" />
+                <text x="737" y="294" text-anchor="middle" font-size="12" fill="var(--foreground)">AMR-1</text>
+
+                <!-- AMR 2 in Aisle 4 -->
+                <rect x="218" y="170" width="34" height="22" rx="4" fill="var(--success)" stroke="var(--foreground)" stroke-width="1.5" />
+                <text x="235" y="206" text-anchor="middle" font-size="12" fill="var(--foreground)">AMR-2</text>
+
+                <!-- H4 Docked in Zone 0 -->
+                <circle cx="116" cy="144" r="9" fill="var(--primary)" stroke="var(--primary-foreground)" stroke-width="1.5" />
+                <text x="116" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">H4</text>
+              </g>
+
+              <!-- Scale bar -->
+              <line x1="32" y1="586" x2="892" y2="586" stroke="var(--muted-foreground)" stroke-width="1.5" />
+              <text x="462" y="596" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Total Length X = 30.0 m (5.5 m + 8.0 m + 8.0 m + 8.5 m) · Width Y = 20.0 m · Ridge H = 8.0 m</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Zone Detail Inspector -->
+        <aside id="zone-detail" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2">
+            <h3 id="zd-title" class="text-base font-bold">Zone A — Aeroponic Leafy Greens</h3>
+            <span id="zd-area" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">160 m²</span>
+          </div>
+          <p id="zd-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+          <div id="zd-metrics" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Key Tech &amp; Autonomous Tasks</div>
+            <ul id="zd-bullets" class="space-y-1.5 text-xs text-[var(--foreground)] list-disc pl-4"></ul>
+          </div>
+          <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap gap-1.5">
+            <button class="zone-pill px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)]" data-pick="zone0">Zone 0</button>
+            <button class="zone-pill px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)]" data-pick="zoneA">Zone A</button>
+            <button class="zone-pill px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)]" data-pick="zoneB">Zone B</button>
+            <button class="zone-pill px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)]" data-pick="zoneC">Zone C</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SPECTRASYNC-AI LIGHTING ==================== -->
+    <section id="panel-spectra" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-sm font-semibold">SpectraSync-AI 8-Band Autonomous Continuous Lighting Simulator</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Real-time solar DLI compensation, PAM chlorophyll fluorescence ($F_v/F_m$) feedback &amp; dynamic circadian spectrum recipes</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="spec-zone" class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--foreground)]">
+              <option value="A">Zone A — Leafy Greens (24/0 Continuous Circadian)</option>
+              <option value="B">Zone B — Strawberries (17h + 405nm Pathogen Pulse)</option>
+              <option value="C">Zone C — Tomatoes/Peppers (18h + 525nm Night Vision)</option>
+            </select>
+            <select id="spec-stage" class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--foreground)]">
+              <option value="veg">Vegetative Biomass Velocity</option>
+              <option value="finish">72h Pre-Harvest Flavor / Brix Finish (+UV/Blue)</option>
+            </select>
+            <button id="spec-play" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Play 24h</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <label class="space-y-1">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">Local Time of Day</span>
+              <span id="lbl-hour" class="font-mono font-semibold">14:00</span>
+            </div>
+            <input id="spec-hour" type="range" min="0" max="23.5" step="0.5" value="14" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">Cloud Cover (Solar Attenuation)</span>
+              <span id="lbl-cloud" class="font-mono font-semibold">25%</span>
+            </div>
+            <input id="spec-cloud" type="range" min="0" max="95" step="5" value="25" class="w-full accent-[var(--primary)]" />
+          </label>
+        </div>
+
+        <!-- Telemetry Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Solar PPFD (ETFE)</div>
+            <div id="stat-solar" class="text-base font-bold font-mono tabular-nums text-[var(--warning)]">0</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">SpectraSync LED</div>
+            <div id="stat-led" class="text-base font-bold font-mono tabular-nums text-[var(--primary)]">0</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Target Daily DLI</div>
+            <div id="stat-dli" class="text-base font-bold font-mono tabular-nums text-[var(--success)]">0</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-xs text-[var(--muted-foreground)]">PSII Quantum Fv/Fm</div>
+            <div id="stat-fvfm" class="text-base font-bold font-mono tabular-nums">0.82</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5 col-span-2 sm:col-span-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Active Mode</div>
+            <div id="stat-mode" class="text-xs font-semibold pt-1">Active</div>
+          </div>
+        </div>
+
+        <!-- Dual Canvas Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="text-xs font-semibold">Live 8-Channel Spectral Distribution (310 nm – 730 nm)</div>
+            <canvas id="canvas-spectrum" height="230" class="w-full block"></canvas>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="text-xs font-semibold">24-Hour Solar + Autonomous LED Compensation Curve</div>
+            <canvas id="canvas-dli" height="230" class="w-full block"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GAIA-OS & HUMANOID FLEET ==================== -->
+    <section id="panel-swarm" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-sm font-semibold">GAIA-OS 7-Agent Collaborative Core &amp; Live Humanoid Fleet Simulation</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Inject an operational scenario to observe closed-loop multi-agent coordination across humanoids, lifts, LEDs &amp; climate</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button class="scen-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]" data-scen="normal">Normal 24/7</button>
+            <button class="scen-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)]" data-scen="cloud">Cloud Surge</button>
+            <button class="scen-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)]" data-scen="botrytis">Botrytis Pre-Alert</button>
+            <button class="scen-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)]" data-scen="harvest">Morning Harvest Rush</button>
+            <button class="scen-btn px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)]" data-scen="nozzle">Nozzle Drop (Zone A)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Animated Fleet Canvas -->
+          <div class="lg:col-span-2 bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-semibold">Live Aisle Kinematics — 4× AGRO-H1, 4× SkyLift-V5, 2× CrateBot-C2</span>
+              <span id="fleet-status-badge" class="font-mono text-[var(--success)]">95.8% Fleet Availability</span>
+            </div>
+            <canvas id="canvas-fleet" height="310" class="w-full block"></canvas>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-1" id="robot-cards"></div>
+          </div>
+
+          <!-- 7-Agent Decision Stream -->
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-2.5 flex flex-col">
+            <div class="text-xs font-semibold border-b border-[var(--card-border)] pb-1.5">GAIA-OS Active Agent Decisions</div>
+            <div id="agent-log" class="space-y-2 text-xs flex-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: YIELD & ECONOMICS ==================== -->
+    <section id="panel-economics" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-5">
+        <div class="border-b border-[var(--card-border)] pb-3">
+          <h2 class="text-sm font-semibold">Yield, Resource Circularity &amp; Unit Economics Modeler</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Adjust local power cost, climate solar gain, market pricing &amp; multi-module campus scale to evaluate ROI</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <label class="space-y-1">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Electricity Rate</span><span id="e-lbl-kwh" class="font-mono font-semibold">$0.11/kWh</span></div>
+            <input id="e-kwh" type="range" min="0.05" max="0.24" step="0.01" value="0.11" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Solar Climate Offset</span><span id="e-lbl-sun" class="font-mono font-semibold">42% DLI</span></div>
+            <input id="e-sun" type="range" min="20" max="65" step="2" value="42" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Blended Price Multiplier</span><span id="e-lbl-price" class="font-mono font-semibold">1.00×</span></div>
+            <input id="e-price" type="range" min="0.75" max="1.35" step="0.05" value="1.00" class="w-full accent-[var(--primary)]" />
+          </label>
+          <label class="space-y-1">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Campus Scale</span><span id="e-lbl-scale" class="font-mono font-semibold">1× (600 m²)</span></div>
+            <input id="e-scale" type="range" min="1" max="3" step="1" value="1" class="w-full accent-[var(--primary)]" />
+          </label>
+        </div>
+
+        <!-- KPI Summary Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Annual Yield</div>
+            <div id="k-yield" class="text-lg font-bold font-mono tabular-nums text-[var(--success)]">60.5 t</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Turnkey CAPEX</div>
+            <div id="k-capex" class="text-lg font-bold font-mono tabular-nums">$1.92M</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Gross Revenue</div>
+            <div id="k-rev" class="text-lg font-bold font-mono tabular-nums text-[var(--primary)]">$774k</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Annual OPEX</div>
+            <div id="k-opex" class="text-lg font-bold font-mono tabular-nums">$278k</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Annual EBITDA</div>
+            <div id="k-ebitda" class="text-lg font-bold font-mono tabular-nums text-[var(--success)]">$495k</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Simple Payback</div>
+            <div id="k-payback" class="text-lg font-bold font-mono tabular-nums text-[var(--warning)]">3.88 yr</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
+            <div class="text-xs font-semibold">CAPEX Allocation Breakdown</div>
+            <div id="capex-bars" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
+            <div class="text-xs font-semibold">Sustainability &amp; Unit Efficiency Metrics</div>
+            <div id="sust-cards" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ---------- Theme Helper ----------
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888888';
+    }
+
+    // ---------- Tab Navigation ----------
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    let activeTab = 'blueprint';
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        tabBtns.forEach(b => b.dataset.active = (b === btn ? 'true' : 'false'));
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== 'panel-' + activeTab));
+        if (activeTab === 'spectra') drawSpectra();
+        if (activeTab === 'swarm') drawFleet();
+      });
+    });
+
+    // ---------- TAB 1: BLUEPRINT ZONE INSPECTOR ----------
+    const ZONE_DATA = {
+      zone0: {
+        title: 'Zone 0 — Ops, Fertigation & AI Core',
+        area: '110 m² (5.5 × 20 m)',
+        desc: 'ISO Class 7 positive-pressure bio-cleanroom headhouse unifying closed-loop water reclamation, seedling propagation, optical grading, local Edge AI compute, and 24/7 humanoid fleet maintenance.',
+        metrics: [
+          ['Air Pressure', '+15 Pa HEPA H14'],
+          ['Edge Compute', '8,000+ FP8 TOPS'],
+          ['Water Recovery', '95.4% Closed Loop'],
+          ['Battery Swap', '90 s Autonomous']
+        ],
+        bullets: [
+          '4× main RO / condensate / A-B tanks + solid-state ISE single-ion injectors + UV-C/ozone + ultrasonic nanobubble DO (24 ppm).',
+          'Twin liquid-cooled GAIA-OS server cabinets running Digital Twin, MPC/RL, and SIL-2 deterministic safety PLC.',
+          '4-bay inductive humanoid charging & hot-swap battery magazine + modular self-sterilizing tool carousel.',
+          'Automated optical hyperspectral quality grading conveyor & 4 °C cold-chain dispatch airlock.'
+        ]
+      },
+      zoneA: {
+        title: 'Zone A — Aeroponic Leafy Greens & Herbs',
+        area: '160 m² (8.0 × 20 m)',
+        desc: 'Ultra-high-density vertical High-Pressure Aeroponics (HPA) growing butterhead/romaine lettuce, spinach, kale, Genovese basil, and cilantro under true 24/0 circadian-modulated continuous LED light.',
+        metrics: [
+          ['Vertical Columns', '70 × 4.6 m HPA'],
+          ['Active Sites', '~3,800 Plant Ports'],
+          ['Lighting Regime', '24/0 · 18.5 DLI'],
+          ['Annual Output', '31,500 kg / yr']
+        ],
+        bullets: [
+          '6–8 bar ruby-orifice 50 μm nutrient mist (5 s ON / 180 s OFF) with automatic gravity-drip fail-safe backup.',
+          'Liquid-cooled vertical 8-band LED bars sit 120 mm from canopy; 72h pre-harvest UV-A/Blue boost elevates antioxidants & aroma.',
+          'Live PAM chlorophyll fluorescence sensors dim individual meters instantly if PSII efficiency dips, preventing tip-burn.',
+          'AGRO-H1 rides SkyLift-V5 up to 5.7 m reach to transplant seedlings, harvest whole crisp heads, and flush mist nozzles.'
+        ]
+      },
+      zoneB: {
+        title: 'Zone B — Everbearing Strawberry Racks',
+        area: '160 m² (8.0 × 20 m)',
+        desc: '5-tier cascading NFT / aeroponic-root racks engineered specifically for robotic harvesting, combining daytime solar+LED intensity with cool 14 °C nights for extraordinary 12–13.5 °Bx sweetness.',
+        metrics: [
+          ['Gutter Length', '465 m (5×5×3 Tiers)'],
+          ['Active Crowns', '2,560 Everbearing'],
+          ['Climate Split', '21 °C Day / 14 °C Night'],
+          ['Annual Output', '10,200 kg / yr']
+        ],
+        bullets: [
+          'Contoured outer truss rails present ripe berries cleanly over the aisle for zero-occlusion stereo vision.',
+          'AGRO-H1 16-DOF GelSight tactile hands apply 0.05 N controlled force with <0.3% bruising rate.',
+          'Midday ultrasonic buzz-pollination wand achieves >97% fruit set without winter bumblebee colony collapse.',
+          'Nocturnal low-dose 405 nm antimicrobial blue / 222 nm far-UVC pulses suppress Botrytis spores with zero fungicides.'
+        ]
+      },
+      zoneC: {
+        title: 'Zone C — High-Wire Fruiting Vines',
+        area: '170 m² (8.5 × 20 m)',
+        desc: 'High-wire precision drip hydroponics on biodegradable buffered coco-coir slabs for cherry tomatoes, sweet mini-peppers, and mini-cucumbers, illuminated by overhead + 3-level vertical inter-canopy LEDs.',
+        metrics: [
+          ['Trellis Height', '4.8 m High-Wire'],
+          ['Active Vines', '680 Indeterminate'],
+          ['Lighting Regime', '18h · 29 DLI + 525nm'],
+          ['Annual Output', '18,800 kg / yr']
+        ],
+        bullets: [
+          'Inter-canopy liquid-cooled LED bars penetrate dense foliage to ripen lower fruit trusses evenly.',
+          'Nocturnal low-intensity 525 nm green/IR vision illumination allows 24/7 humanoid pruning & harvesting without disrupting tomato circadian clocks.',
+          'Self-sterilizing induction-heated + UV-C micro-pruning shears eliminate Tobamovirus transmission between vines.',
+          'Slab load-cells + leachate ISE sensors hold drain fraction at 22% with 100% sterilized recirculation.'
+        ]
+      }
+    };
+
+    function selectZone(key) {
+      const d = ZONE_DATA[key];
+      document.getElementById('zd-title').textContent = d.title;
+      document.getElementById('zd-area').textContent = d.area;
+      document.getElementById('zd-desc').textContent = d.desc;
+      document.getElementById('zd-metrics').innerHTML = d.metrics.map(([k, v]) => `
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2">
+          <div class="text-[var(--muted-foreground)]">${k}</div>
+          <div class="font-mono font-semibold text-[var(--foreground)] mt-0.5">${v}</div>
+        </div>`).join('');
+      document.getElementById('zd-bullets').innerHTML = d.bullets.map(b => `<li>${b}</li>`).join('');
+      document.querySelectorAll('.zone-rect').forEach(r => {
+        r.setAttribute('stroke-width', r.dataset.zone === key ? '4' : '2');
+        r.setAttribute('fill-opacity', r.dataset.zone === key ? '0.26' : '0.13');
+      });
+    }
+    document.querySelectorAll('.zone-rect').forEach(el => el.addEventListener('click', () => selectZone(el.dataset.zone)));
+    document.querySelectorAll('.zone-pill').forEach(el => el.addEventListener('click', () => selectZone(el.dataset.pick)));
+    document.getElementById('toggle-robots').addEventListener('change', e => {
+      document.getElementById('layer-robots').style.display = e.target.checked ? '' : 'none';
+    });
+    document.getElementById('toggle-airflow').addEventListener('change', e => {
+      document.getElementById('layer-airflow').style.display = e.target.checked ? '' : 'none';
+    });
+    selectZone('zoneA');
+
+    // ---------- TAB 2: SPECTRASYNC-AI SIMULATOR ----------
+    const specZone = document.getElementById('spec-zone');
+    const specStage = document.getElementById('spec-stage');
+    const specHour = document.getElementById('spec-hour');
+    const specCloud = document.getElementById('spec-cloud');
+    const specPlay = document.getElementById('spec-play');
+    let playTimer = null;
+
+    function solarPPFDAt(hour, cloudPct) {
+      if (hour < 6 || hour > 19.5) return 0;
+      const sunNorm = Math.sin(((hour - 6) / 13.5) * Math.PI);
+      const peakClearETFE = 920; // After 94% ETFE & 16% PV louvers
+      return Math.max(0, peakClearETFE * Math.pow(sunNorm, 1.35) * (1 - 0.78 * (cloudPct / 100)));
+    }
+
+    function zonePhotobiology(zone, hour, cloudPct, stage) {
+      const solar = solarPPFDAt(hour, cloudPct);
+      let targetPPFD = 0, targetDLI = 18.5, mode = 'Active Photosynthesis';
+      if (zone === 'A') {
+        // 24/0 circadian ripple (185..240 umol)
+        const ripple = 212 + 26 * Math.sin(((hour - 7) / 24) * 2 * Math.PI);
+        targetPPFD = ripple;
+        targetDLI = 18.5;
+        mode = (hour >= 22 || hour < 5) ? '24/0 Nocturnal Continuous Ripple' : '24/0 Solar-Blended Continuous';
+      } else if (zone === 'B') {
+        // 17h primary (05:00 - 22:00) + nocturnal 405nm anti-Botrytis pulse (01:00 - 03:00)
+        targetDLI = 22.0;
+        if (hour >= 5 && hour < 22) {
+          targetPPFD = 360;
+          mode = solar > 200 ? 'Solar Priority + Dynamic Fill' : 'High-Brix Red/Blue Fill';
+        } else if (hour >= 1 && hour < 3) {
+          targetPPFD = 18;
+          mode = '405nm / Far-UVC Anti-Botrytis Pulse';
+        } else {
+          targetPPFD = 0;
+          mode = 'Cool 14 °C Sugar Accumulation Rest';
+        }
+      } else {
+        // Zone C: 18h (04:30 - 22:30) + EOD far-red + nocturnal 525nm green vision
+        targetDLI = 29.0;
+        if (hour >= 4.5 && hour < 22) {
+          targetPPFD = 460;
+          mode = solar > 260 ? 'Solar + Inter-Canopy Fill' : 'Full Overhead + Inter-Canopy';
+        } else if (hour >= 22 && hour < 22.5) {
+          targetPPFD = 45;
+          mode = '730nm Far-Red EOD Phytochrome Reset';
+        } else {
+          targetPPFD = 12;
+          mode = '525nm Green/IR Robot Vision (Circadian-Safe)';
+        }
+      }
+
+      const led = Math.max(0, targetPPFD - Math.min(solar, targetPPFD * 0.92));
+      const total = solar + led;
+      // PSII quantum yield Fv/Fm stays optimal ~0.81-0.84 under SpectraSync bio-feedback
+      const fvfm = Math.max(0.76, Math.min(0.84, 0.835 - Math.max(0, (total - 650) * 0.00012)));
+
+      // 8 spectral channel intensities (normalized 0..100)
+      let ch;
+      if (mode.includes('Anti-Botrytis')) {
+        ch = [25, 40, 88, 5, 5, 5, 0, 100];
+      } else if (mode.includes('525nm')) {
+        ch = [0, 0, 0, 85, 10, 0, 0, 0];
+      } else if (mode.includes('Far-Red EOD')) {
+        ch = [0, 0, 0, 0, 5, 18, 95, 0];
+      } else if (targetPPFD === 0) {
+        ch = [0, 0, 0, 0, 0, 0, 0, 0];
+      } else {
+        const boost = stage === 'finish';
+        ch = [
+          boost ? 32 : 8,     // 310 UV-B
+          boost ? 55 : 18,    // 385 UV-A
+          boost ? 88 : 56,    // 450 Royal Blue
+          38,                 // 505 Cyan/Green
+          52,                 // 560 Broad White
+          boost ? 76 : 96,    // 660 Deep Red
+          zone === 'C' ? 42 : 28, // 730 Far-Red
+          12                  // 405 Antimicrobial
+        ];
+        const scale = Math.min(1, Math.max(0.25, led / 320));
+        ch = ch.map(v => Math.round(v * scale));
+      }
+      return { solar: Math.round(solar), led: Math.round(led), targetDLI, fvfm, mode, ch };
+    }
+
+    function drawSpectra() {
+      const z = specZone.value;
+      const st = specStage.value;
+      const hr = parseFloat(specHour.value);
+      const cl = parseFloat(specCloud.value);
+
+      const hh = String(Math.floor(hr)).padStart(2, '0');
+      const mm = hr % 1 === 0.5 ? '30' : '00';
+      document.getElementById('lbl-hour').textContent = `${hh}:${mm}`;
+      document.getElementById('lbl-cloud').textContent = `${cl}%`;
+
+      const res = zonePhotobiology(z, hr, cl, st);
+      document.getElementById('stat-solar').textContent = `${res.solar} μmol`;
+      document.getElementById('stat-led').textContent = `${res.led} μmol`;
+      document.getElementById('stat-dli').textContent = `${res.targetDLI} mol/m²/d`;
+      document.getElementById('stat-fvfm').textContent = res.fvfm.toFixed(3);
+      document.getElementById('stat-mode').textContent = res.mode;
+
+      // Canvas 1: 8-Band Spectrum
+      const c1 = document.getElementById('canvas-spectrum');
+      const dpr = window.devicePixelRatio || 1;
+      const w1 = c1.clientWidth || 440;
+      const h1 = 230;
+      c1.width = w1 * dpr; c1.height = h1 * dpr;
+      const ctx1 = c1.getContext('2d');
+      ctx1.scale(dpr, dpr);
+      ctx1.clearRect(0, 0, w1, h1);
+
+      const fg = cssVar('--foreground');
+      const muted = cssVar('--muted-foreground');
+      const border = cssVar('--border');
+
+      const bands = [
+        { nm: '310', name: 'UV-B', col: '#9333ea' },
+        { nm: '385', name: 'UV-A', col: '#6366f1' },
+        { nm: '405', name: 'Bio', col: '#4f46e5' },
+        { nm: '450', name: 'Blue', col: '#2563eb' },
+        { nm: '505', name: 'Cyan', col: '#10b981' },
+        { nm: '560', name: 'Wht', col: '#eab308' },
+        { nm: '660', name: 'Red', col: '#ef4444' },
+        { nm: '730', name: 'FR', col: '#991b1b' }
+      ];
+      const vals = [res.ch[0], res.ch[1], res.ch[7], res.ch[2], res.ch[3], res.ch[4], res.ch[5], res.ch[6]];
+
+      const padL = 36, padR = 14, padT = 18, padB = 42;
+      const chartW = w1 - padL - padR, chartH = h1 - padT - padB;
+
+      ctx1.strokeStyle = border; ctx1.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (chartH * g) / 4;
+        ctx1.beginPath(); ctx1.moveTo(padL, y); ctx1.lineTo(w1 - padR, y); ctx1.stroke();
+      }
+
+      const barGap = 8;
+      const barW = Math.max(18, (chartW - barGap * (bands.length + 1)) / bands.length);
+      bands.forEach((b, i) => {
+        const x = padL + barGap + i * (barW + barGap);
+        const bh = (vals[i] / 100) * chartH;
+        const y = padT + chartH - bh;
+        ctx1.fillStyle = b.col;
+        ctx1.beginPath();
+        ctx1.roundRect(x, y, barW, Math.max(2, bh), [4, 4, 0, 0]);
+        ctx1.fill();
+
+        ctx1.fillStyle = fg; ctx1.font = '12px ui-monospace, monospace'; ctx1.textAlign = 'center';
+        if (vals[i] > 0) ctx1.fillText(vals[i] + '%', x + barW / 2, y - 4);
+        ctx1.fillStyle = muted; ctx1.font = '12px sans-serif';
+        ctx1.fillText(b.name, x + barW / 2, h1 - 22);
+        ctx1.fillText(b.nm, x + barW / 2, h1 - 7);
+      });
+
+      // Canvas 2: 24h Solar + LED Curve
+      const c2 = document.getElementById('canvas-dli');
+      const w2 = c2.clientWidth || 440;
+      const h2 = 230;
+      c2.width = w2 * dpr; c2.height = h2 * dpr;
+      const ctx2 = c2.getContext('2d');
+      ctx2.scale(dpr, dpr);
+      ctx2.clearRect(0, 0, w2, h2);
+
+      const pL = 42, pR = 14, pT = 18, pB = 34;
+      const cw = w2 - pL - pR, ch2 = h2 - pT - pB;
+      const maxY = 950;
+
+      ctx2.strokeStyle = border; ctx2.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const y = pT + (ch2 * g) / 4;
+        ctx2.beginPath(); ctx2.moveTo(pL, y); ctx2.lineTo(w2 - pR, y); ctx2.stroke();
+        ctx2.fillStyle = muted; ctx2.font = '12px ui-monospace, monospace'; ctx2.textAlign = 'right';
+        ctx2.fillText(Math.round(maxY * (1 - g / 4)), pL - 6, y + 4);
+      }
+
+      // Draw solar filled area
+      const warnCol = cssVar('--warning');
+      const primCol = cssVar('--primary');
+      ctx2.beginPath();
+      for (let h = 0; h <= 24; h += 0.5) {
+        const x = pL + (h / 24) * cw;
+        const s = zonePhotobiology(z, h, cl, st).solar;
+        const y = pT + ch2 - (s / maxY) * ch2;
+        if (h === 0) ctx2.moveTo(x, pT + ch2);
+        ctx2.lineTo(x, y);
+      }
+      ctx2.lineTo(pL + cw, pT + ch2); ctx2.closePath();
+      ctx2.fillStyle = warnCol; ctx2.globalAlpha = 0.28; ctx2.fill(); ctx2.globalAlpha = 1;
+
+      // Draw LED compensation curve
+      ctx2.beginPath();
+      for (let h = 0; h <= 24; h += 0.5) {
+        const x = pL + (h / 24) * cw;
+        const l = zonePhotobiology(z, h, cl, st).led;
+        const y = pT + ch2 - (l / maxY) * ch2;
+        if (h === 0) ctx2.moveTo(x, y); else ctx2.lineTo(x, y);
+      }
+      ctx2.strokeStyle = primCol; ctx2.lineWidth = 2.5; ctx2.stroke();
+
+      // Current hour vertical cursor
+      const cx = pL + (hr / 24) * cw;
+      ctx2.strokeStyle = fg; ctx2.lineWidth = 1.5; ctx2.setLineDash([4, 3]);
+      ctx2.beginPath(); ctx2.moveTo(cx, pT); ctx2.lineTo(cx, pT + ch2); ctx2.stroke();
+      ctx2.setLineDash([]);
+
+      // X axis labels
+      ctx2.fillStyle = muted; ctx2.font = '12px ui-monospace, monospace'; ctx2.textAlign = 'center';
+      [0, 6, 12, 18, 24].forEach(h => {
+        ctx2.fillText(`${String(h).padStart(2, '0')}h`, pL + (h / 24) * cw, h2 - 10);
+      });
+      // Legend
+      ctx2.textAlign = 'left';
+      ctx2.fillStyle = warnCol; ctx2.fillRect(pL + 6, pT + 4, 10, 10);
+      ctx2.fillStyle = fg; ctx2.fillText('Solar ETFE', pL + 20, pT + 13);
+      ctx2.fillStyle = primCol; ctx2.fillRect(pL + 106, pT + 4, 10, 10);
+      ctx2.fillStyle = fg; ctx2.fillText('SpectraSync LED', pL + 120, pT + 13);
+    }
+
+    [specZone, specStage, specHour, specCloud].forEach(el => el.addEventListener('input', drawSpectra));
+    specPlay.addEventListener('click', () => {
+      if (playTimer) {
+        clearInterval(playTimer); playTimer = null;
+        specPlay.textContent = 'Play 24h';
+      } else {
+        specPlay.textContent = 'Pause';
+        playTimer = setInterval(() => {
+          let v = (parseFloat(specHour.value) + 0.5) % 24;
+          specHour.value = v;
+          drawSpectra();
+        }, 260);
+      }
+    });
+
+    // ---------- TAB 3: GAIA-OS & HUMANOID FLEET SIMULATION ----------
+    const SCENARIOS = {
+      normal: {
+        badge: '95.8% Fleet Availability · Optimal',
+        robots: [
+          { id: 'AGRO-H1-01', aisle: 0, x: 0.34, vx: 0.0009, z: '2.1m Lift', soc: 84, task: 'Harvesting Zone A Lettuce' },
+          { id: 'AGRO-H1-02', aisle: 1, x: 0.58, vx: -0.0007, z: '1.4m Lift', soc: 71, task: 'Picking Zone B Berries' },
+          { id: 'AGRO-H1-03', aisle: 2, x: 0.84, vx: 0.0006, z: '0.0m Gnd', soc: 63, task: 'Pruning Zone C Vines' },
+          { id: 'AGRO-H1-04', aisle: 3, x: 0.11, vx: 0.0, z: 'Zone 0 Dock', soc: 98, task: '90s Battery Swap Done' }
+        ],
+        logs: [
+          ['OrchestratorAgent', 'Daily target 166 kg on schedule; staggered seeding batch #412 queued.'],
+          ['LightingAgent', 'Zone A holding 215 μmol/m²/s (Fv/Fm = 0.832); PV louvers exporting 21 kW.'],
+          ['ClimateAgent', 'Zone B VPD locked at 0.88 kPa; thermal buffer at 78% heat charge.'],
+          ['FertigationAgent', 'ISE single-ion loop nominal: NO₃ 142 ppm, K 218 ppm, DO 23.8 mg/L.'],
+          ['FleetAgent', 'CrateBot-C2-02 dispatched to Aisle 2 for strawberry tote handoff in 40 s.']
+        ]
+      },
+      cloud: {
+        badge: 'Solar Drop Detected (-68%) · Compensating',
+        robots: [
+          { id: 'AGRO-H1-01', aisle: 0, x: 0.38, vx: 0.0008, z: '2.4m Lift', soc: 81, task: 'Transplanting Zone A' },
+          { id: 'AGRO-H1-02', aisle: 1, x: 0.62, vx: 0.0007, z: '2.2m Lift', soc: 69, task: 'Ultrasonic Pollination' },
+          { id: 'AGRO-H1-03', aisle: 2, x: 0.80, vx: -0.0006, z: '1.8m Lift', soc: 60, task: 'Tomato Truss Support' },
+          { id: 'AGRO-H1-04', aisle: 3, x: 0.28, vx: 0.001, z: '0.0m Gnd', soc: 95, task: 'Deploying to Zone A' }
+        ],
+        logs: [
+          ['LightingAgent', 'Sky-cam predicted cumulo-nimbus cloud bank 4 min ahead; ramped 8-band LEDs +290 μmol/m²/s seamlessly!'],
+          ['ClimateAgent', 'Pneumatic ETFE middle shade foil retracted to 0.78 SHGC to maximize diffuse sky gain.'],
+          ['OrchestratorAgent', '120 kWh LFP BESS discharging 35 kW to shave peak utility demand charge.'],
+          ['FertigationAgent', 'Transpiration slowed 14%; aeroponic mist interval widened 165 s → 195 s.'],
+          ['WatchdogAgent', 'DC bus stability verified at 400.4 V; zero flicker or thermal excursion.']
+        ]
+      },
+      botrytis: {
+        badge: 'Pre-Symptomatic Bio-Alert · Isolated',
+        robots: [
+          { id: 'AGRO-H1-01', aisle: 0, x: 0.36, vx: 0.0006, z: '2.1m Lift', soc: 79, task: 'Normal Zone A Harvest' },
+          { id: 'AGRO-H1-02', aisle: 1, x: 0.54, vx: 0.0014, z: '2.3m Lift', soc: 68, task: 'Sterile Leaf Excision B-R2' },
+          { id: 'AGRO-H1-03', aisle: 2, x: 0.82, vx: 0.0005, z: '0.0m Gnd', soc: 61, task: 'Zone C Routine Pruning' },
+          { id: 'AGRO-H1-04', aisle: 3, x: 0.50, vx: 0.0012, z: '1.4m Lift', soc: 94, task: 'Hyperspectral Rescan B-R3' }
+        ],
+        logs: [
+          ['PlantHealthAgent', 'ALERT: Early fungal fluorescence spike on Zone B Row 2 Crown #148 (4 days pre-visible!).'],
+          ['ClimateAgent', 'Zone B VPD raised 0.85 → 1.05 kPa & laminar fan velocity boosted to 0.55 m/s to dry leaf boundary layer.'],
+          ['LightingAgent', 'Localized 405 nm antimicrobial blue sweep scheduled on Row 2 Tier 3 tonight.'],
+          ['FleetAgent', 'AGRO-H1-02 routed with induction-sterilizing shears (140 °C) to excise affected leaflet cleanly.'],
+          ['WatchdogAgent', 'Zone B air-curtain doors locked to positive exhaust mode; zero cross-zone spore drift.']
+        ]
+      },
+      harvest: {
+        badge: 'Peak Harvest Rush (05:30 AM) · 4/4 Active',
+        robots: [
+          { id: 'AGRO-H1-01', aisle: 0, x: 0.31, vx: 0.0015, z: '3.1m Lift', soc: 76, task: 'Rapid Lettuce Cut (42/hr)' },
+          { id: 'AGRO-H1-02', aisle: 1, x: 0.60, vx: -0.0014, z: '2.3m Lift', soc: 64, task: '13.2 °Bx Berry Harvest' },
+          { id: 'AGRO-H1-03', aisle: 2, x: 0.78, vx: 0.0013, z: '1.6m Lift', soc: 58, task: 'Vine-Ripe Cherry Pick' },
+          { id: 'AGRO-H1-04', aisle: 3, x: 0.55, vx: 0.0014, z: '0.5m Lift', soc: 91, task: 'Supporting Zone B Surge' }
+        ],
+        logs: [
+          ['OrchestratorAgent', '05:30 AM cold-pulp window active; prioritizing 94 kg local grocer order for 08:00 dispatch.'],
+          ['FleetAgent', 'All 4 AGRO-H1 active in harvesting; both CrateBot AMRs running continuous 3-min tote shuttle loop.'],
+          ['PlantHealthAgent', 'Zone 0 Optical Grader verifying 98.7% Class-I packout; avg strawberry Brix 12.9°.'],
+          ['LightingAgent', 'Zone C running 525 nm vision illumination while Zone A holds full 24/0 photosynthetic flux.'],
+          ['WatchdogAgent', 'AGRO-H1-03 battery projected at 22% in 38 min; Zone 0 hot-swap slot #2 pre-warmed.']
+        ]
+      },
+      nozzle: {
+        badge: 'Zone A Nozzle Fault Auto-Mitigated',
+        robots: [
+          { id: 'AGRO-H1-01', aisle: 0, x: 0.29, vx: 0.0015, z: '3.4m Lift', soc: 80, task: 'Swapping Nozzle A1-Col4' },
+          { id: 'AGRO-H1-02', aisle: 1, x: 0.57, vx: 0.0007, z: '1.4m Lift', soc: 70, task: 'Normal Zone B Harvest' },
+          { id: 'AGRO-H1-03', aisle: 2, x: 0.85, vx: -0.0006, z: '0.0m Gnd', soc: 65, task: 'Zone C Vine Lowering' },
+          { id: 'AGRO-H1-04', aisle: 3, x: 0.14, vx: 0.001, z: 'Zone 0 Tool', soc: 97, task: 'Fetching Spare Ruby Nozzle' }
+        ],
+        logs: [
+          ['WatchdogAgent', 'Flowmeter drop detected on Zone A Row 1 Column 4 (-24%); backup gravity drip engaged in 1.8 s!'],
+          ['FertigationAgent', 'Isolated Col-4 high-pressure solenoid; root moisture held safe at 96% RH via drip backup.'],
+          ['FleetAgent', 'AGRO-H1-01 retrieved nozzle key from hip rail, elevated on SkyLift-1 to 3.4 m for 3-min swap.'],
+          ['PlantHealthAgent', 'Thermal IR confirms zero leaf wilt or stomatal stress during intervention.'],
+          ['OrchestratorAgent', 'Preventive ultrasonic nozzle descaling scheduled for Row 1 after next crop turn.']
+        ]
+      }
+    };
+
+    let currentScenario = 'normal';
+    let fleetRobots = JSON.parse(JSON.stringify(SCENARIOS.normal.robots));
+    let amrs = [{ aisle: 1, x: 0.35, vx: 0.0022 }, { aisle: 3, x: 0.72, vx: -0.0020 }];
+
+    function setScenario(name) {
+      currentScenario = name;
+      const sc = SCENARIOS[name];
+      fleetRobots = JSON.parse(JSON.stringify(sc.robots));
+      document.getElementById('fleet-status-badge').textContent = sc.badge;
+      document.getElementById('agent-log').innerHTML = sc.logs.map(([ag, msg]) => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5 space-y-0.5">
+          <div class="font-mono font-semibold text-[var(--primary)]">${ag}</div>
+          <div class="text-[var(--foreground)] leading-snug">${msg}</div>
+        </div>`).join('');
+      document.querySelectorAll('.scen-btn').forEach(b => {
+        const active = b.dataset.scen === name;
+        b.classList.toggle('bg-[var(--primary)]', active);
+        b.classList.toggle('text-[var(--primary-foreground)]', active);
+        b.classList.toggle('bg-[var(--content)]', !active);
+      });
+      renderRobotCards();
+    }
+
+    function renderRobotCards() {
+      document.getElementById('robot-cards').innerHTML = fleetRobots.map(r => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2 space-y-0.5">
+          <div class="flex justify-between font-mono font-semibold">
+            <span>${r.id.replace('AGRO-', '')}</span>
+            <span class="${r.soc > 40 ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${r.soc}%</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] truncate">${r.z}</div>
+          <div class="text-[var(--foreground)] truncate">${r.task}</div>
+        </div>`).join('');
+    }
+
+    function drawFleet() {
+      const c = document.getElementById('canvas-fleet');
+      if (!c || activeTab !== 'swarm') return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = c.clientWidth || 560;
+      const h = 310;
+      c.width = w * dpr; c.height = h * dpr;
+      const ctx = c.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const fg = cssVar('--foreground');
+      const muted = cssVar('--muted-foreground');
+      const border = cssVar('--border');
+      const prim = cssVar('--primary');
+      const succ = cssVar('--success');
+      const warn = cssVar('--warning');
+      const card = cssVar('--card');
+
+      // Zone bands
+      const zones = [
+        { name: 'Zone 0 (Ops)', x0: 0.0, x1: 0.19, col: cssVar('--chart-2') },
+        { name: 'Zone A (Leafy)', x0: 0.19, x1: 0.46, col: succ },
+        { name: 'Zone B (Berries)', x0: 0.46, x1: 0.73, col: cssVar('--chart-4') },
+        { name: 'Zone C (Vines)', x0: 0.73, x1: 1.0, col: warn }
+      ];
+      zones.forEach(z => {
+        const x = z.x0 * w, zw = (z.x1 - z.x0) * w;
+        ctx.fillStyle = z.col; ctx.globalAlpha = 0.09;
+        ctx.fillRect(x + 2, 26, zw - 4, h - 34);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = border; ctx.strokeRect(x + 2, 26, zw - 4, h - 34);
+        ctx.fillStyle = fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(z.name, x + zw / 2, 18);
+      });
+
+      // 4 Aisles
+      const aisleYs = [72, 134, 196, 258];
+      aisleYs.forEach((ay, idx) => {
+        ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(w * 0.12, ay); ctx.lineTo(w * 0.96, ay); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = muted; ctx.font = '12px ui-monospace, monospace'; ctx.textAlign = 'left';
+        ctx.fillText(`A${idx + 1}`, 8, ay + 4);
+      });
+
+      // Animate & draw AMRs
+      amrs.forEach((a, idx) => {
+        a.x += a.vx;
+        if (a.x > 0.92 || a.x < 0.14) a.vx *= -1;
+        const px = a.x * w, py = aisleYs[a.aisle] + 15;
+        ctx.fillStyle = succ;
+        ctx.beginPath(); ctx.roundRect(px - 16, py - 9, 32, 18, 4); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`C${idx + 1}`, px, py + 4);
+      });
+
+      // Animate & draw Humanoids + SkyLifts
+      fleetRobots.forEach((r, idx) => {
+        r.x += r.vx;
+        if (r.x > 0.92 || r.x < 0.22) {
+          if (r.vx !== 0) r.vx *= -1;
+        }
+        const px = r.x * w, py = aisleYs[r.aisle];
+        // Lift platform outline if elevated
+        if (r.z.includes('Lift')) {
+          ctx.fillStyle = warn; ctx.globalAlpha = 0.85;
+          ctx.beginPath(); ctx.roundRect(px - 22, py - 14, 44, 28, 5); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        // Humanoid dot
+        ctx.fillStyle = prim;
+        ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = card; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`H${idx + 1}`, px, py + 4);
+      });
+    }
+
+    document.querySelectorAll('.scen-btn').forEach(b => b.addEventListener('click', () => setScenario(b.dataset.scen)));
+    setScenario('normal');
+    setInterval(() => { if (activeTab === 'swarm') drawFleet(); }, 60);
+
+    // ---------- TAB 4: YIELD & UNIT ECONOMICS MODELER ----------
+    const eKwh = document.getElementById('e-kwh');
+    const eSun = document.getElementById('e-sun');
+    const ePrice = document.getElementById('e-price');
+    const eScale = document.getElementById('e-scale');
+
+    function updateEconomics() {
+      const kwhRate = parseFloat(eKwh.value);
+      const sunPct = parseFloat(eSun.value);
+      const priceMult = parseFloat(ePrice.value);
+      const scale = parseInt(eScale.value, 10);
+
+      document.getElementById('e-lbl-kwh').textContent = `$${kwhRate.toFixed(2)}/kWh`;
+      document.getElementById('e-lbl-sun').textContent = `${sunPct}% DLI`;
+      document.getElementById('e-lbl-price').textContent = `${priceMult.toFixed(2)}×`;
+      document.getElementById('e-lbl-scale').textContent = `${scale}× (${scale * 600} m²)`;
+
+      const yieldKg = 60500 * scale;
+      // Scale efficiency: Zone 0 shared across up to 3 modules (-14% CAPEX/module on 2nd & 3rd modules)
+      const capexBase = 1920000;
+      const capex = scale === 1 ? capexBase : capexBase * (1 + (scale - 1) * 0.72);
+
+      // LED energy scales inversely with solar DLI offset
+      const ledMwh = 379.6 * ((100 - sunPct) / 58) * scale;
+      const otherMwh = (144.2 + 51.8 + 78.5 * (1 + (scale - 1) * 0.35) + 27.0 * scale);
+      const pvMwh = 41.0 * (sunPct / 42) * scale;
+      const netMwh = Math.max(120 * scale, ledMwh + otherMwh - pvMwh);
+
+      const powerCost = netMwh * 1000 * kwhRate;
+      const inputsPack = (46500 + 52000) * scale;
+      const maint = capex * 0.025;
+      const labor = 45000 * (1 + (scale - 1) * 0.35);
+      const misc = 16500 * scale;
+      const opex = powerCost + inputsPack + maint + labor + misc;
+
+      const rev = 773850 * priceMult * scale;
+      const ebitda = rev - opex;
+      const payback = ebitda > 0 ? capex / ebitda : 99;
+      const waterSavedML = (yieldKg * 245) / 1e6; // ~245 L/kg saved vs open field
+
+      document.getElementById('k-yield').textContent = `${(yieldKg / 1000).toFixed(1)} t`;
+      document.getElementById('k-capex').textContent = `$${(capex / 1e6).toFixed(2)}M`;
+      document.getElementById('k-rev').textContent = rev >= 1e6 ? `$${(rev / 1e6).toFixed(2)}M` : `$${Math.round(rev / 1000)}k`;
+      document.getElementById('k-opex').textContent = opex >= 1e6 ? `$${(opex / 1e6).toFixed(2)}M` : `$${Math.round(opex / 1000)}k`;
+      document.getElementById('k-ebitda').textContent = ebitda >= 1e6 ? `$${(ebitda / 1e6).toFixed(2)}M` : `$${Math.round(ebitda / 1000)}k`;
+      document.getElementById('k-payback').textContent = payback < 50 ? `${payback.toFixed(2)} yr` : 'N/A';
+
+      const capexItems = [
+        ['Humanoid Fleet & SkyLifts', 25.8, 'var(--primary)'],
+        ['Structure, ETFE & Glass', 23.2, 'var(--chart-2)'],
+        ['Hydroponics & Fertigation', 13.3, 'var(--success)'],
+        ['HVAC, BESS & Thermal Loop', 12.5, 'var(--warning)'],
+        ['SpectraSync 8-Band LEDs', 12.0, 'var(--chart-4)'],
+        ['GAIA-OS Edge AI & Packing', 8.6, 'var(--chart-5)'],
+        ['Commissioning & Spares', 4.7, 'var(--muted-foreground)']
+      ];
+      document.getElementById('capex-bars').innerHTML = capexItems.map(([label, pct, col]) => `
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span>${label}</span>
+            <span class="font-mono">$${Math.round(capex * pct / 100 / 1000)}k (${pct}%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--card)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${pct * 3.4}%; background:${col}"></div>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('sust-cards').innerHTML = [
+        ['Production Cost', `$${(opex / yieldKg).toFixed(2)} / kg`],
+        ['EBITDA Margin', `${((ebitda / rev) * 100).toFixed(1)}%`],
+        ['Net Grid Intensity', `${((netMwh * 1000) / yieldKg).toFixed(2)} kWh / kg`],
+        ['Water Saved vs Field', `${waterSavedML.toFixed(1)} ML / yr`],
+        ['Yield Density', `${(yieldKg / (scale * 600)).toFixed(1)} kg / m² / yr`],
+        ['Pesticide Usage', '0.00 g (100% Zero)']
+      ].map(([k, v]) => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
+          <div class="text-[var(--muted-foreground)]">${k}</div>
+          <div class="font-mono font-bold text-sm mt-0.5">${v}</div>
+        </div>`).join('');
+    }
+
+    [eKwh, eSun, ePrice, eScale].forEach(el => el.addEventListener('input', updateEconomics));
+    updateEconomics();
+
+    // Live themechange & resize redraw
+    window.addEventListener('themechange', () => {
+      if (activeTab === 'spectra') drawSpectra();
+      if (activeTab === 'swarm') drawFleet();
+    });
+    window.addEventListener('resize', () => {
+      if (activeTab === 'spectra') drawSpectra();
+      if (activeTab === 'swarm') drawFleet();
+    });
+  </script>
+</body>
+</html>

@@ -6,6 +6,7 @@
 <!--![](img/github-readme-cover.webp)-->
 <!--![](img/github-readme-cover.jpg)-->
 
+- [Farms](readme/farms.md)
 - [Devices](readme/devices.md)
 - [Space](readme/space.md)
 - [Die-Casting / CNC-machines / 3D-Printers / DNA-Synthesizers](readme/die-casting-cnc-machines-3d-printers-dna-synthesizers.md)
