@@ -1,5 +1,11 @@
 # Devices
 
+## VR-headsets
+
+- [VR-headset - CAD Model](../ideas/production/production-methodology/integrated-products/devices/vr-headsets/vr-headset/vr-headset.md)
+
+  ![](../CAD-models/vr-headset/tmp/headset_hero_front.png)
+
 ## Laptops
 
 - [DNA-Synthesized Laptop - CAD Model](../ideas/production/production-methodology/integrated-products/devices/laptops/dna-synthesized-laptop.md) ([Engineering Design Specification](../CAD-models/dna-synthesized-laptop/DESIGN.md))
