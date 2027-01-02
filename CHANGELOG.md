@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+## [0.30.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.29.0..v0.30.0) - 2027-01-02
+
+### 🚀 Features
+
+- **(VR-headset-CAD-model)**: Add a 3D VR-headset CAD-model - ([80c5ca7](https://github.com/skyisuniverse/simulation-tool/commit/80c5ca7cd0420e34524a5cdb2b7eb655cf434a23))
+
+### ⚙️  Chore
+
+- **(release)**: V0.29.0 - ([8752338](https://github.com/skyisuniverse/simulation-tool/commit/8752338aa6140da75037f47d7d382aa9b3fd075f))
+
 ## [0.29.0](https://github.com/skyisuniverse/simulation-tool/compare/v0.28.0..v0.29.0) - 2027-01-01
 
 ### 🚀 Features
